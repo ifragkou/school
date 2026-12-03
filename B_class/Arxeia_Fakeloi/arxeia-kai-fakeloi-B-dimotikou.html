@@ -627,6 +627,49 @@ GB.push({title:'Η επιφάνεια εργασίας',build:function(b){
   window.addEventListener('resize',function(){if(wrap)close()});
 }});
 
+/* ---------- 13. Τακτοποίησε την επιφάνεια εργασίας ---------- */
+GB.push({title:'Τακτοποίησε την επιφάνεια εργασίας',build:function(b){
+  const FILES=[['i','γάτα'],['i','ήλιος'],['i','σπίτι'],['s','κάλαντα'],['s','κιθάρα'],['v','γιορτή'],['v','χορός'],['t','γράμμα'],['t','ποίημα']];
+  const FOL=[['i','Εικόνες'],['s','Μουσική'],['v','Βίντεο'],['t','Κείμενα']];
+  b.innerHTML='<p class="lead">Η επιφάνεια εργασίας είναι ακατάστατη! <b>Σύρε</b> με το ποντίκι κάθε αρχείο μέσα στον φάκελο που του ταιριάζει. (Μπορείς και να πατήσεις το αρχείο και μετά τον φάκελο.)</p>'+
+    '<div class="tidy"></div><div class="msg td-m"></div><div class="row"><button class="btn grey td-r">🔄 Από την αρχή</button></div>';
+  const A=$('.tidy',b),M=$('.td-m',b);let sel=null,left=0,drag=null;
+  function reset(){
+    const W=(A.clientWidth||800)-150,H=(A.clientHeight||440)-8;
+    const cols=Math.max(2,Math.min(4,Math.floor(W/104))),rows=Math.ceil(FILES.length/cols)+(cols>2?0:0),cw=W/cols,ch=H/rows;
+    const cells=shuffle(Array.from({length:cols*rows},(_,i)=>i));
+    A.innerHTML='<div class="tfolds">'+FOL.map(f=>'<div class="tfold" data-k="'+f[0]+'" data-n="'+f[1]+'"><span class="tcnt">0</span><span class="tfi">📁</span>'+f[1]+'</div>').join('')+'</div>'+
+      FILES.map((f,i)=>{const c=cells[i],x=(c%cols)*cw+4+Math.random()*Math.max(0,cw-104),y=Math.floor(c/cols)*ch+4+Math.random()*Math.max(0,ch-92);
+        return '<div class="tfile" data-k="'+f[0]+'" data-n="'+esc(f[1])+'" style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px"><span class="big">'+ICO[f[0]]+'</span>'+esc(f[1])+'</div>'}).join('');
+    $$('.tfile',A).forEach(el=>el.dataset.orig=el.getAttribute('style'));
+    left=FILES.length;sel=null;drag=null;say(M,'👆 Σύρε ένα αρχείο στον φάκελό του.');
+  }
+  function folderAt(x,y,hide){if(hide)hide.style.visibility='hidden';const el=document.elementFromPoint(x,y);if(hide)hide.style.visibility='';return el&&el.closest?el.closest('.tfold'):null}
+  function over(f){$$('.tfold',A).forEach(x=>x.classList.toggle('over',x===f))}
+  function drop(el,f){
+    over(null);el.classList.remove('sel','drag');sel=null;
+    if(el.dataset.k===f.dataset.k){el.remove();left--;const c=$('.tcnt',f);c.textContent=+c.textContent+1;
+      const ic=$('.tfi',f);ic.textContent='📂';setTimeout(function(){ic.textContent='📁'},700);
+      if(!left)say(M,'🏆 <b>Μπράβο!</b> Η επιφάνεια εργασίας είναι τακτοποιημένη. Κάθε αρχείο είναι μέσα στον φάκελό του!','ok');
+      else say(M,'✅ Σωστά! Το «'+el.dataset.n+'» μπήκε στον φάκελο «'+f.dataset.n+'». Έμειναν '+left+'.','ok')}
+    else{el.setAttribute('style',el.dataset.orig);flash(el);
+      say(M,'❌ Το «'+el.dataset.n+'» είναι '+KIND[el.dataset.k]+' '+ICO[el.dataset.k]+'. Δεν ταιριάζει στον φάκελο «'+f.dataset.n+'».','no');flash(M)}
+  }
+  A.addEventListener('pointerdown',function(e){const el=e.target.closest('.tfile');if(!el)return;e.preventDefault();
+    try{el.setPointerCapture(e.pointerId)}catch(err){}drag={el:el,sx:e.clientX,sy:e.clientY,l:el.offsetLeft,t:el.offsetTop,moved:false}});
+  A.addEventListener('pointermove',function(e){if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;const el=drag.el;el.classList.add('drag');
+    el.style.left=Math.max(0,Math.min(A.clientWidth-el.offsetWidth,drag.l+dx))+'px';el.style.top=Math.max(0,Math.min(A.clientHeight-el.offsetHeight,drag.t+dy))+'px';
+    over(folderAt(e.clientX,e.clientY,el))});
+  A.addEventListener('pointerup',function(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');
+    if(!d.moved){if(sel===d.el){sel=null;d.el.classList.remove('sel')}else{if(sel)sel.classList.remove('sel');sel=d.el;d.el.classList.add('sel');say(M,'👉 Τώρα πάτα τον φάκελο όπου ταιριάζει το «'+d.el.dataset.n+'».')}return}
+    const f=folderAt(e.clientX,e.clientY,d.el);over(null);if(f)drop(d.el,f)});
+  A.addEventListener('pointercancel',function(){if(drag){drag.el.classList.remove('drag');drag=null;over(null)}});
+  A.addEventListener('click',function(e){const f=e.target.closest('.tfold');if(!f)return;if(sel)drop(sel,f);else if(left)say(M,'👆 Πρώτα πάτα ή σύρε ένα αρχείο.')});
+  $('.td-r',b).onclick=reset;
+  setTimeout(reset,0);
+}});
+
 GB.push({title:'Αρχείο ή φάκελος;',build:function(b){
   const L=[['d','Ζωγραφιές'],['i','γάτα'],['s','τραγούδι'],['d','Μουσική'],['t','γράμμα'],['v','εκδρομή'],['d','Σχολείο'],['i','σπίτι'],['d','Παιχνίδια'],['s','νανούρισμα']];
   makeQuiz(b,L.map(x=>({q:'Τι είναι αυτό;',h:'<div class="bigicon">'+(x[0]==='d'?'📁':ICO[x[0]])+'</div><p class="bigname">'+x[1]+'</p>',o:['Φάκελος','Αρχείο'],a:x[0]==='d'?0:1,
@@ -713,49 +756,6 @@ GB.push({title:'Δες και βρες το εικονίδιο',build:function(b
   makeQuiz(b,C.map(c=>({q:'Δες τι έχει μέσα το αρχείο. Ποιο <b>εικονίδιο</b> έχει;',h:'<div class="qcontent"><div class="lprev">'+c[1]+'</div></div>',o:K.map(k=>ICO[k]),a:K.indexOf(c[0]),icons:true,w:W[c[0]]})),{shuffle:true,side:true});
   b.addEventListener('click',function(e){
     const v=e.target.closest('.vid[data-v]');if(v){v.classList.toggle('paused');resetAnim(v)}});
-}});
-
-/* ---------- 13. Τακτοποίησε την επιφάνεια εργασίας ---------- */
-GB.push({title:'Τακτοποίησε την επιφάνεια εργασίας',build:function(b){
-  const FILES=[['i','γάτα'],['i','ήλιος'],['i','σπίτι'],['s','κάλαντα'],['s','κιθάρα'],['v','γιορτή'],['v','χορός'],['t','γράμμα'],['t','ποίημα']];
-  const FOL=[['i','Εικόνες'],['s','Μουσική'],['v','Βίντεο'],['t','Κείμενα']];
-  b.innerHTML='<p class="lead">Η επιφάνεια εργασίας είναι ακατάστατη! <b>Σύρε</b> με το ποντίκι κάθε αρχείο μέσα στον φάκελο που του ταιριάζει. (Μπορείς και να πατήσεις το αρχείο και μετά τον φάκελο.)</p>'+
-    '<div class="tidy"></div><div class="msg td-m"></div><div class="row"><button class="btn grey td-r">🔄 Από την αρχή</button></div>';
-  const A=$('.tidy',b),M=$('.td-m',b);let sel=null,left=0,drag=null;
-  function reset(){
-    const W=(A.clientWidth||800)-150,H=(A.clientHeight||440)-8;
-    const cols=Math.max(2,Math.min(4,Math.floor(W/104))),rows=Math.ceil(FILES.length/cols)+(cols>2?0:0),cw=W/cols,ch=H/rows;
-    const cells=shuffle(Array.from({length:cols*rows},(_,i)=>i));
-    A.innerHTML='<div class="tfolds">'+FOL.map(f=>'<div class="tfold" data-k="'+f[0]+'" data-n="'+f[1]+'"><span class="tcnt">0</span><span class="tfi">📁</span>'+f[1]+'</div>').join('')+'</div>'+
-      FILES.map((f,i)=>{const c=cells[i],x=(c%cols)*cw+4+Math.random()*Math.max(0,cw-104),y=Math.floor(c/cols)*ch+4+Math.random()*Math.max(0,ch-92);
-        return '<div class="tfile" data-k="'+f[0]+'" data-n="'+esc(f[1])+'" style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px"><span class="big">'+ICO[f[0]]+'</span>'+esc(f[1])+'</div>'}).join('');
-    $$('.tfile',A).forEach(el=>el.dataset.orig=el.getAttribute('style'));
-    left=FILES.length;sel=null;drag=null;say(M,'👆 Σύρε ένα αρχείο στον φάκελό του.');
-  }
-  function folderAt(x,y,hide){if(hide)hide.style.visibility='hidden';const el=document.elementFromPoint(x,y);if(hide)hide.style.visibility='';return el&&el.closest?el.closest('.tfold'):null}
-  function over(f){$$('.tfold',A).forEach(x=>x.classList.toggle('over',x===f))}
-  function drop(el,f){
-    over(null);el.classList.remove('sel','drag');sel=null;
-    if(el.dataset.k===f.dataset.k){el.remove();left--;const c=$('.tcnt',f);c.textContent=+c.textContent+1;
-      const ic=$('.tfi',f);ic.textContent='📂';setTimeout(function(){ic.textContent='📁'},700);
-      if(!left)say(M,'🏆 <b>Μπράβο!</b> Η επιφάνεια εργασίας είναι τακτοποιημένη. Κάθε αρχείο είναι μέσα στον φάκελό του!','ok');
-      else say(M,'✅ Σωστά! Το «'+el.dataset.n+'» μπήκε στον φάκελο «'+f.dataset.n+'». Έμειναν '+left+'.','ok')}
-    else{el.setAttribute('style',el.dataset.orig);flash(el);
-      say(M,'❌ Το «'+el.dataset.n+'» είναι '+KIND[el.dataset.k]+' '+ICO[el.dataset.k]+'. Δεν ταιριάζει στον φάκελο «'+f.dataset.n+'».','no');flash(M)}
-  }
-  A.addEventListener('pointerdown',function(e){const el=e.target.closest('.tfile');if(!el)return;e.preventDefault();
-    try{el.setPointerCapture(e.pointerId)}catch(err){}drag={el:el,sx:e.clientX,sy:e.clientY,l:el.offsetLeft,t:el.offsetTop,moved:false}});
-  A.addEventListener('pointermove',function(e){if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-    if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;const el=drag.el;el.classList.add('drag');
-    el.style.left=Math.max(0,Math.min(A.clientWidth-el.offsetWidth,drag.l+dx))+'px';el.style.top=Math.max(0,Math.min(A.clientHeight-el.offsetHeight,drag.t+dy))+'px';
-    over(folderAt(e.clientX,e.clientY,el))});
-  A.addEventListener('pointerup',function(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');
-    if(!d.moved){if(sel===d.el){sel=null;d.el.classList.remove('sel')}else{if(sel)sel.classList.remove('sel');sel=d.el;d.el.classList.add('sel');say(M,'👉 Τώρα πάτα τον φάκελο όπου ταιριάζει το «'+d.el.dataset.n+'».')}return}
-    const f=folderAt(e.clientX,e.clientY,d.el);over(null);if(f)drop(d.el,f)});
-  A.addEventListener('pointercancel',function(){if(drag){drag.el.classList.remove('drag');drag=null;over(null)}});
-  A.addEventListener('click',function(e){const f=e.target.closest('.tfold');if(!f)return;if(sel)drop(sel,f);else if(left)say(M,'👆 Πρώτα πάτα ή σύρε ένα αρχείο.')});
-  $('.td-r',b).onclick=reset;
-  setTimeout(reset,0);
 }});
 
 /* ---------- 10. Ποια συσκευή φτιάχνει ποιο αρχείο; ---------- */
