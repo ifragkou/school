@@ -459,7 +459,7 @@ function makeQuiz(b,Q,opt){
     const q=list[i],a=ans[i];
     const oc=q.icons?' oicons':(q.grid||opt.grid)?' ogrid':'';
     const oh='<div class="opts'+oc+(opt.narrow?' narrow':'')+'">'+q.o.map((o,j)=>'<button class="opt'+(a>=0&&j===q.a?' good':'')+(a>=0&&j===a&&a!==q.a?' bad':'')+'" data-j="'+j+'">'+o+'</button>').join('')+'</div>';
-    B.innerHTML='<p class="small">Ερώτηση '+(i+1)+' από '+list.length+' · ⭐ '+score()+'</p><div class="qtext">'+q.q+'</div>'+
+    B.innerHTML='<div class="qtext">'+q.q+'</div>'+
       (opt.side?'<div class="qside"><div'+(/fbox/.test(q.h||'')?' class="qsfb"':'')+'>'+(q.h||'')+'</div>'+oh+'</div>':(q.h||'')+(q.t?tree(q.t,{cls:q.tcls}):'')+oh)+'<div class="msg qm"></div>';
     const M=$('.qm',B);
     if(a>=0){if(a===q.a)say(M,'🎉 <b>Σωστά!</b> '+(q.w||'')+(i<list.length-1?' Πάτα ▶ για την επόμενη ερώτηση.':' Πάτα ▶ για να δεις το σκορ.'),'ok');
@@ -486,7 +486,7 @@ function clickFind(b,rounds,cfo){
   function need(){return st[k].items.filter(x=>x.ok).length}
   function arrows(){Dt.innerHTML=rounds.map((r,j)=>'<button class="qdot'+(j===k?' on':'')+(st[j].done?' ok':'')+'" data-k="'+j+'" title="'+(j+1)+'"></button>').join('');Pv.disabled=k===0;Nx.disabled=k===rounds.length-1;Nx.classList.toggle('pulse',st[k].done&&k<rounds.length-1);Rs.hidden=!st.every(s=>s.done)}
   function load(){const r=rounds[k],s=st[k];
-    G.innerHTML=(rounds.length>1&&!cfo.noCount?'<small>'+(k+1)+'/'+rounds.length+'</small> ':'')+r.prompt;draw();
+    G.innerHTML=r.prompt;draw();
     if(s.done)say(M,s.msg,'ok');else if(s.found.size)say(M,'✅ Βρήκες '+s.found.size+' από '+need()+'.','ok');else say(M,'');arrows()}
   function draw(bad){const r=rounds[k],s=st[k];
     const grid='<div class="files">'+s.items.map((x,i)=>'<button class="item'+(s.found.has(i)?' good':'')+(bad===i?' bad':'')+'" data-i="'+i+'">'+x.html+'</button>').join('')+'</div>';
