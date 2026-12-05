@@ -354,7 +354,7 @@ select{font-size:17px;padding:6px;border-radius:8px;font-family:inherit;max-widt
 .memw .memst{text-align:center;margin:12px 0 4px}
 /* ===== αυτόνομη σελίδα για iframe 1000x600 ===== */
 html,body{height:100%;margin:0;background:#fff;overflow:hidden}
-.frame{height:100%;border:1px solid #d9d9d9;display:flex;flex-direction:column;padding:8px 14px 6px;overflow:auto;background:#fff}
+.frame{height:100%;border:1px solid #d9d9d9;display:flex;flex-direction:column;padding:8px 14px 6px;overflow:hidden;background:#fff}
 .ftop{display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-shrink:0}
 .ftop h2{margin:0;font-size:22px;color:var(--ink)}
 .fsbtn{margin-left:auto;width:38px;height:38px;flex-shrink:0;border-radius:9px;border:1px solid #ced4da;background:#f8f9fa;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -363,7 +363,7 @@ html,body{height:100%;margin:0;background:#fff;overflow:hidden}
 .fbody{flex:1;display:flex;flex-direction:column;min-height:0}
 .fbody>.work{flex:1;display:flex;flex-direction:column;min-height:0}
 .fbody .e1row{gap:20px}
-.fbody .ccard{min-height:0;height:138px;padding:8px 16px;gap:14px;max-width:740px}
+.fbody .ccard{min-height:138px;height:auto;padding:8px 16px;gap:14px;max-width:740px}
 .fbody .ccard .cimgw{width:150px}
 .fbody .ccard .cimg{max-height:112px}
 .fbody .ccard .cname{font-size:22px;margin-bottom:4px}
@@ -373,9 +373,11 @@ html,body{height:100%;margin:0;background:#fff;overflow:hidden}
 .fbody .mnav{margin-top:8px}
 .fbody .mnav .arrow{width:42px;height:42px;font-size:20px}
 .fbody .mdot{width:32px;height:32px;font-size:14px}
-.fbody .e1f{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:10px!important}
-.fbody .e1f .fm{flex:1;display:flex;flex-direction:column;min-height:0}
-.fbody .e1f .fmfiles{flex:1;min-height:140px}
+.fbody .e1f{flex:1;display:flex;flex-direction:column;margin-top:10px!important}
+.fbody .e1f .fm{flex:1;display:flex;flex-direction:column}
+.fbody .e1f .fmfiles{flex:1;min-height:122px;overflow:auto}
+.fbody .addr{overflow:hidden;text-overflow:ellipsis}
+.frame::-webkit-scrollbar{display:none}
 .fbody .row{margin:4px 0 0}
 .fbody .btn{font-size:16px;padding:7px 14px}
 </style>
@@ -932,6 +934,14 @@ fsb.onclick=function(){const d=document,e=d.documentElement;
   else{const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){const p=f.call(e);if(p&&p.catch)p.catch(function(){})}}};
 document.addEventListener('fullscreenchange',fsIcon);document.addEventListener('webkitfullscreenchange',fsIcon);
 fsIcon();
+/* αυτόματη προσαρμογή: αν το περιεχόμενο δεν χωράει, μικραίνει λίγο ώστε να μη χρειάζεται κύλιση */
+const FR=$('#frame');let fitT=null;
+function fit(){main.style.zoom='';let z=1;
+  while(FR.scrollHeight>FR.clientHeight+1&&z>0.7){z-=0.03;main.style.zoom=z}}
+function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fit,30)}
+window.addEventListener('resize',fitSoon);
+new MutationObserver(fitSoon).observe(main,{childList:true,subtree:true});
+window.addEventListener('load',fit);fit();
 })();
 </script>
 </body>
