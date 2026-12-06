@@ -194,7 +194,7 @@ body{background:#fff}
 #box .mapwrap{max-width:560px}
 #fs{position:absolute;right:6px;top:6px;width:38px;height:38px;border-radius:9px;border:2px solid #c2255c;background:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;z-index:50;opacity:.9}
 #fs:hover{background:#fff0f6;opacity:1}
-#box main{max-width:800px;margin:0 auto}#box .scene{min-height:310px}#box .screen{min-height:262px}#box .monitor{max-width:580px}#box .scene.d0{padding:18px 10px}#box .house>svg{width:560px;height:auto}#box .house .walls{width:520px;padding:6px 4px}#box .house .walls .thing{margin:4px 2px;font-size:14px}</style>
+#box main{max-width:800px;margin:0 auto}#box .scene{min-height:310px}#box .screen{min-height:262px}#box .monitor{max-width:580px}#box .scene.d0{padding:18px 10px}#box .house>svg{width:560px;height:auto}#box .house .walls{width:520px;padding:6px 4px}#box .house .walls .thing{margin:4px 2px;font-size:14px}#box .exbody{height:324px}</style>
 <script>
 /* έλεγχος: υποστηρίζει ο φυλλομετρητής «gap» στο flexbox; (Chrome 84+) */
 (function(){ var d=document.createElement('div'); d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
@@ -386,7 +386,13 @@ function choice(stage,api,q){
     D('Παιδικό δωμάτιο',D('Κουτί παιχνιδιών',O('μπάλα'),O('αρκουδάκι')),D('Γραφείο',O('μολύβι'),O('τετράδιο')))); }
   function small(name,s){ var x=OBJ[name]; return x.replace(/width="\d+" height="\d+"/,'width="'+s+'" height="'+s+'"').replace('style="display:block"','style="display:inline-block;vertical-align:middle"'); }
   function findIn(t,room,name){ var r=find(t,room); return find(r,name); }
-  var F=[['ρολόι','Κρεβατοκάμαρα'],['ποτήρι','Κουζίνα'],['κάλτσες','Κρεβατοκάμαρα'],{pc:'γάτα'},{pc:'κάλαντα'},{pc:'ορθογραφία'}];
+  var F=[['ρολόι','Κρεβατοκάμαρα'],['ποτήρι','Κουζίνα'],['κάλτσες','Κρεβατοκάμαρα'],{pc:'γάτα'},{pc:'κάλαντα'},{pc:'ορθογραφία'},{ex:1}];
+  function exRender(q,k,stage,api){
+    qhead(stage,k,F.length,'Τώρα δοκίμασε τον <b>εξερευνητή αρχείων</b>! Άνοιξε φακέλους και αρχεία και πάτα τα κουμπιά <b>Πίσω</b>, <b>Μπροστά</b>, <b>Πάνω</b>.');
+    explorer(addDiv(stage,'e'),mk(),{
+      onMove:function(cur){ api.mark(true); return cur.parent?'Άνοιξες τον φάκελο «'+esc(cur.name)+'». Κοίτα τη γραμμή διευθύνσεων!':'Είσαι στον Υπολογιστή.'; },
+      onFile:function(n){ api.mark(true); return 'Άνοιξες το αρχείο «'+esc(n.name)+'». Είναι '+KIND[n.kind]+'.'; }});
+  }
   /* --- οθόνες με τον υπολογιστή --- */
   function pcRender(q,k,stage,api){
     var t=mk(), file=find(t,q.pc), cur=t, found=false, n0=F.length;
@@ -411,6 +417,7 @@ function choice(stage,api,q){
   }
 
   exercise('#Ο εξερευνητής αρχείων','',F,function(q,k,stage,api){
+    if(q.ex){ exRender(q,k,stage,api); return; }
     if(q.pc){ pcRender(q,k,stage,api); return; }
     var t=mkHouse(), obj=findIn(t,q[1],q[0]), cur=t, found=false;
     qhead(stage,k,F.length,GIRL+' Η Μαρία έχασε: <span class="pill">'+small(q[0],24)+esc(q[0])+'</span>. Βοήθησέ την να το βρει!');
