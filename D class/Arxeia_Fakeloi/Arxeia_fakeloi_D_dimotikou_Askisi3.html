@@ -332,7 +332,7 @@ EXN=2;
 /* 3. Ακολούθησε τη διαδρομή */
 (function(){
   var P=[['Εικόνες','Ζώα','γάτα'],['Μουσική','κάλαντα'],['Έγγραφα','Σχολείο','Γλώσσα','ορθογραφία'],['Βίντεο','εκδρομή'],['Μουσική','Παιδικά','χορός'],['Εικόνες','Διακοπές','Καλοκαίρι','θάλασσα']];
-  exercise('Ακολούθησε τη διαδρομή','Διάβασε τη διαδρομή. Άνοιξε τους φακέλους έναν έναν, με τη σειρά, μέχρι να βρεις το αρχείο και να το ανοίξεις.',P,function(path,k,stage,api){
+  exercise('Ακολούθησε τη διαδρομή','',P,function(path,k,stage,api){
     qhead(stage,k,P.length,pathPills(['Υπολογιστής'].concat(path)));
     var t=mk(), target=t; path.forEach(function(nm){ target=target.children.filter(function(c){return c.name===nm;})[0]; });
     explorer(addDiv(stage,'e'),t,{
