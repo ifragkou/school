@@ -119,6 +119,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 .monitor{max-width:620px;margin:0 auto;background:#343a40;border-radius:18px;padding:14px}
 .screen{background:linear-gradient(#e6fcf5,#b2f2bb);border-radius:6px;min-height:270px;padding:8px;display:flex;flex-direction:column}
 .screen.desk{background:linear-gradient(#74c0fc,#339af0)}
+.screen.lb,.screen.desk.lb{background:linear-gradient(#e7f5ff,#c5e4fb)}
 .screen .wtitle{background:rgba(255,255,255,.8)}
 .wtitle{font-weight:700;background:#e9ecef;border-radius:6px;padding:4px 10px;margin-bottom:6px;display:flex;align-items:center}
 .wtitle svg{margin-right:6px}
@@ -153,6 +154,23 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 .deco{display:inline-flex;flex-direction:column;align-items:center;margin:6px 10px;padding:4px;border:3px solid transparent;pointer-events:none;font-size:16px;font-weight:700}
 .deco .nm{background:#fff;border-radius:8px;padding:1px 8px;margin-top:3px;border:2px solid #dee2e6}
 .empty2{color:#868e96;font-style:italic;background:rgba(255,255,255,.7);border-radius:8px;padding:6px 12px}
+.desk2{display:flex;align-items:stretch;background:linear-gradient(#e7f5ff,#c5e4fb);border:2px solid #a5d8ff;border-radius:12px;padding:10px}
+.dicon{width:118px;flex-shrink:0;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.dicon .sel{display:flex;flex-direction:column;align-items:center;border:2px solid #74c0fc;background:rgba(255,255,255,.6);border-radius:6px;padding:4px 6px;cursor:pointer}
+.dicon .lbl{color:#1864ab;font-weight:700;font-size:15px;margin-top:2px}
+.dcur{position:absolute;left:64px;top:26px;pointer-events:none}
+.ring{position:absolute;left:52px;top:14px;width:24px;height:24px;border:3px solid #1c7ed6;border-radius:50%;opacity:0;pointer-events:none;animation:dbl 2.4s infinite}
+.ring.r2{animation-delay:.3s}
+@keyframes dbl{0%{transform:scale(.3);opacity:1}22%{transform:scale(1.7);opacity:0}100%{transform:scale(1.7);opacity:0}}
+.dhint{background:#fff;color:#c2255c;font-weight:700;font-size:14px;border-radius:8px;padding:2px 8px;margin-top:34px;text-align:center;line-height:1.2}
+.win2{flex:1;min-width:0;margin-left:8px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.win2.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.wbar{background:#dee2e6;display:flex;align-items:center;padding:3px 8px;font-weight:700;font-size:15px}
+.wbar svg{margin-right:6px}
+.wbar .dec{margin-left:auto;font-size:0}
+.wbar .dec i{display:inline-block;width:14px;height:12px;border:2px solid #868e96;border-radius:3px;margin-left:5px}
+.win2 .ex{border:none;border-radius:0}
 /* παλιότερος Chrome χωρίς flex gap: απόσταση με margin */
 .nogap header h1>*{margin:0 4px}
 .nogap .car>*{margin:0 5px}
@@ -194,7 +212,7 @@ body{background:#fff}
 #box .mapwrap{max-width:560px}
 #fs{position:absolute;right:6px;top:6px;width:38px;height:38px;border-radius:9px;border:2px solid #c2255c;background:#fff;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;z-index:50;opacity:.9}
 #fs:hover{background:#fff0f6;opacity:1}
-#box main{max-width:800px;margin:0 auto}#box .scene{min-height:310px}#box .screen{min-height:262px}#box .monitor{max-width:580px}#box .scene.d0{padding:18px 10px}#box .house>svg{width:560px;height:auto}#box .house .walls{width:520px;padding:6px 4px}#box .house .walls .thing{margin:4px 2px;font-size:14px}#box .exbody{height:324px}</style>
+#box main{max-width:960px;margin:0 auto}#box .scene{min-height:310px}#box .screen{min-height:262px}#box .monitor{max-width:580px}#box .scene.d0{padding:18px 10px}#box .house>svg{width:560px;height:auto}#box .house .walls{width:520px;padding:6px 4px}#box .house .walls .thing{margin:4px 2px;font-size:14px}#box .exbody{height:322px}</style>
 <script>
 /* έλεγχος: υποστηρίζει ο φυλλομετρητής «gap» στο flexbox; (Chrome 84+) */
 (function(){ var d=document.createElement('div'); d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
@@ -386,12 +404,21 @@ function choice(stage,api,q){
     D('Παιδικό δωμάτιο',D('Κουτί παιχνιδιών',O('μπάλα'),O('αρκουδάκι')),D('Γραφείο',O('μολύβι'),O('τετράδιο')))); }
   function small(name,s){ var x=OBJ[name]; return x.replace(/width="\d+" height="\d+"/,'width="'+s+'" height="'+s+'"').replace('style="display:block"','style="display:inline-block;vertical-align:middle"'); }
   function findIn(t,room,name){ var r=find(t,room); return find(r,name); }
-  var F=[['ρολόι','Κρεβατοκάμαρα'],['ποτήρι','Κουζίνα'],['κάλτσες','Κρεβατοκάμαρα'],{pc:'γάτα'},{pc:'κάλαντα'},{pc:'ορθογραφία'},{ex:1}];
+  var F=[['ρολόι','Κρεβατοκάμαρα'],['ποτήρι','Κουζίνα'],['κάλτσες','Κρεβατοκάμαρα'],{pc:'γάτα'},{pc:'κάλαντα'},{pc:'ορθογραφία',lb:1},{ex:1}];
   function exRender(q,k,stage,api){
     qhead(stage,k,F.length,'Τώρα δοκίμασε τον <b>εξερευνητή αρχείων</b>! Άνοιξε φακέλους και αρχεία και πάτα τα κουμπιά <b>Πίσω</b>, <b>Μπροστά</b>, <b>Πάνω</b>.');
-    explorer(addDiv(stage,'e'),mk(),{
-      onMove:function(cur){ api.mark(true); return cur.parent?'Άνοιξες τον φάκελο «'+esc(cur.name)+'». Κοίτα τη γραμμή διευθύνσεων!':'Είσαι στον Υπολογιστή.'; },
-      onFile:function(n){ api.mark(true); return 'Άνοιξες το αρχείο «'+esc(n.name)+'». Είναι '+KIND[n.kind]+'.'; }});
+    var CUR='<svg class="dcur" width="26" height="38" viewBox="-2 -2 26 40"><path d="M2 3v30l8-7 5 11 5-2-5-11h10z" fill="#000" opacity=".3"/><path d="M0 0v30l8-7 5 11 5-2-5-11h10z" fill="#fff" stroke="#212529" stroke-width="2" stroke-linejoin="round"/></svg>';
+    var dk=addDiv(stage,'desk2','<div class="dicon"><div class="sel" title="Διπλό κλικ">'+svg(S.pc,56)+'<span class="lbl">Υπολογιστής</span></div><span class="ring"></span><span class="ring r2"></span>'+CUR+'</div><div class="win2"></div>');
+    var W2=$('.win2',dk);
+    function open(pop){
+      W2.className='win2'; if(pop){ void W2.offsetWidth; W2.className='win2 pop'; }
+      W2.innerHTML='<div class="wbar">'+svg(S.pc,20)+'Υπολογιστής<span class="dec"><i></i><i></i><i></i></span></div><div class="e"></div>';
+      explorer($('.e',W2),mk(),{
+        onMove:function(cur){ api.mark(true); return cur.parent?'Άνοιξες τον φάκελο «'+esc(cur.name)+'». Κοίτα τη γραμμή διευθύνσεων!':'Είσαι στον Υπολογιστή.'; },
+        onFile:function(n){ api.mark(true); return 'Άνοιξες το αρχείο «'+esc(n.name)+'». Είναι '+KIND[n.kind]+'.'; }});
+    }
+    $('.sel',dk).ondblclick=function(){ open(true); };
+    open(false);
   }
   /* --- οθόνες με τον υπολογιστή --- */
   function pcRender(q,k,stage,api){
@@ -404,7 +431,7 @@ function choice(stage,api,q){
       var kids=cur===t?cur.children.slice():sortKids(cur), h='';
       kids.forEach(function(c){ h+='<button class="thing pcth'+(found&&c===file?' good':'')+'" data-id="'+c.id+'">'+icon(c,cur===t?78:60)+'<span class="nm">'+esc(c.name)+'</span></button>'; });
       if(!kids.length) h='<span class="empty2">Ο φάκελος είναι άδειος.</span>';
-      SC.innerHTML='<div class="monitor"><div class="screen'+(cur===t?' desk':'')+'"><div class="sitems">'+h+'</div></div></div><div class="mstand"></div><div class="mbase"></div>';
+      SC.innerHTML='<div class="monitor"><div class="screen'+(cur===t?' desk':'')+(q.lb?' lb':'')+'"><div class="sitems">'+h+'</div></div></div><div class="mstand"></div><div class="mbase"></div>';
     }
     B.onclick=function(e){ var c=e.target.closest('.crumb'); if(c){ var n=REG[c.getAttribute('data-id')]; if(n!==cur){ cur=n; draw(); say(M,where(cur)); } return; }
       if(!e.target.closest('.up')||!cur.parent) return; cur=cur.parent; draw(); say(M,where(cur)); };
