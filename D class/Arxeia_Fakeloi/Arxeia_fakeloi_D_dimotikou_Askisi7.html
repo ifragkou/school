@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Άσκηση 7 – Διάβασε τη γραμμή</title>
+<title>Άσκηση 7 – Η λίστα αριστερά</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
@@ -329,21 +329,16 @@ function choice(stage,api,q){
 }
 
 EXN=6;
-/* 7. Διάβασε τη γραμμή */
+/* 5. Η λίστα αριστερά */
 (function(){
-  var P1=['Υπολογιστής','Μουσική','Παιδικά'], P2=['Υπολογιστής','Εικόνες','Διακοπές','Καλοκαίρι'];
-  var Q=[
-    {q:'Ποιος φάκελος είναι ανοιχτός;',p:P1,a:'Παιδικά',o:['Μουσική','Υπολογιστής'],why:'Ο τελευταίος φάκελος είναι τα Παιδικά.'},
-    {q:'Μέσα σε ποιον φάκελο είναι τα «Παιδικά»;',p:P1,a:'Μουσική',o:['Υπολογιστής','Βίντεο'],why:'Πριν από τα Παιδικά είναι γραμμένη η Μουσική.'},
-    {q:'Ποιος φάκελος είναι ανοιχτός;',p:P2,a:'Καλοκαίρι',o:['Εικόνες','Διακοπές'],why:'Ο τελευταίος φάκελος είναι το Καλοκαίρι.'},
-    {q:'Μέσα σε ποιον φάκελο είναι οι «Διακοπές»;',p:P2,a:'Εικόνες',o:['Καλοκαίρι','Υπολογιστής'],why:'Πριν από τις Διακοπές είναι γραμμένες οι Εικόνες.'},
-    {q:'Ποιος φάκελος είναι ανοιχτός;',p:['Υπολογιστής','Βίντεο'],a:'Βίντεο',o:['Υπολογιστής','Μουσική'],why:'Ο τελευταίος φάκελος είναι τα Βίντεο.'},
-    {q:'Πατάς το κουμπί που σε βγάζει έξω. Ποιος φάκελος θα ανοίξει;',p:['Υπολογιστής','Εικόνες','Ζώα'],a:'Εικόνες',o:['Ζώα','Υπολογιστής'],why:'Βγαίνεις από τα Ζώα και πας στις Εικόνες, που τα έχουν μέσα τους.'},
-    {q:'Πόσους φακέλους άνοιξες, μετά τον Υπολογιστή, για να φτάσεις εδώ;',p:['Υπολογιστής','Έγγραφα','Σχολείο','Γλώσσα'],a:'3',fixed:['2','3','4'],why:'Έγγραφα, Σχολείο, Γλώσσα: 3 φάκελοι.'}];
-  exercise('Διάβασε τη γραμμή','',Q,function(q,k,stage,api){
-    qhead(stage,k,Q.length,q.q);
-    addDiv(stage,'',addrOnly(q.p));
-    choice(stage,api,q);
+  var T=[['Καλοκαίρι','Ζώα'],['Παιδικά','Γλώσσα'],['Μαθηματικά','Βίντεο'],['Βίντεο','Καλοκαίρι'],['Υπολογιστής','Παιδικά']];
+  exercise('Η λίστα αριστερά','',T,function(q,k,stage,api){
+    qhead(stage,k,T.length,'Πήγαινε στον φάκελο <span class="pill">'+esc(q[0])+'</span> πατώντας <b>στη λίστα αριστερά</b>.');
+    var t=mk();
+    explorer(addDiv(stage,'e'),t,{start:find(t,q[1]),onMove:function(cur,src){
+      if(api.isDone()) return '';
+      if(cur.name===q[0]){ if(src==='nav'){ api.mark(true); return '<b>Σωστά!</b> Με ένα μόνο κλικ!'+api.nextMsg(); } return 'Σωστός φάκελος! Δοκίμασε όμως να πας εκεί πατώντας <b>στη λίστα αριστερά</b>.'; }
+      return ''; }});
   });
 })();
 
@@ -357,7 +352,7 @@ function whiteArrow(d){ return arrow(d).replace('#343a40','#fff'); }
 </script>
 <script>
 (function(){
-  var W=600, H=480, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
+  var W=680, H=544, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
   box.style.width=W+'px'; box.style.height=H+'px';
   function fit(){ var w=fr.clientWidth, h=fr.clientHeight, s=Math.min(w/W,h/H);
     box.style.transform='scale('+s+')'; box.style.left=Math.round((w-W*s)/2)+'px'; box.style.top=Math.round((h-H*s)/2)+'px'; }

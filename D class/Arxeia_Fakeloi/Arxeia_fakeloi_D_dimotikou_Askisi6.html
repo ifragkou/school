@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Άσκηση 6 – Κυνήγι θησαυρού</title>
+<title>Άσκηση 6 – Πού είμαι;</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
@@ -329,17 +329,20 @@ function choice(stage,api,q){
 }
 
 EXN=5;
-/* 6. Κυνήγι θησαυρού */
+/* 4. Πού είμαι; */
 (function(){
-  var F=['κάλαντα','βουνό','προβλήματα','ελέφαντας','εκδρομή'];
-  exercise('Κυνήγι θησαυρού','',F,function(name,k,stage,api){
-    qhead(stage,k,F.length,'Βρες και άνοιξε το αρχείο: <span class="pill">'+esc(name)+'</span>');
-    var t=mk(), clicks=0;
-    explorer(addDiv(stage,'e'),t,{
-      onMove:function(){ if(!api.isDone()) clicks++; return 'Κλικ μέχρι τώρα: <b>'+clicks+'</b>'; },
-      onFile:function(n){ if(n.name===name){ api.mark(true); return '<b>Το βρήκες</b> με '+(clicks+1)+' κλικ! Η διαδρομή του είναι: <b>'+pathOf(n).map(esc).join(' › ')+'</b>'+api.nextMsg(); }
-        clicks++; return 'Αυτό είναι το «'+esc(n.name)+'». Ψάξε αλλού!'; },
-      goodFile:function(n){return n.name===name;}});
+  var Q=[
+    {at:'Ζώα',q:'Σε ποιον φάκελο βρίσκεσαι;',a:'Ζώα',o:['Εικόνες','Υπολογιστής']},
+    {at:'Παιδικά',q:'Μέσα σε ποιον φάκελο βρίσκεται ο φάκελος «Παιδικά»;',a:'Μουσική',o:['Υπολογιστής','Βίντεο']},
+    {at:'Σχολείο',q:'Πόσους φακέλους έχει μέσα του ο φάκελος όπου βρίσκεσαι;',a:'2',fixed:['1','2','4']},
+    {at:'Καλοκαίρι',q:'Πατάς το κουμπί <b>Πάνω</b>. Πού θα βρεθείς;',a:'Διακοπές',o:['Εικόνες','Υπολογιστής']},
+    {at:'Έγγραφα',q:'Ποιο <b>αρχείο</b> υπάρχει σε αυτόν τον φάκελο;',a:'συνταγή',o:['Σχολείο','έκθεση']},
+    {at:'Μαθηματικά',q:'Πόσες φορές πρέπει να πατήσεις <b>Πάνω</b> για να πας στον Υπολογιστή;',a:'3',fixed:['1','2','3']},
+    {at:'Βίντεο',q:'Πόσα αρχεία έχει αυτός ο φάκελος;',a:'2',fixed:['1','2','3']}];
+  exercise('Πού είμαι;','',Q,function(q,k,stage,api){
+    qhead(stage,k,Q.length,q.q);
+    var t=mk(); addDiv(stage,'e',exHTML(t,find(t,q.at),{lock:true}));
+    choice(stage,api,q);
   });
 })();
 
@@ -353,7 +356,7 @@ function whiteArrow(d){ return arrow(d).replace('#343a40','#fff'); }
 </script>
 <script>
 (function(){
-  var W=680, H=544, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
+  var W=800, H=640, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
   box.style.width=W+'px'; box.style.height=H+'px';
   function fit(){ var w=fr.clientWidth, h=fr.clientHeight, s=Math.min(w/W,h/H);
     box.style.transform='scale('+s+')'; box.style.left=Math.round((w-W*s)/2)+'px'; box.style.top=Math.round((h-H*s)/2)+'px'; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Άσκηση 10 – Βάλε τη σειρά</title>
+<title>Άσκηση 10 – Σωστό ή λάθος;</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
@@ -329,35 +329,23 @@ function choice(stage,api,q){
 }
 
 EXN=9;
-/* 10. Βάλε τη σειρά */
+/* 8. Σωστό ή λάθος; */
 (function(){
-  var F=['γάτα','χορός','ορθογραφία','βουνό','εκδρομή','κάλαντα'];
-  exercise('Βάλε τη σειρά','',F,function(name,k,stage,api){
-    stage.classList.add('ex8');
-    var t=mk(), file=find(t,name), want=pathOf(file), pos=0, chips=shuffle(want), dragK=null;
-    qhead(stage,k,F.length,'Φτιάξε τον δρόμο για το αρχείο <span class="pill">'+icon(file,22)+esc(name)+'</span>');
-    var AB=addDiv(stage,'dropbar'), C=addDiv(stage,'row'), M=addDiv(stage,'msg');
-    C.style.cssText='justify-content:center;margin:8px 0';
-    addDiv(stage,'hint','Αν δεν θυμάσαι πού είναι το αρχείο, ψάξε το εδώ:'); explorer(addDiv(stage,'hx'),mk(),{small:true});
-    function draw(){
-      AB.innerHTML='<div class="ex lock" style="max-width:760px;margin:0 auto;pointer-events:auto"><div class="bar"><div class="addr" style="font-size:19px">'+
-        (pos?want.slice(0,pos).map(function(n){return '<span class="crumb">'+esc(n)+'</span>';}).join('<span class="sep">›</span>'):'<span style="color:#adb5bd;font-weight:400">Σύρε εδώ το πρώτο κουτάκι…</span>')+'</div></div></div>';
-      C.innerHTML=chips.map(function(n,j){ var used=want.indexOf(n)<pos; return '<button class="pchip'+(used?' used':'')+'" data-k="'+j+'" draggable="'+(used?'false':'true')+'"'+(used?' disabled':'')+'>'+icon(find(t,n),24)+esc(n)+'</button>'; }).join(''); }
-    function put(j){ if(pos>=want.length) return; var n=chips[j]; if(want.indexOf(n)<pos) return;
-      if(n===want[pos]){ pos++; draw(); if(pos===want.length){ api.mark(true); say(M,'<b>Μπράβο!</b> Ο δρόμος είναι σωστός.'+api.nextMsg(),'ok'); } else say(M,'Σωστά! Ποιο είναι το επόμενο;','ok'); }
-      else say(M,pos===0?'Ο δρόμος ξεκινάει πάντα από τον <b>Υπολογιστή</b>.':'Το «'+esc(n)+'» δεν είναι μέσα στο «'+esc(want[pos-1])+'». Δοκίμασε άλλο!','no'); }
-    C.onclick=function(e){ var x=e.target.closest('.pchip'); if(x&&!x.disabled) put(+x.getAttribute('data-k')); };
-    C.addEventListener('dragstart',function(e){ var x=e.target.closest('.pchip'); if(!x||x.disabled){ e.preventDefault(); return; } dragK=+x.getAttribute('data-k'); x.classList.add('dragging'); try{ e.dataTransfer.setData('text/plain',String(dragK)); }catch(_){} });
-    C.addEventListener('dragend',function(e){ var x=e.target.closest('.pchip'); if(x) x.classList.remove('dragging'); AB.classList.remove('over'); });
-    AB.addEventListener('dragover',function(e){ if(dragK===null) return; e.preventDefault(); AB.classList.add('over'); });
-    AB.addEventListener('dragleave',function(e){ if(!AB.contains(e.relatedTarget)) AB.classList.remove('over'); });
-    AB.addEventListener('drop',function(e){ e.preventDefault(); AB.classList.remove('over'); if(dragK!==null){ var j=dragK; dragK=null; put(j); } });
-    draw();
+  var Q=[
+    {q:'Η <b>γάτα</b> είναι μέσα στον φάκελο <b>Μουσική</b>.',a:'Λάθος',why:'Η γάτα είναι εικόνα και βρίσκεται στις Εικόνες › Ζώα.'},
+    {q:'Ο φάκελος <b>Παιδικά</b> είναι μέσα στον φάκελο <b>Μουσική</b>.',a:'Σωστό',why:'Αν ανοίξεις τη Μουσική, θα δεις μέσα τον φάκελο Παιδικά.'},
+    {q:'Ο φάκελος <b>Ζώα</b> έχει μέσα του <b>3</b> αρχεία.',a:'Σωστό',why:'Έχει τη γάτα, τον σκύλο και τον ελέφαντα.'},
+    {q:'Τα <b>κάλαντα</b> είναι μέσα στον φάκελο <b>Παιδικά</b>.',a:'Λάθος',why:'Τα κάλαντα είναι κατευθείαν μέσα στη Μουσική, όχι στα Παιδικά.'},
+    {q:'Ο φάκελος <b>Βίντεο</b> έχει μέσα του άλλους φακέλους.',a:'Λάθος',why:'Τα Βίντεο έχουν μόνο δύο αρχεία: τη γιορτή και την εκδρομή.'},
+    {q:'Η <b>συνταγή</b> είναι μέσα στον φάκελο <b>Έγγραφα</b>.',a:'Σωστό',why:'Αν ανοίξεις τα Έγγραφα, θα δεις τη συνταγή δίπλα στον φάκελο Σχολείο.'},
+    {q:'Ο φάκελος <b>Καλοκαίρι</b> είναι μέσα στον φάκελο <b>Διακοπές</b>.',a:'Σωστό',why:'Ο δρόμος είναι: Υπολογιστής › Εικόνες › Διακοπές › Καλοκαίρι.'},
+    {q:'Η <b>ορθογραφία</b> είναι μέσα στον φάκελο <b>Μαθηματικά</b>.',a:'Λάθος',why:'Η ορθογραφία είναι στη Γλώσσα: Έγγραφα › Σχολείο › Γλώσσα.'}];
+  exercise('Σωστό ή λάθος;','',Q,function(q,k,stage,api){
+    qhead(stage,k,Q.length,q.q);
+    choice(stage,api,{a:q.a,fixed:['Σωστό','Λάθος'],why:q.why});
+    explorer(addDiv(stage,'e'),mk(),{small:true});
   });
 })();
-
-
-
 
 /* ================= παιχνιδιάρικες ασκήσεις ================= */
 function depthOf(n){ return pathNodes(n).length-1; }
@@ -369,7 +357,7 @@ function whiteArrow(d){ return arrow(d).replace('#343a40','#fff'); }
 </script>
 <script>
 (function(){
-  var W=930, H=620, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
+  var W=720, H=576, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
   box.style.width=W+'px'; box.style.height=H+'px';
   function fit(){ var w=fr.clientWidth, h=fr.clientHeight, s=Math.min(w/W,h/H);
     box.style.transform='scale('+s+')'; box.style.left=Math.round((w-W*s)/2)+'px'; box.style.top=Math.round((h-H*s)/2)+'px'; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Άσκηση 4 – Πού είμαι;</title>
+<title>Άσκηση 4 – Γνώρισε τον εξερευνητή</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
@@ -329,21 +329,34 @@ function choice(stage,api,q){
 }
 
 EXN=3;
-/* 4. Πού είμαι; */
+/* 2. Γνώρισε τον εξερευνητή */
 (function(){
-  var Q=[
-    {at:'Ζώα',q:'Σε ποιον φάκελο βρίσκεσαι;',a:'Ζώα',o:['Εικόνες','Υπολογιστής']},
-    {at:'Παιδικά',q:'Μέσα σε ποιον φάκελο βρίσκεται ο φάκελος «Παιδικά»;',a:'Μουσική',o:['Υπολογιστής','Βίντεο']},
-    {at:'Σχολείο',q:'Πόσους φακέλους έχει μέσα του ο φάκελος όπου βρίσκεσαι;',a:'2',fixed:['1','2','4']},
-    {at:'Καλοκαίρι',q:'Πατάς το κουμπί <b>Πάνω</b>. Πού θα βρεθείς;',a:'Διακοπές',o:['Εικόνες','Υπολογιστής']},
-    {at:'Έγγραφα',q:'Ποιο <b>αρχείο</b> υπάρχει σε αυτόν τον φάκελο;',a:'συνταγή',o:['Σχολείο','έκθεση']},
-    {at:'Μαθηματικά',q:'Πόσες φορές πρέπει να πατήσεις <b>Πάνω</b> για να πας στον Υπολογιστή;',a:'3',fixed:['1','2','3']},
-    {at:'Βίντεο',q:'Πόσα αρχεία έχει αυτός ο φάκελος;',a:'2',fixed:['1','2','3']}];
-  exercise('Πού είμαι;','',Q,function(q,k,stage,api){
-    qhead(stage,k,Q.length,q.q);
-    var t=mk(); addDiv(stage,'e',exHTML(t,find(t,q.at),{lock:true}));
-    choice(stage,api,q);
-  });
+  var PARTS={
+    back:'Αυτό το κουμπί σε <b>γυρίζει πίσω</b>, στον φάκελο που είχες ανοίξει πριν.',
+    fwd:'Αυτό το κουμπί σε <b>ξαναπάει μπροστά</b>, αφού γύρισες πίσω.',
+    up:'Αυτό το κουμπί σε <b>βγάζει από τον φάκελο</b> και σε πάει στον φάκελο που τον έχει μέσα του.',
+    addr:'Εδώ βλέπεις <b>ποιος φάκελος είναι ανοιχτός</b> και μέσα σε ποιους φακέλους βρίσκεται.',
+    nav:'Εδώ βλέπεις <b>όλους τους φακέλους</b> του υπολογιστή. Πατάς έναν και πας αμέσως εκεί.',
+    files:'Εδώ βλέπεις <b>τι έχει μέσα</b> ο φάκελος που άνοιξες.'};
+  var T=[['addr','Πού βλέπεις <b>ποιος φάκελος είναι ανοιχτός</b>;'],['files','Πού βλέπεις <b>τι έχει μέσα</b> ο φάκελος «Ζώα»;'],['nav','Πού βλέπεις <b>όλους τους φακέλους</b> του υπολογιστή μαζί;'],
+    ['up','Ποιο κουμπί σε <b>βγάζει από τα «Ζώα»</b> και σε πάει στις «Εικόνες»;'],['back','Ποιο κουμπί σε <b>γυρίζει πίσω</b>, στον φάκελο που είχες ανοίξει πριν;'],['fwd','Ποιο κουμπί σε <b>ξαναπάει μπροστά</b>, αφού γύρισες πίσω;']];
+  var sec=document.createElement('section'); sec.className='panel'; EXN++;
+  sec.innerHTML='<h2>'+EXN+'. Γνώρισε τον εξερευνητή</h2><div class="goal"></div><div class="e zones"></div><div class="info"></div><div class="row"><button class="btn grey r">Από την αρχή</button></div>';
+  $('#main').appendChild(sec);
+  var G=$('.goal',sec), E=$('.e',sec), I=$('.info',sec), i=0, wait=false, t=mk();
+  E.innerHTML=exHTML(t,find(t,'Ζώα'),{back:1,fwd:1,msg:'&nbsp;'});
+  function sg(){ G.innerHTML=i<T.length?'<small>'+(i+1)+'/'+T.length+'</small> '+T[i][1]:star(26,true)+' Μπράβο! Τα βρήκες όλα.'; }
+  function start(){ i=0; wait=false; $$('.found',E).forEach(function(x){x.classList.remove('found');}); say(I,'Πάτα ένα από τα σημεία με την πορτοκαλί γραμμή.'); sg(); }
+  E.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault();
+    var p=e.target.closest('[data-part]'); if(!p||wait) return; var key=p.getAttribute('data-part');
+    if(i>=T.length){ say(I,PARTS[key]); return; }
+    if(key===T[i][0]){ p.classList.add('found'); say(I,'<b>Σωστά!</b> '+PARTS[key],'ok'); wait=true;
+      setTimeout(function(){ wait=false; i++; sg(); if(i<T.length) say(I,'Πάτα ένα από τα σημεία με την πορτοκαλί γραμμή.'); else say(I,'Τελείωσες! Τώρα μπορείς να πατήσεις όποιο σημείο θέλεις για να θυμηθείς τι κάνει.','ok'); },1800); }
+    else if(p.classList.contains('found')) say(I,'Αυτό το έχεις ήδη βρει! '+PARTS[key]+' Ψάξε κάτι άλλο.','no');
+    else { p.classList.add('hl','bad'); setTimeout(function(){p.classList.remove('hl','bad');},800); say(I,'Όχι εδώ. '+PARTS[key]+' Δοκίμασε ξανά!','no'); }
+  },true);
+  $('.r',sec).onclick=start;
+  start();
 })();
 
 /* ================= παιχνιδιάρικες ασκήσεις ================= */
@@ -356,7 +369,7 @@ function whiteArrow(d){ return arrow(d).replace('#343a40','#fff'); }
 </script>
 <script>
 (function(){
-  var W=800, H=640, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
+  var W=700, H=560, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
   box.style.width=W+'px'; box.style.height=H+'px';
   function fit(){ var w=fr.clientWidth, h=fr.clientHeight, s=Math.min(w/W,h/H);
     box.style.transform='scale('+s+')'; box.style.left=Math.round((w-W*s)/2)+'px'; box.style.top=Math.round((h-H*s)/2)+'px'; }

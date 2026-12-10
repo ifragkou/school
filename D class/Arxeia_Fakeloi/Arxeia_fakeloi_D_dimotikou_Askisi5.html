@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Άσκηση 5 – Η λίστα αριστερά</title>
+<title>Άσκηση 5 – Ακολούθησε τη διαδρομή</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
@@ -329,16 +329,16 @@ function choice(stage,api,q){
 }
 
 EXN=4;
-/* 5. Η λίστα αριστερά */
+/* 3. Ακολούθησε τη διαδρομή */
 (function(){
-  var T=[['Καλοκαίρι','Ζώα'],['Παιδικά','Γλώσσα'],['Μαθηματικά','Βίντεο'],['Βίντεο','Καλοκαίρι'],['Υπολογιστής','Παιδικά']];
-  exercise('Η λίστα αριστερά','',T,function(q,k,stage,api){
-    qhead(stage,k,T.length,'Πήγαινε στον φάκελο <span class="pill">'+esc(q[0])+'</span> πατώντας <b>στη λίστα αριστερά</b>.');
-    var t=mk();
-    explorer(addDiv(stage,'e'),t,{start:find(t,q[1]),onMove:function(cur,src){
-      if(api.isDone()) return '';
-      if(cur.name===q[0]){ if(src==='nav'){ api.mark(true); return '<b>Σωστά!</b> Με ένα μόνο κλικ!'+api.nextMsg(); } return 'Σωστός φάκελος! Δοκίμασε όμως να πας εκεί πατώντας <b>στη λίστα αριστερά</b>.'; }
-      return ''; }});
+  var P=[['Εικόνες','Ζώα','γάτα'],['Μουσική','κάλαντα'],['Έγγραφα','Σχολείο','Γλώσσα','ορθογραφία'],['Βίντεο','εκδρομή'],['Μουσική','Παιδικά','χορός'],['Εικόνες','Διακοπές','Καλοκαίρι','θάλασσα']];
+  exercise('Ακολούθησε τη διαδρομή','',P,function(path,k,stage,api){
+    qhead(stage,k,P.length,pathPills(['Υπολογιστής'].concat(path)));
+    var t=mk(), target=t; path.forEach(function(nm){ target=target.children.filter(function(c){return c.name===nm;})[0]; });
+    explorer(addDiv(stage,'e'),t,{
+      onMove:function(cur){ return isAnc(cur,target)?'Μπράβο, είσαι στον σωστό δρόμο!':'Η διαδρομή δεν περνάει από εδώ. Πάτα το κουμπί που σε βγάζει έξω.'; },
+      onFile:function(n){ if(n===target){ api.mark(true); return '<b>Σωστά!</b> Βρήκες το «'+esc(n.name)+'».'+api.nextMsg(); } return 'Αυτό είναι το «'+esc(n.name)+'». Δεν είναι το αρχείο που ψάχνουμε.'; },
+      goodFile:function(n){return n===target;}});
   });
 })();
 
@@ -352,7 +352,7 @@ function whiteArrow(d){ return arrow(d).replace('#343a40','#fff'); }
 </script>
 <script>
 (function(){
-  var W=680, H=544, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
+  var W=720, H=576, box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
   box.style.width=W+'px'; box.style.height=H+'px';
   function fit(){ var w=fr.clientWidth, h=fr.clientHeight, s=Math.min(w/W,h/H);
     box.style.transform='scale('+s+')'; box.style.left=Math.round((w-W*s)/2)+'px'; box.style.top=Math.round((h-H*s)/2)+'px'; }
