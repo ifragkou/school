@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ψώνια στην πόλη – Δ΄ Δημοτικού</title>
+<title>Το πολυκατάστημα – Δ΄ Δημοτικού</title>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#fff}
@@ -36,12 +36,15 @@ h2{margin:0 50px 6px 0;font-size:25px;color:#c2255c}
 .prog svg{margin-left:3px;vertical-align:middle}
 .end{text-align:center;font-weight:700;color:#2f9e44;font-size:22px}
 
-.map{flex:1;min-width:0;border:3px solid #868e96;border-radius:14px;overflow:hidden;background:#e9fac8;height:419px}
-.map svg{display:block;width:100%;height:auto}
-.shop,.zone{cursor:pointer}
-.shop:hover .sign{stroke:#c2255c;stroke-width:3}
+.bld{flex:1;min-width:0;border:3px solid #868e96;border-radius:14px;overflow:hidden;background:#d0ebff;height:518px}
+.side{width:200px}
+.who svg{margin-right:4px}
+.bld svg{display:block;width:100%;height:auto}
+.shopfront,.fl{cursor:pointer}
+.shopfront:hover .sign{stroke:#c2255c;stroke-width:3}
+.fl:hover rect{stroke:#c2255c;stroke-width:4}
 .inside{height:100%;display:flex;flex-direction:column;background:#fff4e6}
-.awn{height:34px}
+.awn{height:34px;background:#e64980;background-image:repeating-linear-gradient(90deg,#e64980 0,#e64980 30px,#fff 30px,#fff 60px)}
 .sname{text-align:center;font-size:26px;font-weight:800;color:#c2255c;margin:6px 0 2px}
 .shelf{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;padding:6px 10px 20px;background:linear-gradient(#fff4e6 0,#fff4e6 calc(100% - 24px),#c08552 calc(100% - 24px))}
 .prod{width:150px;margin:8px;background:#fff;border:3px solid #ced4da;border-radius:14px;padding:10px 4px 6px;text-align:center;cursor:pointer;font-family:inherit;font-size:19px;font-weight:700;color:#2d3436;box-shadow:0 4px 0 #c08552}
@@ -49,30 +52,22 @@ h2{margin:0 50px 6px 0;font-size:25px;color:#c2255c}
 .prod svg{display:block;margin:0 auto 4px}
 .prod.bad{border-color:#e03131;background:#ffe3e3}
 .prod.good{border-color:#2f9e44;background:#d3f9d8}
-.prod.still{cursor:default;width:130px;font-size:17px}
-.prod.still:hover{border-color:#ced4da;background:#fff}
-.prod.new{border-color:#2f9e44;background:#d3f9d8}
-.drop{margin:0 auto 10px;font-size:19px;padding:8px 18px}
-.drop svg{vertical-align:middle}
 .who{display:flex;align-items:center}
-.who>svg{flex-shrink:0;margin-right:6px}
-.want{font-size:15px;color:#495057;line-height:1.3}
-.want b{display:block;font-size:23px;color:#1864ab;line-height:1.2}
-.want b svg{vertical-align:middle;margin-right:4px}
-.task{font-size:16px;color:#2d3436;font-weight:700;line-height:1.3}
-.time{display:inline-block;background:#1971c2;color:#fff;border-radius:6px;padding:0 6px;font-size:14px;font-weight:700;margin-bottom:2px}
-.list{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
-.list li{padding:1px 6px;border-radius:6px;display:flex;align-items:center}
+.who svg{flex-shrink:0;margin-right:6px}
+.want{font-size:15px;color:#495057}
+.want b{display:block;font-size:22px;color:#1864ab;line-height:1.2}
+.list{margin:4px 0 0;padding:0;list-style:none;font-size:15px}
+.list li{padding:0 6px;border-radius:6px;display:flex;align-items:center}
 .list li svg{margin-right:6px;flex-shrink:0}
-.list li .tm{font-weight:700;margin-right:5px;color:#1971c2}
 .list li.now{background:#fff0f6;font-weight:700;color:#c2255c}
 .list li.done{color:#2f9e44}
-.stops{font-size:0}
-.lbtn{display:inline-block;width:49%;margin:2px 0;background:#fff;border:3px solid #ced4da;border-radius:12px;padding:6px 4px;font-family:inherit;font-size:16px;font-weight:700;color:#2d3436;cursor:pointer;text-align:center;vertical-align:top}
-.lbtn:nth-child(2n){margin-left:2%}
+.lbtn{display:inline-block;width:48%;margin:3px 0;background:#fff;border:3px solid #ced4da;border-radius:12px;padding:3px 2px 4px;font-family:inherit;font-size:15px;font-weight:700;color:#2d3436;cursor:pointer;text-align:center;vertical-align:top;line-height:1.2}
+.lbtn:nth-child(2n){margin-left:4%}
 .lbtn:hover{border-color:#1971c2;background:#e7f5ff}
 .lbtn.on{border-color:#fab005;background:#fff3bf}
-
+.lbtn span{display:inline-block;width:24px;height:24px;line-height:20px;border-radius:50%;border:2px solid #495057;text-align:center;font-size:14px;margin-bottom:1px}
+.lbtn.on span{background:#fab005;border-color:#e67700;color:#fff}
+#lift{font-size:0}
 .scene{position:relative;flex:1;min-width:0}
 #bub{position:absolute;bottom:10px;background:#fff;border:3px solid #c2255c;border-radius:16px;padding:5px 10px 6px;box-shadow:0 3px 8px rgba(0,0,0,.25);text-align:center;z-index:5}
 #bub .row{display:flex;align-items:center;justify-content:center}
@@ -90,29 +85,15 @@ h2{margin:0 50px 6px 0;font-size:25px;color:#c2255c}
 </head>
 <body>
 <div id="frame"><div id="box">
-  <h2>Ψώνια στην πόλη</h2>
+  <h2>Το πολυκατάστημα</h2>
   <div class="top"><button class="btn" id="up"></button><div class="addr" id="path"></div></div>
   <div class="wrap">
-    <div class="scene"><div class="map" id="map"></div><div id="bub" style="left:10px"></div></div>
-    <div class="side">
-      <div class="card" id="task"></div>
-      <div class="card" id="stopc" style="border-color:#495057;margin-bottom:0"><h3 style="color:#495057" id="vt"></h3><div class="stops" id="stops"></div></div>
-    </div>
+    <div class="scene"><div class="bld" id="bld"></div><div id="bub" style="right:10px"></div></div>
   </div>
   <div class="msg" id="msg"></div>
 </div><button id="fs"></button></div>
 <script>
-var W=960,H=625;
-var CFG={root:'Πόλη',vehicle:'bus',mode:'list',noStops:true,overlay:true,H:705,word:'μαγαζί',
- zones:[
-  {name:'Αγορά',col:'#e8590c',shops:[['Φούρνος','#e8590c',['ψωμί','κουλούρι','τυρόπιτα']],['Μανάβικο','#2f9e44',['μήλο','μπανάνα','ντομάτα']],['Ζαχαροπλαστείο','#e64980',['τούρτα','κουλουράκια']]]},
-  {name:'Λιμάνι',col:'#1c7ed6',shops:[['Ψαράδικο','#1c7ed6',['ψάρι','χταπόδι']],['Παγωτατζίδικο','#ae3ec9',['παγωτό','γρανίτα']]]},
-  {name:'Πλατεία',col:'#2f9e44',shops:[['Βιβλιοπωλείο','#7048e8',['βιβλίο','μαρκαδόροι']],['Παιχνιδάδικο','#f59f00',['μπαλόνι','χαρταετός']]]}],
- tasks:[{item:'ψωμί'},{item:'ψάρι'},{item:'μπαλόνι'},{item:'μήλο'},{item:'παγωτό'},{item:'μαρκαδόροι'}],
- okTxt:'Το βρήκες!',doneTxt:'Το βρήκες!',
- startTxt:'Πάτα μια γειτονιά για να πάει εκεί το λεωφορείο και βρες αυτό που θέλει η Μαρία!',
- nextTxt:'Τώρα η Μαρία θέλει κάτι άλλο. Ξεκίνα από εκεί που είσαι.',endTxt:'Μπράβο! Η Μαρία ψώνισε όλα όσα ήθελε!'};
-
+var W=880,H=690;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 var $=function(id){return document.getElementById(id);};
 var ARR='<svg class="arr" width="18" height="14" viewBox="0 0 20 14"><path d="M2 7h13M10 2l6 5-6 5" stroke="#c2255c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -120,121 +101,86 @@ var UP='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7
 var TICK='<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2f9e44"/><path d="M6 12.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var DOT='<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#adb5bd" stroke-width="3"/></svg>';
 var NOW='<svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 4l14 8-14 8z" fill="#c2255c"/></svg>';
-var FONT='font-family="Trebuchet MS,Segoe UI,Tahoma,sans-serif"';
 var GIRLI='<path d="M10 26C8 10 16 4 24 4s16 6 14 22l3 14c-6 3-11-2-12-6H19c-1 4-6 9-12 6z" fill="#6b3410"/><circle cx="24" cy="23" r="12" fill="#ffd8a8"/><path d="M12 20c2-8 8-11 12-11s11 3 12 11c-7 0-12-3-14-6-2 3-5 6-10 6z" fill="#6b3410"/><circle cx="19.5" cy="24" r="1.8" fill="#343a40"/><circle cx="28.5" cy="24" r="1.8" fill="#343a40"/><path d="M20 29q4 3 8 0" stroke="#c2255c" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="28" r="2" fill="#ffa8a8"/><circle cx="32" cy="28" r="2" fill="#ffa8a8"/><path d="M33 9l6-3 1 6z" fill="#e64980"/><path d="M8 46c2-6 8-9 16-9s14 3 16 9z" fill="#e64980"/>';
 function girl(s){ return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48">'+GIRLI+'</svg>'; }
+
 var IC={
- 'ψωμί':'<path d="M6 30c0-12 8-18 18-18s18 6 18 18v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#e8a25c"/><path d="M16 18l-3 8M24 16v9M32 18l3 8" stroke="#a0632b" stroke-width="2.5" stroke-linecap="round"/>',
- 'κουλούρι':'<circle cx="24" cy="24" r="15" fill="none" stroke="#d9822b" stroke-width="10"/><g fill="#fff"><circle cx="18" cy="11" r="1.3"/><circle cx="31" cy="12" r="1.3"/><circle cx="37" cy="22" r="1.3"/><circle cx="34" cy="34" r="1.3"/><circle cx="22" cy="38" r="1.3"/><circle cx="11" cy="30" r="1.3"/><circle cx="11" cy="18" r="1.3"/></g>',
- 'τυρόπιτα':'<path d="M6 38L24 8l18 30z" fill="#f2c26b" stroke="#c4863a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 31h20M18 24h12" stroke="#c4863a" stroke-width="2"/>',
- 'μήλο':'<path d="M24 14c-4-4-16-4-16 10s8 20 12 20c2 0 3-1 4-1s2 1 4 1c4 0 12-6 12-20s-12-14-16-10z" fill="#e03131"/><path d="M24 14c0-4 1-7 4-9" stroke="#5c3a1e" stroke-width="2.5" fill="none"/><path d="M26 9c4-3 9-2 10 0-3 3-7 3-10 0z" fill="#40c057"/>',
- 'μπανάνα':'<path d="M9 11c2 18 14 28 32 24 2-1 2-3 0-3-14 1-22-8-26-21-1-3-6-3-6 0z" fill="#fcc419" stroke="#e67700" stroke-width="2"/><path d="M9 11l-2-4" stroke="#5c3a1e" stroke-width="3" stroke-linecap="round"/>',
- 'ντομάτα':'<circle cx="24" cy="27" r="16" fill="#fa5252"/><path d="M24 12l3 5 6-2-4 5 5 3h-7l-3 4-3-4h-7l5-3-4-5 6 2z" fill="#2f9e44"/>',
- 'τούρτα':'<rect x="8" y="22" width="32" height="18" rx="3" fill="#f783ac"/><rect x="8" y="22" width="32" height="6" fill="#fff"/><rect x="6" y="39" width="36" height="4" rx="2" fill="#adb5bd"/><rect x="16" y="12" width="3" height="10" fill="#74c0fc"/><rect x="29" y="12" width="3" height="10" fill="#ffd43b"/><path d="M17.5 5c2 2 2 4 0 5-2-1-2-3 0-5zM30.5 5c2 2 2 4 0 5-2-1-2-3 0-5z" fill="#ff922b"/>',
- 'κουλουράκια':'<g fill="#e8a25c" stroke="#a0632b" stroke-width="1.5"><ellipse cx="14" cy="31" rx="9" ry="5" transform="rotate(-20 14 31)"/><ellipse cx="34" cy="31" rx="9" ry="5" transform="rotate(20 34 31)"/><ellipse cx="24" cy="20" rx="9" ry="5"/></g><path d="M18 20h12M10 30l8-3M30 27l8 3" stroke="#a0632b" stroke-width="1.3"/>',
- 'ψάρι':'<path d="M5 24c6-10 20-12 30 0-10 12-24 10-30 0z" fill="#4dabf7"/><path d="M34 24l10-8v16z" fill="#1c7ed6"/><circle cx="13" cy="22" r="2.2" fill="#fff"/><circle cx="13" cy="22" r="1.1" fill="#343a40"/><path d="M20 18c2 4 2 8 0 12" stroke="#1c7ed6" stroke-width="1.5" fill="none"/>',
- 'χταπόδι':'<path d="M12 30c-2 6-6 8-8 8M18 30c0 6-2 10-4 12M24 30v12M30 30c0 6 2 10 4 12M36 30c2 6 6 8 8 8" stroke="#e64980" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 24a14 14 0 0 1 28 0v6H10z" fill="#e64980"/><circle cx="19" cy="20" r="2.5" fill="#fff"/><circle cx="29" cy="20" r="2.5" fill="#fff"/><circle cx="19" cy="20" r="1.2" fill="#343a40"/><circle cx="29" cy="20" r="1.2" fill="#343a40"/>',
- 'παγωτό':'<path d="M15 22l9 24 9-24z" fill="#e8a25c"/><path d="M17 26l12 8M31 26l-12 8" stroke="#a0632b" stroke-width="1.5"/><circle cx="18" cy="19" r="8" fill="#f783ac"/><circle cx="30" cy="19" r="8" fill="#ffe066"/><circle cx="24" cy="11" r="8" fill="#fff" stroke="#dee2e6"/>',
- 'γρανίτα':'<path d="M12 16h24l-3 28H15z" fill="#74c0fc"/><path d="M12 16h24" stroke="#1c7ed6" stroke-width="3"/><path d="M26 16l6-12" stroke="#e03131" stroke-width="3" stroke-linecap="round"/><path d="M14 24h20" stroke="#fff" stroke-width="2" opacity=".6"/>',
- 'βιβλίο':'<rect x="8" y="6" width="32" height="38" rx="3" fill="#1c7ed6"/><rect x="11" y="6" width="3" height="38" fill="#1864ab"/><rect x="18" y="14" width="16" height="4" fill="#fff"/><rect x="18" y="22" width="12" height="3" fill="#d0ebff"/>',
- 'μαρκαδόροι':'<g transform="rotate(-15 24 24)"><rect x="9" y="13" width="8" height="28" rx="2" fill="#e03131"/><rect x="20" y="13" width="8" height="28" rx="2" fill="#2f9e44"/><rect x="31" y="13" width="8" height="28" rx="2" fill="#1c7ed6"/><path d="M9 13l4-7 4 7zM20 13l4-7 4 7zM31 13l4-7 4 7z" fill="#495057"/></g>',
- 'μπαλόνι':'<ellipse cx="24" cy="18" rx="12" ry="14" fill="#e03131"/><path d="M22 32h4l-2 3z" fill="#c92a2a"/><path d="M24 35c-3 4 3 6 0 11" stroke="#495057" stroke-width="1.5" fill="none"/><ellipse cx="19" cy="13" rx="3" ry="5" fill="#fff" opacity=".5"/>',
- 'χαρταετός':'<path d="M24 4l14 16-14 16-14-16z" fill="#fab005"/><path d="M24 4v32M10 20h28" stroke="#e67700" stroke-width="2"/><path d="M24 36c-4 4 4 6 0 10" stroke="#495057" stroke-width="1.5" fill="none"/><path d="M22 40l-5 1 5 2zM26 44l5-1-5-2z" fill="#e03131"/>',
- 'σιρόπι':'<rect x="18" y="4" width="12" height="7" rx="2" fill="#fff" stroke="#868e96" stroke-width="2"/><path d="M16 11h16v5l4 5v20a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V21l4-5z" fill="#a0632b"/><rect x="15" y="24" width="18" height="12" rx="2" fill="#fff"/><path d="M24 26v8M20 30h8" stroke="#e03131" stroke-width="3"/>',
- 'τσιρότο':'<g transform="rotate(-35 24 24)"><rect x="3" y="17" width="42" height="14" rx="7" fill="#f2c189"/><rect x="17" y="17" width="14" height="14" fill="#ffe8cc"/><g fill="#d9a36a"><circle cx="21" cy="21" r="1"/><circle cx="27" cy="21" r="1"/><circle cx="21" cy="27" r="1"/><circle cx="27" cy="27" r="1"/></g></g>',
- 'παραμύθια':'<rect x="8" y="6" width="32" height="38" rx="3" fill="#7048e8"/><rect x="11" y="6" width="3" height="38" fill="#5f3dc4"/><path d="M27 15l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd43b"/>',
- 'εγκυκλοπαίδεια':'<rect x="8" y="33" width="32" height="9" rx="2" fill="#2f9e44"/><rect x="10" y="23" width="30" height="9" rx="2" fill="#e8590c"/><rect x="7" y="13" width="32" height="9" rx="2" fill="#1c7ed6"/><path d="M12 17h20M14 27h20M12 37h22" stroke="#fff" stroke-width="1.5" opacity=".7"/>',
- 'γραμματόσημο':'<rect x="8" y="6" width="32" height="36" fill="#fff" stroke="#adb5bd" stroke-width="2" stroke-dasharray="3 2"/><rect x="13" y="11" width="22" height="26" fill="#74c0fc"/><circle cx="24" cy="20" r="5" fill="#ffd43b"/><path d="M13 37l8-10 5 6 3-3 6 7z" fill="#2f9e44"/>',
- 'δέμα':'<path d="M6 16l18-8 18 8v20l-18 8-18-8z" fill="#d9a36a"/><path d="M6 16l18 8 18-8M24 24v20" stroke="#a0632b" stroke-width="2" fill="none"/><path d="M15 12l18 8v6" stroke="#fff" stroke-width="3" fill="none"/>',
- 'κούνια':'<path d="M6 44L12 6h24l6 38" stroke="#e8590c" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M18 6v26M30 6v26" stroke="#495057" stroke-width="2"/><rect x="15" y="31" width="18" height="5" rx="2" fill="#1c7ed6"/>',
- 'τσουλήθρα':'<path d="M18 10h4c0 18 10 30 22 32v4c-16 0-26-14-26-30z" fill="#fab005"/><path d="M8 44V10M18 44V10M8 16h10M8 26h10M8 36h10" stroke="#495057" stroke-width="3"/>',
- 'νερό':'<rect x="19" y="3" width="10" height="6" rx="2" fill="#1c7ed6"/><path d="M18 9h12l3 6v26a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V15z" fill="#d0ebff" stroke="#74c0fc" stroke-width="2"/><rect x="15" y="22" width="18" height="10" fill="#4dabf7"/>',
- 'χυμός':'<path d="M14 14l4-8h12l4 8v28a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#ff922b"/><path d="M14 14h20" stroke="#e8590c" stroke-width="2"/><circle cx="24" cy="29" r="7" fill="#ffd43b"/><path d="M28 6l5-5" stroke="#495057" stroke-width="2.5"/>',
- 'τριαντάφυλλα':'<path d="M16 22l6 22M32 22l-6 22M24 20v24" stroke="#2f9e44" stroke-width="3"/><path d="M24 34c-7-2-11 0-11 4 4 0 9-1 11-4z" fill="#40c057"/><circle cx="15" cy="17" r="7" fill="#e03131"/><circle cx="33" cy="17" r="7" fill="#e03131"/><circle cx="24" cy="12" r="8" fill="#f03e3e"/><path d="M21 12a3 3 0 0 1 6 0M12 17a3 3 0 0 1 6 0M30 17a3 3 0 0 1 6 0" stroke="#a61e1e" stroke-width="1.6" fill="none"/>',
- 'γλάστρα':'<path d="M12 28h24l-4 16H16z" fill="#e8590c"/><rect x="10" y="25" width="28" height="5" rx="2" fill="#d9480f"/><path d="M24 25V10" stroke="#2f9e44" stroke-width="3"/><path d="M24 18c-8 0-10-6-10-8 6 0 10 3 10 8zM24 14c6 0 9-5 9-7-5 0-9 2-9 7z" fill="#40c057"/><circle cx="24" cy="9" r="4" fill="#f783ac"/>'
+ 'κάλτσες':'<path d="M14 4h14v20l9 7a6 6 0 0 1-7 10L16 31a6 6 0 0 1-2-5z" fill="#74c0fc"/><path d="M14 4h14v5H14z" fill="#1c7ed6"/><path d="M14 15h14v3H14z" fill="#fff"/>',
+ 'μπλούζα':'<path d="M17 6L5 12l4 9 5-3v24h20V18l5 3 4-9-12-6c-1 4-4 6-7 6s-6-2-7-6z" fill="#ff8787"/><path d="M17 6c1 4 4 6 7 6s6-2 7-6" stroke="#c92a2a" stroke-width="2" fill="none"/>',
+ 'σκούφος':'<circle cx="24" cy="9" r="5" fill="#fff" stroke="#adb5bd" stroke-width="1.5"/><path d="M8 34a16 19 0 0 1 32 0z" fill="#f76707"/><rect x="6" y="32" width="36" height="9" rx="3" fill="#fab005"/>',
+ 'παντόφλες':'<path d="M6 30c0-8 6-12 14-12h6c4 0 6 3 8 6l8 4c3 2 3 8-2 8H10c-3 0-4-2-4-6z" fill="#f783ac"/><path d="M18 18c2 6 10 8 16 6" stroke="#fff" stroke-width="3" fill="none"/><rect x="5" y="36" width="38" height="4" rx="2" fill="#a61e4d"/>',
+ 'μπότες':'<path d="M14 4h14v24l10 4c4 2 5 6 5 10H10V8z" fill="#a0632b"/><rect x="9" y="40" width="34" height="5" rx="2" fill="#5c3a1e"/><path d="M14 10h14" stroke="#5c3a1e" stroke-width="3"/>',
+ 'κούκλα':'<path d="M14 46l10-24 10 24z" fill="#e64980"/><path d="M13 16c-2 6-2 10 0 12M35 16c2 6 2 10 0 12" stroke="#fab005" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="15" r="9" fill="#ffd8a8"/><path d="M14 15a10 11 0 0 1 20 0c-3-4-7-5-10-5s-7 1-10 5z" fill="#fab005"/><circle cx="21" cy="16" r="1.4" fill="#343a40"/><circle cx="27" cy="16" r="1.4" fill="#343a40"/><path d="M21 20q3 2 6 0" stroke="#c2255c" stroke-width="1.5" fill="none"/>',
+ 'αρκουδάκι':'<circle cx="13" cy="9" r="6" fill="#a0632b"/><circle cx="35" cy="9" r="6" fill="#a0632b"/><ellipse cx="24" cy="36" rx="13" ry="11" fill="#a0632b"/><circle cx="24" cy="18" r="11" fill="#b8763a"/><ellipse cx="24" cy="22" rx="5" ry="4" fill="#ffe8cc"/><circle cx="24" cy="21" r="1.8" fill="#343a40"/><circle cx="20" cy="15" r="1.6" fill="#343a40"/><circle cx="28" cy="15" r="1.6" fill="#343a40"/><ellipse cx="24" cy="38" rx="7" ry="6" fill="#ffe8cc"/>',
+ 'μπάλα':'<clipPath id="bc"><circle cx="24" cy="24" r="19"/></clipPath><circle cx="24" cy="24" r="19" fill="#fff"/><g clip-path="url(#bc)"><path d="M24.0 10.0L17.3 5.2L19.9 -2.7L28.1 -2.7L30.7 5.2zM37.3 19.7L39.9 11.8L48.1 11.8L50.6 19.7L44.0 24.5zM32.2 35.3L40.5 35.3L43.0 43.2L36.3 48.0L29.7 43.2zM15.8 35.3L18.3 43.2L11.7 48.0L5.0 43.2L7.5 35.3zM10.7 19.7L4.0 24.5L-2.6 19.7L-0.1 11.8L8.1 11.8z" fill="#343a40"/></g><path d="M24.0 17.0L30.7 21.8L28.1 29.7L19.9 29.7L17.3 21.8z" fill="#343a40"/><path d="M24.0 17.0L24.0 9.0M30.7 21.8L38.3 19.4M28.1 29.7L32.8 36.1M19.9 29.7L15.2 36.1M17.3 21.8L9.7 19.4" stroke="#343a40" stroke-width="2"/><circle cx="24" cy="24" r="19" fill="none" stroke="#343a40" stroke-width="2.5"/>',
+ 'ρακέτα':'<path d="M27 27l13 13" stroke="#343a40" stroke-width="6" stroke-linecap="round"/><ellipse cx="18" cy="18" rx="12" ry="14" fill="#fff" stroke="#e03131" stroke-width="4" transform="rotate(-45 18 18)"/><path d="M11 13l14 0M9 19h18M11 25h14M13 9v18M19 6v24M25 10v16" stroke="#adb5bd" stroke-width="1.2" transform="rotate(-45 18 18)"/>',
+ 'παραμύθι':'<rect x="8" y="6" width="32" height="38" rx="3" fill="#7048e8"/><rect x="11" y="6" width="3" height="38" fill="#5f3dc4"/><path d="M27 15l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#ffd43b"/>',
+ 'λεξικό':'<rect x="7" y="6" width="34" height="38" rx="3" fill="#2f9e44"/><rect x="9" y="37" width="30" height="5" fill="#f8f9fa"/><text x="24" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Tahoma,sans-serif">Α-Ω</text>',
+ 'τετράδιο':'<rect x="10" y="5" width="30" height="39" rx="3" fill="#fff" stroke="#1c7ed6" stroke-width="3"/><path d="M16 15h18M16 22h18M16 29h18M16 36h12" stroke="#74c0fc" stroke-width="2"/><path d="M7 10h6M7 18h6M7 26h6M7 34h6" stroke="#495057" stroke-width="2.5" stroke-linecap="round"/>',
+ 'μολύβι':'<g transform="rotate(45 24 24)"><rect x="19" y="2" width="10" height="32" fill="#fab005"/><rect x="19" y="2" width="10" height="5" fill="#f783ac"/><path d="M19 34h10l-5 11z" fill="#ffe8cc"/><path d="M22.5 41h3l-1.5 4z" fill="#343a40"/></g>',
+ 'γόμα':'<g transform="rotate(-20 24 24)"><rect x="6" y="16" width="36" height="17" rx="3" fill="#ff8787"/><rect x="24" y="16" width="18" height="17" rx="3" fill="#4dabf7"/><rect x="24" y="16" width="5" height="17" fill="#4dabf7"/></g>'
 };
 function ic(n,s){ return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48">'+IC[n]+'</svg>'; }
 
-/* ---- η πόλη σαν φάκελοι: Πόλη › γειτονιά › μαγαζί › πράγμα ---- */
+/* ---- το πολυκατάστημα σαν φάκελοι ---- */
 var ID=0, REG={};
-function node(o,p){ o.id=++ID; o.parent=p||null; o.children=o.children||[]; REG[o.id]=o; return o; }
-var ROOT=node({name:CFG.root,kind:'root'});
-var ZP=[{x:15,y:15,w:320,h:195,stop:[175,230]},{x:365,y:15,w:320,h:195,stop:[525,230]},{x:365,y:250,w:320,h:180,stop:[350,342]}];
-var RP=[350,230];
-for(var zi=0;zi<CFG.zones.length;zi++){ var zc=CFG.zones[zi], z=node({name:zc.name,col:zc.col,kind:'zone',zi:zi},ROOT); ROOT.children.push(z);
-  for(var si=0;si<zc.shops.length;si++){ var sc=zc.shops[si]; z.children.push(node({name:sc[0],col:sc[1],items:sc[2].slice(),all:sc[2].slice(),kind:'shop'},z)); } }
-var STOPS=[ROOT].concat(ROOT.children);
-var TASKS=CFG.tasks;
+function N(name,kids,extra){ var n={id:++ID,name:name,children:kids||[],parent:null}; for(var k in extra) n[k]=extra[k]; REG[n.id]=n; for(var i=0;i<n.children.length;i++) n.children[i].parent=n; return n; }
+function S(name,col,items){ return N(name,[],{items:items,col:col}); }
+var ROOT=N('Πολυκατάστημα',[
+  N('Ρούχα',[ S('Παιδικά','#4dabf7',['κάλτσες','μπλούζα','σκούφος']), S('Παπούτσια','#a0632b',['παντόφλες','μπότες']) ],{lv:1}),
+  N('Παιχνίδια',[ S('Κούκλες','#f06595',['κούκλα','αρκουδάκι']), S('Αθλητικά','#40c057',['μπάλα','ρακέτα']) ],{lv:2}),
+  N('Σχολικά',[ S('Βιβλία','#7950f2',['παραμύθι','λεξικό']), S('Χαρτικά','#fab005',['τετράδιο','μολύβι','γόμα']) ],{lv:3})
+],{lv:0});
+var FLOORS=[ROOT].concat(ROOT.children);
+var LIST=['κάλτσες','μπάλα','τετράδιο','αρκουδάκι','μπότες','παραμύθι'];
+var FLN=['Ισόγειο','1ος όροφος','2ος όροφος','3ος όροφος'];
 function pathOf(n){ var a=[]; while(n){ a.unshift(n); n=n.parent; } return a; }
-function zoneOf(n){ return n.kind==='shop'?n.parent:n; }
-function stopOf(n){ return n.kind==='root'?RP:ZP[n.zi].stop; }
-function shopWith(item){ for(var i=0;i<ROOT.children.length;i++) for(var j=0;j<ROOT.children[i].children.length;j++){ var s=ROOT.children[i].children[j]; if(s.all.indexOf(item)>=0) return s; } return null; }
-function pills(n,last){ var a=pathOf(n), x=[]; for(var i=0;i<a.length;i++) x.push('<span class="pill">'+esc(a[i].name)+'</span>'); return x.join(ARR)+ARR+'<span class="pill" style="background:#fff9db;border-color:#ffd43b">'+esc(last)+'</span>'; }
+function floorOf(n){ return n.items?n.parent:n; }
+function ytop(lv){ return 20+(3-lv)*100; }
 
-var cur=ROOT, vx=RP[0], vy=RP[1], face=1, busy=false, ti=0, done=false;
-var DELIVER=CFG.mode==='deliver';
+var cur=ROOT, carY=ytop(0)+12, busy=false, li=0, bought=false;
 
-function vehicle(){
-  if(CFG.vehicle==='truck'){
-    var it=(ti<TASKS.length&&!done)?TASKS[ti].item:null;
-    return '<rect x="-38" y="-8" width="50" height="16" rx="2" fill="#1c7ed6"/>'+(it?'<g transform="translate(-34,-38) scale(.72)">'+IC[it]+'</g>':'')+
-      '<path d="M12-20h13l11 12v16H12z" fill="#e03131"/><path d="M16-16h8l8 9H16z" fill="#d0ebff"/><rect x="-40" y="6" width="78" height="5" fill="#495057"/>'+
-      '<circle cx="-24" cy="13" r="7" fill="#343a40"/><circle cx="-24" cy="13" r="3" fill="#ced4da"/><circle cx="24" cy="13" r="7" fill="#343a40"/><circle cx="24" cy="13" r="3" fill="#ced4da"/>';
+function drawBuilding(){
+  var s='<svg viewBox="8 12 684 416" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS,Segoe UI,Tahoma,sans-serif">';
+  s+='<rect width="700" height="440" fill="#d0ebff"/><rect x="10" y="14" width="680" height="410" fill="#f8f9fa" stroke="#868e96" stroke-width="3"/>';
+  var fl=floorOf(cur);
+  for(var T=0;T<4;T++) s+='<rect x="10" y="'+ytop(T)+'" width="680" height="100" fill="'+(T%2?'#e9ecef':'#f8f9fa')+'"/>';
+  s+='<rect x="120" y="'+ytop(fl.lv)+'" width="570" height="100" fill="#fff3bf"/>';
+  for(var L=0;L<4;L++){ var y=ytop(L), f=FLOORS[L];
+    s+='<g class="fl" data-lv="'+L+'"><rect x="138" y="'+(y+18)+'" width="124" height="64" rx="10" fill="#fff" stroke="#495057" stroke-width="2.5"/>';
+    s+='<text x="200" y="'+(y+40)+'" text-anchor="middle" font-size="14" fill="#495057">'+FLN[L]+'</text>';
+    s+='<text x="200" y="'+(y+66)+'" text-anchor="middle" font-size="'+(L?20:17)+'" font-weight="700" fill="#2d3436">'+esc(L?f.name:'Είσοδος')+'</text></g>';
+    if(L===0){
+      s+='<rect x="330" y="'+(y+30)+'" width="120" height="70" fill="#a5d8ff" stroke="#495057" stroke-width="3"/><line x1="390" y1="'+(y+30)+'" x2="390" y2="'+(y+100)+'" stroke="#495057" stroke-width="3"/>';
+      s+='<rect x="300" y="'+(y+6)+'" width="180" height="20" rx="5" fill="#c2255c"/><text x="390" y="'+(y+21)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">ΠΟΛΥΚΑΤΑΣΤΗΜΑ</text>';
+      s+='<g transform="translate(285,'+(y+56)+')"><rect x="-12" y="20" width="24" height="24" fill="#e8590c"/><circle cx="0" cy="8" r="16" fill="#40c057"/></g><g transform="translate(490,'+(y+56)+')"><rect x="-12" y="20" width="24" height="24" fill="#e8590c"/><circle cx="0" cy="8" r="16" fill="#40c057"/></g>';
+    } else for(var j=0;j<f.children.length;j++){ var sh=f.children[j], x=280+j*205;
+      s+='<g class="shopfront" data-id="'+sh.id+'"><rect x="'+x+'" y="'+(y+6)+'" width="195" height="94" fill="#fff"/>';
+      for(var k=0;k<7;k++) s+='<rect x="'+(x+k*28)+'" y="'+(y+6)+'" width="'+(k===6?27:28)+'" height="14" fill="'+(k%2?'#fff':sh.col)+'" stroke="'+sh.col+'" stroke-width="1"/>';
+      s+='<rect class="sign" x="'+(x+30)+'" y="'+(y+23)+'" width="135" height="24" rx="6" fill="#fff" stroke="'+sh.col+'" stroke-width="2"/><text x="'+(x+97)+'" y="'+(y+41)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#2d3436">'+esc(sh.name)+'</text>';
+      s+='<rect x="'+(x+8)+'" y="'+(y+52)+'" width="120" height="46" fill="#e7f5ff" stroke="#adb5bd" stroke-width="2"/>';
+      for(var q=0;q<Math.min(3,sh.items.length);q++) s+='<g transform="translate('+(x+12+q*38)+','+(y+60)+') scale(.68)">'+IC[sh.items[q]]+'</g>';
+      s+='<rect x="'+(x+138)+'" y="'+(y+52)+'" width="48" height="48" fill="#a5d8ff" stroke="#495057" stroke-width="2"/><circle cx="'+(x+178)+'" cy="'+(y+77)+'" r="2.5" fill="#495057"/></g>';
+    }
   }
-  return '<rect x="-38" y="-24" width="76" height="34" rx="8" fill="#fab005" stroke="#e67700" stroke-width="2"/><rect x="-32" y="-19" width="15" height="13" rx="2" fill="#d0ebff"/><rect x="-13" y="-19" width="15" height="13" rx="2" fill="#d0ebff"/><rect x="6" y="-19" width="15" height="13" rx="2" fill="#d0ebff"/>'+
-    '<g transform="translate(6.5,-19) scale(.3)">'+GIRLI+'</g><rect x="25" y="-19" width="10" height="22" rx="2" fill="#d0ebff"/><rect x="-38" y="-2" width="76" height="3" fill="#e67700"/>'+
-    '<circle cx="-22" cy="11" r="7" fill="#343a40"/><circle cx="-22" cy="11" r="3" fill="#ced4da"/><circle cx="22" cy="11" r="7" fill="#343a40"/><circle cx="22" cy="11" r="3" fill="#ced4da"/>';
+  s+='<rect x="24" y="16" width="96" height="406" fill="#adb5bd"/><line x1="72" y1="16" x2="72" y2="422" stroke="#868e96" stroke-width="2" stroke-dasharray="6 6"/>';
+  for(var Q=0;Q<5;Q++){ var sy=20+Q*100; s+='<rect x="8" y="'+(sy-1.25)+'" width="684" height="2.5" fill="#495057"/>'; }
+  s+='<g id="car"><rect x="28" y="0" width="88" height="84" rx="4" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="34" y="6" width="76" height="72" fill="#e9ecef"/>'+
+     '<g transform="translate(46,22) scale(1.1)">'+GIRLI+'</g><rect x="34" y="6" width="'+(busy?38:8)+'" height="72" fill="#ced4da" stroke="#868e96"/><rect x="'+(busy?72:102)+'" y="6" width="'+(busy?38:8)+'" height="72" fill="#ced4da" stroke="#868e96"/></g>';
+  s+='</svg>';
+  $('bld').innerHTML=s; placeCar();
 }
-function tree(x,y,s){ return '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-3" y="0" width="6" height="16" fill="#8d5524"/><circle cx="0" cy="-6" r="13" fill="#40c057"/><circle cx="-8" cy="2" r="9" fill="#37b24d"/><circle cx="8" cy="2" r="9" fill="#2f9e44"/></g>'; }
-function shopFront(sh,x,y,w,h){
-  var s='<g class="shop" data-id="'+sh.id+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" stroke="#adb5bd" stroke-width="2"/>';
-  for(var k=0;k*16<w;k++) s+='<rect x="'+(x+k*16)+'" y="'+y+'" width="'+Math.min(16,w-k*16)+'" height="14" fill="'+(k%2?'#fff':sh.col)+'"/>';
-  var fs=15, fit=(sh.name.length*fs*0.6>w-14)?' textLength="'+(w-14)+'" lengthAdjust="spacingAndGlyphs"':'';
-  s+='<rect class="sign" x="'+(x+4)+'" y="'+(y+18)+'" width="'+(w-8)+'" height="24" rx="5" fill="#fff" stroke="'+sh.col+'" stroke-width="2"/><text x="'+(x+w/2)+'" y="'+(y+35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#2d3436" '+FONT+fit+'>'+esc(sh.name)+'</text>';
-  s+='<rect x="'+(x+6)+'" y="'+(y+47)+'" width="'+(w-12)+'" height="42" fill="#e7f5ff" stroke="#adb5bd" stroke-width="2"/>';
-  for(var q=0;q<Math.min(2,sh.items.length);q++) s+='<g transform="translate('+(x+w/2-38+q*40)+','+(y+50)+') scale(.75)">'+IC[sh.items[q]]+'</g>';
-  s+='<rect x="'+(x+w/2-13)+'" y="'+(y+h-36)+'" width="26" height="36" fill="#a5d8ff" stroke="#495057" stroke-width="2"/><circle cx="'+(x+w/2+8)+'" cy="'+(y+h-18)+'" r="2" fill="#495057"/></g>';
-  return s;
-}
-function drawMap(){
-  var s='<svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">', z=zoneOf(cur);
-  s+='<rect width="700" height="440" fill="#e9fac8"/>';
-  s+='<rect x="0" y="215" width="700" height="30" fill="#adb5bd"/><rect x="335" y="230" width="30" height="210" fill="#adb5bd"/><path d="M0 230H700M350 245V440" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>';
-  /* σταθμός */
-  if(z===ROOT) s+='<rect x="162" y="258" width="170" height="125" rx="14" fill="#fff3bf" stroke="#fab005" stroke-width="4" stroke-dasharray="8 5"/>';
-  s+='<g class="zone" data-z="root"><rect x="177" y="290" width="140" height="62" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/><path d="M170 292l77-26 77 26z" fill="#e03131"/>'+
-     '<rect x="190" y="300" width="114" height="22" rx="17" fill="#fff" stroke="#e03131" stroke-width="2"/><text x="247" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#2d3436" '+FONT+'>ΣΤΑΘΜΟΣ</text>'+
-     '<rect x="234" y="328" width="26" height="24" fill="#a5d8ff" stroke="#495057" stroke-width="2"/>'+
-     '<rect x="187" y="358" width="120" height="22" rx="18" fill="#fff" stroke="#495057" stroke-width="2"/><text x="247" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#2d3436" '+FONT+'>'+esc(CFG.root)+'</text></g>';
-  s+=tree(60,290,1)+tree(110,280,.8)+tree(310,410,.8);
-  for(var i=0;i<ROOT.children.length;i++){ var zn=ROOT.children[i], p=ZP[i], on=(zn===z);
-    s+='<g class="zone" data-z="'+zn.id+'"><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="14" fill="'+(on?'#fff9db':'#fff')+'" fill-opacity="'+(on?1:.55)+'" stroke="'+(on?'#fab005':zn.col)+'" stroke-width="'+(on?5:3)+'"'+(on?' stroke-dasharray="10 5"':'')+'/>';
-    var nw=zn.name.length*11+30;
-    s+='<rect x="'+(p.x+p.w/2-nw/2)+'" y="'+(p.y+8)+'" width="'+nw+'" height="28" rx="8" fill="'+zn.col+'"/><text x="'+(p.x+p.w/2)+'" y="'+(p.y+28)+'" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" '+FONT+'>'+esc(zn.name)+'</text>';
-    var n=zn.children.length, sw=n===3?98:120, gap=n===3?6:20, sx=p.x+(p.w-(n*sw+(n-1)*gap))/2;
-    for(var j=0;j<n;j++) s+=shopFront(zn.children[j],sx+j*(sw+gap),p.y+42,sw,128);
-    s+='</g>';
-    var st=p.stop; s+='<g transform="translate('+(i===2?st[0]-28:st[0]-48)+','+(i===2?st[1]-40:st[1]-50)+')"><rect x="-1.5" y="0" width="3" height="26" fill="#495057"/><circle cx="0" cy="-2" r="9" fill="#1971c2" stroke="#fff" stroke-width="2"/><path d="M-4-6h8v6h-8z" fill="#fff"/></g>';
-  }
-  s+='<g id="veh">'+vehicle()+'</g></svg>';
-  $('map').innerHTML=s; placeV();
-}
-function placeV(){ var v=$('veh'); if(v) v.setAttribute('transform','translate('+vx+','+vy+') scale('+face+',1)'); }
+function placeCar(){ var c=$('car'); if(c) c.setAttribute('transform','translate(0,'+carY+')'); }
 function drawInside(){
   var h='<div class="inside"><div class="awn" style="background-image:repeating-linear-gradient(90deg,'+cur.col+' 0,'+cur.col+' 30px,#fff 30px,#fff 60px)"></div><div class="sname">'+esc(cur.name)+'</div><div class="shelf">';
-  for(var i=0;i<cur.items.length;i++){ var it=cur.items[i];
-    if(DELIVER) h+='<div class="prod still'+(done&&TASKS[ti]&&TASKS[ti].item===it?' new':'')+'">'+ic(it,56)+esc(it)+'</div>';
-    else h+='<button class="prod" data-p="'+esc(it)+'">'+ic(it,64)+esc(it)+'</button>'; }
-  h+='</div>';
-  if(DELIVER&&!done&&ti<TASKS.length) h+='<button class="btn drop" id="drop">Άφησε εδώ: '+ic(TASKS[ti].item,30)+' '+esc(TASKS[ti].item)+'</button>';
-  $('map').innerHTML=h+'</div>';
+  for(var i=0;i<cur.items.length;i++) h+='<button class="prod" data-p="'+esc(cur.items[i])+'">'+ic(cur.items[i],64)+esc(cur.items[i])+'</button>';
+  $('bld').innerHTML=h+'</div></div>';
 }
 function drawBar(){
   var u=$('up'); u.innerHTML=UP+'Βγες'; u.disabled=!cur.parent;
   var p=pathOf(cur), a=[]; for(var i=0;i<p.length;i++) a.push('<span class="crumb" data-id="'+p[i].id+'">'+esc(p[i].name)+'</span>');
   $('path').innerHTML=a.join('<span class="sep"><svg width="10" height="14" viewBox="0 0 10 14" style="vertical-align:middle"><path d="M2 2l5 5-5 5" stroke="#868e96" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
 }
-function face2(s){ return CFG.vehicle==='truck'?'<svg width="'+s+'" height="'+s+'" viewBox="-42 -42 84 60">'+vehicle()+'</svg>':girl(s); }
 var BARR='<svg width="30" height="22" viewBox="0 0 30 22" style="margin:0 2px"><path d="M3 11h20M15 4l8 7-8 7" stroke="#c2255c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function bubbleHTML(list,i,got,icon){
   var h='<div class="row">'+girl(46);
@@ -247,85 +193,59 @@ function bubbleHTML(list,i,got,icon){
 }
 
 function drawSide(){
-  if(CFG.overlay){ var nm=[]; for(var q=0;q<TASKS.length;q++) nm.push(TASKS[q].item); $('bub').innerHTML=bubbleHTML(nm,ti,done,ic); if($('again')) $('again').onclick=restart; if($('next')) $('next').onclick=nextTask; return; }
-  var h='', fin=ti>=TASKS.length;
-  if(fin) h='<div class="who">'+face2(54)+'<div class="want"><b style="color:#2f9e44">Μπράβο!</b><button class="btn" id="again" style="margin-top:2px">Παίξε ξανά</button></div></div>';
-  else if(done) h='<div class="who">'+face2(54)+'<div class="want">'+CFG.doneTxt+'<br><button class="btn green" id="next" style="margin-top:2px">Επόμενο</button></div></div>';
-  else { var t=TASKS[ti];
-    if(CFG.mode==='errand') h='<div class="who">'+girl(54)+'<div class="task"><span class="time">'+t.time+'</span><br>'+esc(t.text)+'</div></div>';
-    else if(DELIVER) h='<div class="who">'+face2(54)+'<div class="want">Το φορτηγάκι φέρνει:<b>'+ic(t.item,26)+esc(t.item)+'</b></div></div>';
-    else h='<div class="who">'+girl(54)+'<div class="want">Η Μαρία θέλει:<b>'+esc(t.item)+'</b></div></div>';
-  }
-  h+='<ul class="list">';
-  for(var i=0;i<TASKS.length;i++){ var ok=i<ti||(i===ti&&done), nw=(i===ti&&!done);
-    h+='<li class="'+(ok?'done':(nw?'now':''))+'">'+(ok?TICK:(nw?NOW:DOT))+(CFG.mode==='errand'?'<span class="tm">'+TASKS[i].time+'</span>'+esc(TASKS[i].short):(DELIVER?ic(TASKS[i].item,18):'')+esc(TASKS[i].item))+'</li>'; }
-  $('task').innerHTML=h+'</ul>';
-  if($('again')) $('again').onclick=restart; if($('next')) $('next').onclick=nextTask;
-  if(CFG.noStops) return;
-  $('vt').innerHTML=CFG.vehicle==='truck'?'Φορτηγάκι':'Λεωφορείο';
-  var l='', zc=cur.kind==='shop'?null:cur;
-  for(var k=0;k<STOPS.length;k++) l+='<button class="lbtn'+(STOPS[k]===zc?' on':'')+'" data-s="'+k+'">'+(k?esc(STOPS[k].name):'Σταθμός')+'</button>';
-  $('stops').innerHTML=l;
+  var h='';
+  if(li>=LIST.length) h='<div class="who">'+girl(40)+'<div class="want"><b style="color:#2f9e44">Μπράβο!</b><button class="btn" id="again" style="margin-top:2px">Παίξε ξανά</button></div></div>';
+  else h='<div class="who">'+girl(40)+(bought?'<div class="want">Το βρήκες!<br><button class="btn green" id="next" style="margin-top:2px">Επόμενο</button></div>':'<div class="want">Η Μαρία θέλει:<b>'+esc(LIST[li])+'</b></div>')+'</div>';
+  h+='<ul class="list">'; for(var i=0;i<LIST.length;i++) h+='<li class="'+(i<li||(i===li&&bought)?'done':(i===li?'now':''))+'">'+(i<li||(i===li&&bought)?TICK:(i===li?NOW:DOT))+esc(LIST[i])+'</li>'; h+='</ul>';
+  $('bub').innerHTML=bubbleHTML(LIST,li,bought,ic);
+  if($('again')) $('again').onclick=restart; if($('next')) $('next').onclick=nextItem;
+  var l=''; for(var L=3;L>=0;L--) l+='<button class="lbtn'+(floorOf(cur).lv===L&&!cur.items?' on':'')+'" data-lv="'+L+'"><span>'+(L?L:'Ι')+'</span><br>'+(L?esc(FLOORS[L].name):'Είσοδος')+'</button>';
+  if($('lift')) $('lift').innerHTML=l;
 }
-function drawAll(){ drawBar(); drawSide(); if(cur.kind==='shop') drawInside(); else drawMap(); }
+function drawAll(){ drawBar(); drawSide(); if(cur.items) drawInside(); else drawBuilding(); }
 function say(t,k){ var m=$('msg'); m.className='msg'+(k?' '+k:''); m.innerHTML=t; }
-var VN=CFG.vehicle==='truck'?'το φορτηγάκι':'το λεωφορείο';
-function where(){
-  if(cur.kind==='shop') return DELIVER?'Μπήκες στο μαγαζί «'+esc(cur.name)+'». Ταιριάζει εδώ «'+esc(TASKS[ti]?TASKS[ti].item:'')+'»; Αν ναι, πάτα <b>Άφησε εδώ</b>.':'Μπήκες: <b>'+esc(cur.name)+'</b>. Βρες αυτό που χρειάζεται η Μαρία!';
-  if(cur.kind==='root') return 'Είσαι στον <b>σταθμό</b> της πόλης. Πάτα μια γειτονιά για να πάει εκεί '+VN+'!';
-  return 'Είσαι στη γειτονιά <b>'+esc(cur.name)+'</b>. '+(DELIVER?'Διάλεξε σε ποιο μαγαζί θα αφήσεις το εμπόρευμα.':'Μπες σε '+(CFG.word==='μέρος'?'ένα μέρος':'ένα μαγαζί')+'!');
-}
-function ride(t,cb){
-  var a=stopOf(zoneOf(cur)), b=stopOf(t), pts=[a];
-  if(zoneOf(cur)!==ROOT&&t!==ROOT) pts.push(RP); pts.push(b);
-  var L=[0],i; for(i=1;i<pts.length;i++) L.push(L[i-1]+Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]));
-  var total=L[L.length-1], t0=null; busy=true;
+function where(){ if(cur.items) return 'Μπήκες στο μαγαζί «'+esc(cur.name)+'». Βρες αυτό που θέλει η Μαρία!'; if(!cur.parent) return 'Η Μαρία είναι στην <b>είσοδο</b>. Πάτα έναν όροφο για να πάει εκεί με το ασανσέρ!'; return 'Η Μαρία είναι στον '+['','1ο όροφο','2ο όροφο','3ο όροφο'][cur.lv]+': <b>'+esc(cur.name)+'</b>. Μπες σε ένα μαγαζί!'; }
+
+function ride(lv,done){
+  var target=ytop(lv)+12; busy=true; drawBuilding();
   var raf=window.requestAnimationFrame||function(f){return setTimeout(function(){f(+new Date());},16);};
-  function st(ts){ if(t0===null) t0=ts; var d=Math.min(total,(ts-t0)*0.4), k=1; while(k<L.length-1&&L[k]<d) k++;
-    var p=pts[k-1], q=pts[k], seg=L[k]-L[k-1], f=seg?(d-L[k-1])/seg:1;
-    if(q[0]!==p[0]) face=q[0]>p[0]?1:-1;
-    vx=p[0]+(q[0]-p[0])*f; vy=p[1]+(q[1]-p[1])*f-Math.abs(Math.sin(d/12)); placeV();
-    if(d<total) raf(st); else { vx=b[0]; vy=b[1]; busy=false; cb(); } }
+  var from=carY, t0=null, dur=Math.max(300,Math.abs(target-from)*4);
+  function st(ts){ if(t0===null) t0=ts; var f=Math.min(1,(ts-t0)/dur), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+    carY=from+(target-from)*e; placeCar(); if(f<1) raf(st); else { busy=false; done(); } }
   raf(st);
 }
-function goStop(t){
+function goFloor(lv){
   if(busy) return;
-  if(cur.kind==='shop'){ say('Είσαι μέσα: «'+esc(cur.name)+'». Πάτα πρώτα <b>Βγες</b>.','no'); return; }
-  if(cur===t){ say(where()); return; }
-  say(CFG.vehicle==='truck'?'Το φορτηγάκι ξεκινά...':'Το λεωφορείο ξεκινά...'); ride(t,function(){ cur=t; drawAll(); say(where()); });
+  if(cur.items){ say('Είσαι μέσα στο μαγαζί «'+esc(cur.name)+'». Πάτα πρώτα <b>Βγες</b>.','no'); return; }
+  if(cur.lv===lv){ say(where()); return; }
+  say('Το ασανσέρ κινείται...'); ride(lv,function(){ cur=FLOORS[lv]; drawAll(); say(where()); });
 }
-function exitTo(t){ if(busy) return; if(cur.kind==='shop'){ cur=cur.parent; drawAll(); if(t===cur){ say('Βγήκες έξω. '+where()); return; } } goStop(ROOT); }
+function exitTo(t){ /* t πρόγονος του cur */
+  if(busy) return;
+  if(cur.items){ cur=cur.parent; if(t===cur){ drawAll(); say('Βγήκες από το μαγαζί. '+where()); return; } }
+  drawAll(); goFloor(0);
+}
 $('up').onclick=function(){ if(cur.parent) exitTo(cur.parent); };
 $('path').onclick=function(e){ var c=e.target.closest?e.target.closest('.crumb'):null; if(!c) return; var t=REG[c.getAttribute('data-id')]; if(t!==cur) exitTo(t); };
-if(!CFG.noStops) $('stops').onclick=function(e){ var b=e.target.closest?e.target.closest('.lbtn'):null; if(b) goStop(STOPS[+b.getAttribute('data-s')]); };
-$('map').onclick=function(e){
+if($('lift')) $('lift').onclick=function(e){ var b=e.target.closest?e.target.closest('.lbtn'):null; if(b) goFloor(+b.getAttribute('data-lv')); };
+$('bld').onclick=function(e){
   if(busy||!e.target.closest) return;
-  if(e.target.closest('#drop')){
-    var t=TASKS[ti];
-    if(cur===t.shop){ done=true; cur.items.push(t.item); drawInside(); drawSide(); say('<b>Μπράβο! Το άφησες στο σωστό μαγαζί!</b> Διαδρομή: '+pills(cur,t.item),'ok'); }
-    else say('Δεν ταιριάζει «'+esc(t.item)+'» στο μαγαζί «'+esc(cur.name)+'». Ψάξε άλλο μαγαζί!','no');
-    return; }
   var p=e.target.closest('.prod');
-  if(p&&!DELIVER){ if(done||ti>=TASKS.length) return; var n=p.getAttribute('data-p'), want=TASKS[ti].item;
-    if(n===want){ done=true; p.className='prod good'; drawSide(); say('<b>Μπράβο! '+CFG.okTxt+'</b> Διαδρομή: '+pills(cur,n),'ok'); }
-    else { p.className='prod bad'; say('Αυτό είναι «'+esc(n)+'». '+(CFG.mode==='errand'?'Δεν είναι αυτό που χρειάζεται η Μαρία.':'Η Μαρία θέλει «'+esc(want)+'».'),'no'); }
+  if(p){ if(bought||li>=LIST.length) return; var n=p.getAttribute('data-p');
+    if(n===LIST[li]){ bought=true; p.className='prod good'; drawSide();
+      var a=pathOf(cur), x=[]; for(var i=0;i<a.length;i++) x.push('<span class="pill">'+esc(a[i].name)+'</span>');
+      say('<b>Μπράβο!</b> Διαδρομή: '+x.join(ARR)+ARR+'<span class="pill" style="background:#fff9db;border-color:#ffd43b">'+esc(n)+'</span>','ok');
+    } else { p.className='prod bad'; say('Αυτό είναι «'+esc(n)+'». Η Μαρία θέλει «'+esc(LIST[li])+'».','no'); }
     return; }
-  var s=e.target.closest('.shop');
+  var s=e.target.closest('.shopfront');
   if(s){ var sh=REG[s.getAttribute('data-id')];
     if(sh.parent===cur){ cur=sh; drawAll(); say(where()); }
-    else say('Το «'+esc(sh.name)+'» είναι σε άλλη γειτονιά. Πάτα πρώτα τη γειτονιά του για να πάει εκεί '+VN+'!','no');
+    else say('Το μαγαζί «'+esc(sh.name)+'» είναι σε άλλον όροφο. Πάτα πρώτα τον όροφο για να πάει εκεί το ασανσέρ!','no');
     return; }
-  var z=e.target.closest('.zone'); if(z){ var id=z.getAttribute('data-z'); goStop(id==='root'?ROOT:REG[id]); }
+  var f=e.target.closest('.fl'); if(f) goFloor(+f.getAttribute('data-lv'));
 };
-function nextTask(){ ti++; done=false; drawAll(); if(ti<TASKS.length) say(CFG.nextTxt); else say('<b>'+CFG.endTxt+'</b>','ok'); }
-function restart(){
-  ti=0; done=false; cur=ROOT; vx=RP[0]; vy=RP[1]; face=1;
-  for(var i=0;i<ROOT.children.length;i++) for(var j=0;j<ROOT.children[i].children.length;j++){ var s=ROOT.children[i].children[j]; s.items=s.all.slice(); }
-  for(i=0;i<TASKS.length;i++){ TASKS[i].shop=shopWith(TASKS[i].item); if(DELIVER){ var it=TASKS[i].shop.items; it.splice(it.indexOf(TASKS[i].item),1); } }
-  drawAll(); say(CFG.startTxt);
-}
-if(CFG.overlay){ var sd=document.querySelector('.side'); sd.parentNode.removeChild(sd); $('map').style.height='536px'; W=880; H=CFG.H||690; } else $('bub').parentNode.removeChild($('bub'));
-if(CFG.noStops&&$('stopc')) $('stopc').parentNode.removeChild($('stopc'));
+function nextItem(){ li++; bought=false; drawSide(); if(li<LIST.length) say('Τώρα η Μαρία θέλει «'+esc(LIST[li])+'». Ξεκίνα από εκεί που είσαι.'); else say('<b>Μπράβο! Η Μαρία βρήκε όλα όσα ήθελε!</b>','ok'); }
+function restart(){ li=0; bought=false; cur=ROOT; carY=ytop(0)+12; drawAll(); say('Πάτα έναν όροφο για να πάει εκεί το ασανσέρ και βρες αυτό που θέλει η Μαρία!'); }
 restart();
 (function(){
   var box=document.getElementById('box'), fr=document.getElementById('frame'), b=document.getElementById('fs');
