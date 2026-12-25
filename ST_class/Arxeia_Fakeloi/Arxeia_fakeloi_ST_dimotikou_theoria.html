@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--accent:#7048e8}
-body{margin:0;background:#fff8e8;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
+body{margin:0;background:#f5f0ff;color:#2d3436;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.45}
 header{background:var(--accent);color:#fff;text-align:center;padding:8px 12px}
 header h1{margin:0;font-size:24px;display:flex;align-items:center;justify-content:center}
 header h1 .svi{margin-right:10px}
@@ -76,9 +76,13 @@ main{max-width:1100px;margin:0 auto;padding:14px 10px 20px}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(max-width:900px){body{font-size:16px}header h1{font-size:20px}.arrow{width:42px;height:42px}.car>.arrow{margin:0 4px}.stage{padding:8px}.files{min-height:200px;padding:6px}.item{width:84px;font-size:13px;margin:3px}.item .svi{width:36px!important;height:36px!important}.node{font-size:14px;padding:3px 7px}.addr{font-size:15px}main{padding:8px 4px}}
 @media(max-width:560px){.grid{display:block}.grid>.panel+.panel{margin:10px 0 0}}
+body::after{content:'';position:fixed;left:0;top:0;right:0;bottom:0;border:1px solid #d3d3d3;pointer-events:none;z-index:9998}
+#fsb{position:fixed;top:5px;right:5px;z-index:9999;width:36px;height:36px;border-radius:8px;border:1px solid #ced4da;background:rgba(255,255,255,.9);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#fsb:hover{background:#f1f3f5}
 </style>
 </head>
 <body>
+<button id="fsb" type="button"></button>
 <header><h1><span id="logo"></span>Δέντρα φακέλων</h1></header>
 <main>
   <div class="car">
@@ -168,6 +172,19 @@ $('#reset').onclick=load;
 document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(k-1);else if(e.key==='ArrowRight')go(k+1);});
 window.addEventListener('resize',function(){draw();});
 load();
+(function(){
+var B=document.getElementById('fsb');
+var EXP='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#495057" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CMP='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="#495057" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function btn(){var on=!!document.fullscreenElement;B.innerHTML=on?CMP:EXP;B.title=on?'Έξοδος από πλήρη οθόνη':'Πλήρης οθόνη';}
+B.onclick=function(){
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  var el=document.documentElement;
+  if(document.fullscreenEnabled&&el.requestFullscreen){el.requestFullscreen().catch(function(){window.open(location.href,'_blank');});}
+  else window.open(location.href,'_blank');};
+document.addEventListener('fullscreenchange',function(){btn();setTimeout(draw,60);});
+btn();
+})();
 </script>
 </body>
 </html>
