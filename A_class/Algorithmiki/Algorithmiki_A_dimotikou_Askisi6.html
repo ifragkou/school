@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Μέρος των εικόνων: Fluent Emoji, Copyright (c) Microsoft Corporation, άδεια MIT:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Άσκηση 6 – Ένωσε τις τελείες</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.4;color:#14213D;background:#E9F0F8;min-height:100vh}
+button,input{font:inherit;color:inherit}
+header{background:#14213D;color:#fff;padding:10px 20px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px}
+header h1{font-size:22px;margin:0 0 10px;font-weight:700}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}
+#tabs button{border:0;background:#2C3E63;color:#fff;font-weight:700;font-size:19px;min-width:62px;height:46px;border-radius:10px 10px 0 0;cursor:pointer}
+#tabs button:hover{background:#3D5486}
+#tabs button[aria-selected=true]{background:#fff;color:#14213D}
+#acts{background:#fff;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #C5D2E2}
+#acts button{border:2px solid #C5D2E2;background:#fff;border-radius:22px;min-height:42px;padding:4px 16px;cursor:pointer;font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+#acts button:hover{border-color:#1457A8}
+#acts button[aria-current=true]{background:#1457A8;border-color:#1457A8;color:#fff}
+main{max-width:1060px;margin:0 auto;padding:16px 20px 28px}
+.top{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}
+.top h2{margin:0;font-size:26px;line-height:1.2}
+.top p{margin:4px 0 0;max-width:54em}
+.dots{display:flex;gap:6px;flex:none}
+.dots button,.ar{width:40px;height:40px;border-radius:50%;border:2px solid #7488A5;background:#fff;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.dots button:hover,.ar:hover{background:#D5E8FB}
+.dots button.ok{background:#1457A8;border-color:#1457A8;color:#fff}
+.dots button.now{box-shadow:0 0 0 4px #E8720C}
+.ar{border-radius:10px;background:#14213D;border-color:#14213D;color:#fff;width:46px}
+.ar:hover{background:#3D5486}
+.go{display:flex;gap:12px;align-items:center}
+.stg{background:#fff;border-radius:14px;margin-top:14px;padding:20px;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#fb{position:sticky;bottom:8px;z-index:20;box-shadow:0 2px 10px rgba(20,33,61,.22);min-height:60px;margin-top:12px;display:flex;align-items:center;gap:14px;border-radius:12px;padding:8px 16px;font-weight:600}
+#fb.ok{background:#D5E8FB}#fb.no{background:#FDE3CC}#fb.info{background:#fff}#fb.info:empty{visibility:hidden}
+#fb span{flex:1}
+.b{border:0;background:#1457A8;color:#fff;font-weight:700;border-radius:10px;min-height:46px;padding:8px 22px;cursor:pointer}
+.b:hover{background:#0D3F7C}
+.b.o{background:#fff;color:#14213D;border:2px solid #7488A5}
+.b.o:hover{background:#EDF3FA;border-color:#1457A8}
+.b.g{background:#B84E00}.b.g:hover{background:#8F3C00}
+.b:disabled{opacity:.45;cursor:default}
+button:focus-visible,.drg:focus-visible,.zone:focus-visible,input:focus-visible{outline:4px solid #E8720C;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%}
+.big{font-size:24px;font-weight:700;text-align:center}
+.mid{font-size:20px;text-align:center}
+.small{font-size:16px}
+.drg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.drg.pick{box-shadow:0 0 0 4px #E8720C}
+.drg.away{opacity:.3}
+.drg.lock{cursor:default;touch-action:auto}
+.fly{position:fixed;z-index:99;pointer-events:none;margin:0!important;transform:rotate(2deg)}
+.zone.over{background:#FDE3CC!important}
+.card{background:#fff;border:2px solid #9DB0C6;border-radius:12px;padding:6px;width:140px;text-align:center;font-size:16px;line-height:1.2;font-weight:600}
+.card svg{display:block;width:100%;height:auto;border-radius:8px}
+.card.good{border-color:#1457A8;background:#D5E8FB}
+.slot{width:156px;min-height:156px;border:3px dashed #7488A5;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#F5F8FC;position:relative;padding:5px}
+.slot>b.num{position:absolute;top:4px;left:10px;color:#5A6D89;font-size:20px}
+.slot .card{z-index:1}
+.tray{min-height:70px;min-width:300px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;padding:8px;border-radius:12px}
+.word{background:#fff;border:2px solid #9DB0C6;border-radius:10px;padding:9px 14px;font-weight:600;font-size:17px;line-height:1.25}
+.word.good{border-color:#1457A8;background:#D5E8FB}
+.word.bad{border-color:#B84E00;background:#FDE3CC}
+.scene svg{display:block;max-width:100%;height:auto}
+.gridb{display:grid;gap:4px}
+.gridb button{width:58px;height:58px;border:0;background:#CFE3C6;border-radius:8px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.gridb button:hover{background:#B4D3A6}
+.beads{position:relative;display:flex}
+.bead{width:54px;height:62px;border:0;background:none;padding:4px 2px;cursor:pointer;touch-action:none}
+.bead svg{pointer-events:none;display:block;margin:auto}
+.frame{position:absolute;top:-5px;height:72px;border:5px solid #E8720C;border-radius:14px;pointer-events:none;transition:left .45s,width .15s}
+.picket{border:0;background:none;padding:0;cursor:pointer}
+.picket.sel{outline:4px solid #E8720C;border-radius:6px}
+.fall{height:210px;width:100%;position:relative;overflow:hidden;border-radius:12px;background:#E9F0F8}
+.fall>div{position:absolute;left:50%;transform:translateX(-50%);animation:fall 7s linear forwards;background:#fff;border-radius:12px;padding:14px 22px;font-size:22px;font-weight:700;width:max-content;max-width:90%;text-align:center}
+@keyframes fall{from{top:4px}to{top:136px}}
+.flow{position:relative;width:450px;height:360px;flex:none}
+.flow>svg{position:absolute;left:0;top:0}
+.fn{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;line-height:1.1}
+.fn>svg{position:absolute;left:0;top:0}
+.fn>span{position:relative;padding:0 10px}
+.fn.dia>span{padding:0 32px;font-size:14px}
+.fs{position:absolute;border-radius:12px}
+.ball{position:absolute;width:24px;height:24px;border-radius:50%;background:#E8720C;border:3px solid #14213D;transition:left .7s,top .7s;z-index:3}
+table{border-collapse:collapse}
+td,th{border:1px solid #9DB0C6;padding:7px 14px;text-align:center}
+th{background:#E9F0F8}
+td.l{text-align:left}
+input.n{width:84px;height:44px;text-align:center;border:2px solid #7488A5;border-radius:8px;font-weight:700;font-size:20px}
+input.w{width:min(420px,100%);height:46px;border:2px solid #7488A5;border-radius:8px;padding:0 12px}
+input.bad{border-color:#B84E00;background:#FDE3CC}
+.bin{border:3px dashed #7488A5;border-radius:14px;padding:10px;min-height:128px;display:flex;flex-direction:column;gap:7px;background:#F5F8FC}
+.bin h3{margin:0;font-size:18px;text-align:center}
+.box{width:130px;text-align:center;font-weight:700}
+.box>div{height:92px;border:4px solid #1457A8;border-top-width:0;border-radius:0 0 12px 12px;background:#D5E8FB;display:flex;align-items:center;justify-content:center;font-size:36px;transition:background .3s}
+.box.hit>div{background:#FFC68F}
+.cmd{padding:7px 14px;border-radius:8px;font-weight:600}
+.cmd.on{background:#FFC68F}
+.fc{width:92px;height:124px;border-radius:12px;border:3px solid #14213D;background:#1457A8;color:#fff;font-size:38px;font-weight:700;cursor:pointer;transition:transform .2s}
+.fc.up{background:#fff;color:#14213D}
+.fc.sel{transform:translateY(-10px);border-color:#E8720C}
+.fc.done{background:#D5E8FB;color:#14213D}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px}
+.bars i{width:32px;background:#7FA6D3;border-radius:5px 5px 0 0;display:block}
+.bars i.c{background:#E8720C}
+.bars.fin i{background:#1457A8}
+.shelf{display:flex;border-bottom:12px solid #8A5A34;align-items:flex-end;max-width:100%}
+.shelf button{width:29px;height:120px;margin:0 1px;border:0;border-radius:4px 4px 0 0;background:#1457A8;color:#fff;padding:0;font-size:13px;font-weight:700;cursor:pointer}
+.shelf button:nth-child(3n){height:110px;background:#0D3F7C}
+.shelf button.out{background:#D3DCE7;color:#5A6D89}
+.shelf button.open{background:#FFC68F;color:#14213D}
+.shelf button.hit{background:#E8720C;color:#14213D}
+.tree{position:relative;margin:auto}
+.tree>svg{position:absolute;left:0;top:0}
+.tree text{paint-order:stroke;stroke:#fff;stroke-width:5px}
+.tn{position:absolute;width:118px;min-height:42px;border-radius:9px;border:2px solid #9DB0C6;background:#fff;font-size:14px;line-height:1.15;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;overflow-wrap:anywhere}
+.tn.leaf{background:#E9F0F8;border-radius:21px}
+.tn.path{border-color:#E8720C;border-width:3px;background:#FFF0E2}
+.scroll{overflow-x:auto;max-width:100%;width:100%}
+.train{transition:transform .8s ease-in}
+.reveal{animation:pop .35s}
+@keyframes pop{from{transform:scale(.7)}to{transform:none}}
+
+.nocap{width:146px}
+.film svg{border:1px solid #CCCCCC;border-radius:10px;box-sizing:content-box}
+.cb,#cd{display:none}
+.s0 .top,#de{display:none}.s0 #caro{margin-top:4px!important}.car main{max-width:1240px}.s0 main{max-width:1120px}.car .top{justify-content:center;text-align:center}.car .top h2{font-size:24px}.car .top p{margin:0 auto;font-weight:600}
+.car #caro{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:16px;align-items:center;margin-top:12px}.car .stg{margin-top:0;min-height:450px}.s0 .stg{min-height:520px}
+.car .stg{padding-left:12px;padding-right:12px}.stg.win .slot.zone:not(.seq),.stg.win .monf{border:3px solid #45A063}.seqrow{padding:6px;border-radius:18px}.stg.win .seqrow{box-shadow:0 0 0 3px #45A063}
+#fb{position:absolute!important;width:1px;height:1px;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;box-shadow:none!important}
+.zok{outline:3px solid #45A063!important;outline-offset:0}.zbad{outline:3px solid #D9746C!important;outline-offset:0}
+.card.good{border-color:#9DB0C6;background:#fff}.card.wrong{border-color:#D9746C;box-shadow:0 0 0 1px #D9746C}
+.film{display:flex;flex-direction:column;align-items:center;gap:8px}
+.car .cb{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border:0;border-radius:50%;background:#14213D;color:#fff;cursor:pointer;padding:0}.cb svg{width:32px;height:32px}.cb:hover{background:#3D5486}
+#view{position:relative;min-width:0}#view.mv{overflow:hidden;border-radius:14px}
+.stg.old{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.iR{animation:iR .4s ease-out}.iL{animation:iL .4s ease-out}.oL{animation:oL .4s ease-out forwards}.oR{animation:oR .4s ease-out forwards}
+@keyframes iR{from{transform:translateX(100%)}}@keyframes iL{from{transform:translateX(-100%)}}@keyframes oL{to{transform:translateX(-100%)}}@keyframes oR{to{transform:translateX(100%)}}
+.car #cd{display:flex;gap:4px;justify-content:center;margin-top:8px}#cd button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#cd button::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid #5A6D89;background:#fff}#cd button.ok::before{background:#45A063;border-color:#45A063}#cd button.now::before{width:20px;height:20px;box-shadow:0 0 0 3px #E8720C}
+.pickbox{padding:8px;border-radius:14px}.g6{display:grid;grid-template-columns:repeat(6,auto);gap:10px;justify-content:center}.g6 .card{width:130px;font-size:15px}
+#tabs button{padding:0 16px;font-size:18px}
+.card.grp{width:150px}.card.hovc:not(.lock):hover,.card.hovc:not(.lock):focus-visible{border-color:#1F6FD6;box-shadow:0 0 0 2px #1F6FD6}.small{font-size:15px;font-weight:600;color:#44566F}
+.mk{display:grid;grid-template-columns:minmax(0,250px) minmax(0,300px) minmax(0,220px);gap:24px;justify-content:center;align-items:center}
+.inl{display:flex;flex-direction:column;gap:8px}.ins{display:flex;align-items:center;gap:10px;border:3px solid #C9D4E2;border-radius:12px;padding:5px 10px;min-height:56px;font-weight:600;font-size:17px;line-height:1.2}.ins b{color:#5A6D89;font-size:19px}.ins .ic{width:50px;display:flex;justify-content:center;line-height:0}
+.ic.icb svg{background:#C5DDF3;border-radius:8px}.ins.on{border-color:#E8720C;background:#FFF0E2}.ins.did{background:#F5F8FC}.ins.bad{border-color:#D9746C}
+.monf{border:3px dashed #7488A5;border-radius:14px;background:#F5F8FC;height:350px;display:flex;align-items:center;justify-content:center;padding:4px}.mon{display:flex;align-items:center;justify-content:center;width:100%;line-height:0}.mon svg{width:100%;height:auto;max-height:336px}
+.mops{display:flex;flex-direction:column;gap:10px;align-items:center;min-height:350px;justify-content:center}.card.mop{width:150px;height:104px;display:flex;align-items:center;justify-content:center;background:#EAF3FB}.card.mop svg{width:auto;height:auto;max-width:100%;background:none}.mops .mon svg{max-height:270px}
+.tap{cursor:pointer;font:inherit;font-size:16px;font-weight:600;line-height:1.2}.tap:hover{border-color:#1457A8}
+.nope{opacity:.4}
+.slot.sm{width:132px;min-height:126px;padding:2px}.slot.sm .card,.g4 .card{width:124px;font-size:15px}
+.g4{display:grid;grid-template-columns:repeat(4,auto);gap:12px;justify-content:center}.g3{display:grid;grid-template-columns:repeat(3,auto);gap:12px;justify-content:center}
+.jobb{display:flex;align-items:center;gap:10px;border:3px solid #9DB0C6;border-radius:14px;background:#fff;padding:6px 16px 6px 8px;font-weight:700;width:230px;font-size:16px;text-align:left;line-height:1.2}
+.jobb.on{border-color:#E8720C;background:#FFF0E2}.jobb.fin{background:#F5F8FC;border-color:#C9D4E2}
+.room{position:relative;width:min(720px,100%);aspect-ratio:860/400;background-size:cover;background-color:#EEDDC2;border-radius:12px}
+.room svg{display:block;width:100%;height:auto}
+.cont{position:absolute;top:3%;width:20%;border-radius:12px;background:none}
+.got{position:absolute;left:0;right:0;bottom:2%;display:flex;justify-content:center;pointer-events:none}.got span{width:29%}
+.gard .item{width:14%}.gard .cont{width:18%;top:1%}.gard .canI{width:15%;left:42%;top:4%;z-index:2}.gard .tomI{width:9.500%;margin:4% 0 0 2.250%;z-index:1}.gard .stemI{pointer-events:none}
+.item{position:absolute;width:10%;border-radius:12px}.item.dim{opacity:.38}.jobb{transition:border-color .15s,background .15s}
+.item.cloth{width:11%}.hung{pointer-events:none}.hung:not(.lock){pointer-events:auto}.lineZ{position:absolute;left:28.500%;top:4%;width:43.500%;height:42%;border-radius:12px}
+.drum{position:absolute;left:22%;top:39%;width:48%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;pointer-events:none}.drum span{width:42%}.drum.spin{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pizZ{position:absolute;left:32%;top:42%;width:37%;border-radius:40%}.pizI{border-radius:40%}.glow{animation:glow .7s ease-in-out infinite alternate}@keyframes glow{to{filter:brightness(1.12) drop-shadow(0 0 10px #FFA23A)}}
+.build{width:290px;border:3px dashed #7488A5;border-radius:14px;background:#F5F8FC;line-height:0}.build svg{width:100%;height:auto}
+.dot2{width:min(640px,100%);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.dot2 svg{display:block;width:100%;height:auto}
+.dot2 .d circle{fill:#fff;stroke:#14213D;stroke-width:3;transition:fill .15s}.dot2 .d.in circle{fill:#14213D}.dot2 .d text{font-size:21px;font-weight:700;fill:#14213D;text-anchor:middle;dominant-baseline:central}
+.dot2 .d.cur circle{stroke:#E8720C;stroke-width:5}.dot2 .d.go circle{animation:dgo .8s ease-in-out infinite alternate}@keyframes dgo{to{stroke:#E8720C;stroke-width:9}}.dot2 .d.err circle{stroke:#D9746C;stroke-width:8}
+.dot2 .d{outline:none}.dot2 .d:focus-visible circle{stroke:#E8720C;stroke-width:7}.dot2 .ln{fill:none;stroke:#14213D;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.dot2 .rb{stroke:#7488A5;stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round}
+.dot2 .full{opacity:0;transition:opacity .9s}.dot2.done .full{opacity:1}.dot2.done{cursor:default}.dot2 .d{transition:opacity .5s}.dot2.done .d{opacity:0}
+image{pointer-events:none}.card svg{background:#EAF3FB}
+.pr{padding:12px 16px;flex-wrap:nowrap;line-height:0}
+
+html,body{width:100%;height:100%;overflow:hidden;min-height:0;background:#E9F0F8}
+#fit{position:absolute;left:0;top:0;width:800px;height:550px;transform-origin:0 0;border:1px solid #D3D3D3;background:#E9F0F8;overflow:hidden}
+:fullscreen #fit{border-color:transparent}
+.car main,.s0 main{max-width:none;margin:0;padding:0 6px;height:548px;display:flex;flex-direction:column}
+.car .top{flex:none;height:42px;align-items:center;padding:4px 50px 0}.car .top h2{font-size:22px}.s0 .top{display:none}
+.car #caro,.s0 #caro{flex:1;min-height:0;margin:0!important;grid-template-columns:44px minmax(0,1fr) 44px;gap:7px}
+.car .cb{width:44px;height:44px}.cb svg{width:24px;height:24px}
+#view{align-self:stretch;height:100%}.car .stg,.s0 .stg{height:100%;min-height:0;padding:6px;gap:12px;overflow:hidden}.s0 #caro{padding-top:8px}
+.car #cd{flex:none;margin:0;height:36px;align-items:center}
+#fs{position:absolute;z-index:30;right:6px;top:7px;width:44px;height:38px;border:1px solid #9DB0C6;border-radius:10px;background:#fff;color:#14213D;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}#fs:hover{border-color:#1F6FD6;color:#1F6FD6;box-shadow:0 0 0 1px #1F6FD6}
+#fb{left:0;top:0}
+.row{gap:10px}.big{font-size:22px}
+/* 1 */ .card.grp{width:152px;font-size:16px}
+/* 2 */ .jobb{width:213px;padding:5px 8px;gap:8px;font-size:15px}.jobb svg{width:46px;height:auto}.room{width:660px}
+/* 4 */ .e4 .slot{width:var(--w);min-height:calc(var(--w)*.98);padding:3px;border-width:2px;border-radius:12px}.e4 .card.nocap{width:calc(var(--w) - 10px);padding:4px;font-size:var(--f)}.e4 .row.seqrow{gap:8px;padding:4px;flex-wrap:nowrap}.e4 .tray{gap:8px;padding:4px;width:100%;min-height:calc(var(--w)*.98);flex-wrap:nowrap}
+/* 5 */ .mk{grid-template-columns:222px 260px 160px;gap:12px}.ins{font-size:16px;padding:5px 8px;gap:8px}.ins .ic{width:46px}.monf{height:340px}.mops{min-height:340px}
+/* 6 */ .dot2{width:620px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fall>div{animation:none;top:70px}.zbad,.card.wrong,.dot2 .d.go circle,.drum.spin,.glow,.reveal,.iR,.iL,.oL,.oR{animation:none}}
+</style>
+</head>
+<body class="car e6">
+<div id="fit"><button type="button" id="fs" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d=""/></svg></button>
+
+<main><div class="top"><div><h2 id="ti"></h2><p id="de"></p></div></div>
+<div id="caro"><button type="button" class="cb" id="cp" aria-label="Προηγούμενη δραστηριότητα" title="Προηγούμενη δραστηριότητα"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="view"><section id="stage" class="stg"></section></div><button type="button" class="cb" id="cn" aria-label="Επόμενη δραστηριότητα" title="Επόμενη δραστηριότητα"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="cd"></div><div id="fb" class="info" aria-live="polite"></div></main></div>
+<script>
+'use strict';
+/* ---------- βοηθητικά ---------- */
+const NS='http://www.w3.org/2000/svg';
+function $(t,a,...k){const e=document.createElement(t);a=a||{};for(const p in a){const v=a[p];if(p==='on')for(const n in v)e.addEventListener(n,v[n]);else if(p==='html')e.innerHTML=v;else if(p==='style')e.style.cssText=v;else if(v===true)e.setAttribute(p,'');else if(v!=null&&v!==false)e.setAttribute(p,v)}e.append(...k.flat(3).filter(x=>x!=null&&x!==false));return e}
+const btn=(t,f,c)=>$('button',{type:'button',class:'b '+(c||''),on:{click:f}},t);
+const div=(c,...k)=>$('div',{class:c},...k);
+const rnd=n=>Math.floor(Math.random()*n);
+const pickOne=a=>a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function mixed(a){if(a.length<2)return a.slice();let s;do s=shuffle(a);while(s.every((x,i)=>x===a[i]));return s}
+const byId=i=>document.getElementById(i);
+const svg=(w,h,s,ww)=>`<svg xmlns="${NS}" viewBox="0 0 ${w} ${h}" width="${ww||w}" height="${Math.round((ww||w)*h/w)}" aria-hidden="true">${s}</svg>`;
+const art=(html,c)=>$('div',{class:c||'scene',html});
+const times=n=>n===1?'1 φορά':n+' φορές';
+
+/* ---------- σύρσιμο ή «πάτα και τοποθέτησε» ---------- */
+let sel=null;
+function unpick(){if(sel)sel.classList.remove('pick');sel=null}
+function zoneAt(x,y){const e=document.elementFromPoint(x,y);return e&&e.closest('.zone')}
+function drg(el){
+  el.classList.add('drg');el.tabIndex=0;el.setAttribute('role','button');let moved=false;
+  const choose=()=>{if(el.classList.contains('lock'))return;if(sel&&sel!==el){const z=el.closest('.zone');if(z){const s=sel;unpick();z._drop(s);return}}if(sel===el){unpick();return}unpick();sel=el;el.classList.add('pick');if(el._grab)el._grab()};
+  el.addEventListener('pointerdown',e=>{
+    if(e.button||el.classList.contains('lock'))return;
+    const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;let g=null,last=null;
+    const mv=v=>{
+      if(!g&&Math.hypot(v.clientX-e.clientX,v.clientY-e.clientY)>7){unpick();g=el.cloneNode(true);g.classList.add('fly');g.style.width=r.width/SC+'px';g.style.height=r.height/SC+'px';fit.append(g);el.classList.add('away');if(el._grab)el._grab()}
+      if(g){const F=fit.getBoundingClientRect();g.style.left=(v.clientX-dx-F.left)/SC-1+'px';g.style.top=(v.clientY-dy-F.top)/SC-1+'px';const z=zoneAt(v.clientX,v.clientY);if(z!==last){if(last)last.classList.remove('over');if(z)z.classList.add('over');last=z}}
+    };
+    const up=v=>{
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+      if(last)last.classList.remove('over');
+      if(g){g.remove();el.classList.remove('away');moved=true;setTimeout(()=>{moved=false},30);const z=v.type==='pointerup'&&el.isConnected&&zoneAt(v.clientX,v.clientY);if(z)z._drop(el);if(el._rel)el._rel()}
+    };
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  });
+  el.addEventListener('click',e=>{e.stopImmediatePropagation();if(!moved&&!won&&!el.classList.contains('lock'))C.info('Κράτα πατημένο το κουμπί του ποντικιού και σύρε την εικόνα.')});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();choose()}});
+  return el;
+}
+/* σύντομο περίγραμμα: πράσινο (zok) ή κόκκινο (zbad) */
+let last='';
+function mark(el,c){el.classList.remove('zok','zbad');void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),1000)}
+function zone(el,f0){
+  const f=e=>{last='';f0(e);if(last==='no'){if(!el.matches('.seq'))mark(el,'zbad')}else if(last&&el.matches('.cont,.lineZ,.pizZ'))mark(el,'zok')};
+  el.classList.add('zone');el.tabIndex=0;el._drop=f;
+  const go=()=>{if(sel){const s=sel;unpick();f(s)}};
+  el.addEventListener('keydown',e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}});
+  return el;
+}
+/* θέσεις με σειρά: κάθε θέση κρατά μία κάρτα, αλλιώς γίνεται ανταλλαγή */
+function slots(cards,n,done){
+  const tray=zone(div('tray'),el=>{tray.append(el);done&&done()});
+  const sl=[];
+  for(let i=0;i<n;i++){const s=div('slot',$('b',{class:'num'},String(i+1)));zone(s,el=>{const c=s.querySelector('.drg');if(c===el)return;if(c&&c.classList.contains('lock'))return;const from=el.parentNode;s.append(el);if(c)from.append(c);done&&done()});sl.push(s)}
+  cards.forEach(c=>tray.append(drg(c)));
+  return{tray,sl,get:()=>sl.map(s=>s.querySelector('.drg'))};
+}
+
+/* ---------- μηχανή δραστηριοτήτων ---------- */
+const CL=['Σπάω σε μικρά','Η σειρά','Ποιο λείπει;','Ομάδες','Φτιάξε το ίδιο','Ένωσε τις τελείες'];
+/* σειρά των ενοτήτων στο μενού */
+const TAB=[3,0,2,1,4,5];
+const ACT=[[],[],[],[],[],[]];
+let token=0,cur={c:0,a:0,i:0,done:[]},won=false;
+const finished=new Set();
+const stage=byId('stage'),fb=byId('fb');
+/* επιβεβαίωση μόνο με περίγραμμα· το κείμενο πάει στο #fb, που διαβάζεται μόνο από προγράμματα ανάγνωσης οθόνης */
+const C={
+  later(f,ms){const t=token;setTimeout(()=>{if(t===token)f()},ms)},
+  wait(ms){return new Promise(r=>C.later(r,ms))},
+  say(k,t){last=k;fb.className=k;fb.textContent=t||''},
+  no(t){C.say('no',t);},
+  info(t){C.say('info',t)},
+  win(t){
+    if(won)return;won=true;C.say('ok',t);stage.classList.add('win');cur.done[cur.i]=true;
+    if(!cur.c)finished.add('0-'+cur.a);dots()}
+};
+function add(c,t,d,n,play){ACT[c].push({t,d,n,play})}
+/* καρουζέλ σε κάθε ενότητα: στο «Σπάω σε μικρά» κάθε θέση είναι μία δραστηριότητα, στις άλλες μία άσκηση */
+const count=()=>cur.c?ACT[cur.c][0].n:ACT[0].length,at=()=>cur.c?cur.i:cur.a;
+const isDone=k=>cur.c?cur.done[k]:finished.has('0-'+k);
+function dots(){const d=byId('cd');d.textContent='';for(let k=0;k<count();k++)d.append($('button',{type:'button',class:(isDone(k)?'ok ':'')+(k===at()?'now':''),'aria-label':(cur.c?'Άσκηση '+(k+1):ACT[0][k].t)+(isDone(k)?', λυμένη':''),'aria-current':String(k===at()),on:{click:()=>slide(k,k>=at()?1:-1)}}))}
+const DONE={};
+function round(i){token++;unpick();won=false;cur.i=i;stage.textContent='';fb.className='info';fb.textContent='';stage.classList.remove('win');dots();ACT[cur.c][cur.a].play(stage,i)}
+function nav(){
+  document.body.classList.toggle('s0',!cur.c);
+}
+function openAct(c,a,i){
+  const k=c+'-'+a;cur={c,a,i:i||0,done:DONE[k]=DONE[k]||[]};const A=ACT[c][a];nav();byId('ti').textContent=A.t;stage.setAttribute('aria-label',A.t);byId('de').textContent=A.d;round(cur.i);window.scrollTo(0,0);
+}
+
+/* σειρά από ερωτήσεις με δύο απαντήσεις */
+function stream(st,o){
+  let i=0,good=0;const view=div('col'),cnt=div('small');view.style.width='100%';
+  const bs=o.ch.map(([v,l])=>btn(l,()=>answer(v),'o'));bs.forEach(b=>{b.style.minWidth='190px';b.style.minHeight='58px'});
+  st.append(...[o.head,view,div('row',bs),cnt].filter(Boolean));let busy=false;
+  const show=()=>{busy=false;bs.forEach(b=>b.disabled=false);view.textContent='';view.append(o.view(o.items[i]));cnt.textContent=`${i+1} από ${o.items.length}`};
+  async function answer(v){
+    if(busy)return;busy=true;bs.forEach(b=>b.disabled=true);const it=o.items[i],r=o.ok(it)===v;if(r)good++;
+    if(o.after)o.after(view,it,o.ok(it));
+    C.say(r?'ok':'no',(r?'Σωστά! ':'Όχι ακριβώς. ')+o.why(it));
+    const go=()=>{i++;if(i<o.items.length){fb.className='info';fb.textContent='';show()}else C.win(`Τέλος! ${good} από ${o.items.length} σωστά.`+(o.end?' '+o.end:''))};
+    if(r)C.later(go,o.pause||1500);else fb.append(btn('Συνέχεια',go,'g'));
+  }
+  show();
+}
+
+/* ---------- κοινά σχέδια ---------- */
+const COL={r:'#D64545',b:'#2B6CB0',y:'#F2B632',g:'#3C9A5F',p:'#8659B5'};
+const COLN={r:'κόκκινο',b:'μπλε',y:'κίτρινο',g:'πράσινο',p:'μωβ'};
+function shp(k,c,s){s=s||44;const f=COL[c]||c,p={
+  circle:'<circle cx="22" cy="22" r="19"/>',square:'<rect x="4" y="4" width="36" height="36" rx="4"/>',tri:'<path d="M22 4L41 39H3Z"/>',
+  star:'<path d="M22 2l6 13 14 1.500-10.500 9.500 3 14L22 33 9.500 40l3-14L2 16.500 16 15Z"/>',dia:'<path d="M22 2L42 22 22 42 2 22Z"/>'}[k];
+  return svg(44,44,`<g fill="${f}" stroke="#14213D" stroke-width="2" stroke-linejoin="round">${p}</g>`,s)}
+const ANG={R:0,D:90,L:180,U:270};
+const arrowP=(d,x,y,s,c)=>`<g transform="translate(${x} ${y}) rotate(${ANG[d]}) scale(${s})" fill="none" stroke="${c||'#14213D'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 0H11M3-8L11 0 3 8"/></g>`;
+const arrow=(d,s,c)=>svg(30,30,arrowP(d,15,15,1,c),s||30);
+/* ---------- τρισδιάστατες εικόνες, όλες μέσα στο αρχείο ---------- */
+const IMG={};
+const im=(k,w,h)=>{return`<image ${IMG[k]?'':'data-miss="'+k+'" '}href="${IMG[k]||'data:,'}" width="${w}" height="${h}"/>`};
+const sc=k=>im('scn_'+k,120,100);
+const O={};
+for(const[k,v]of Object.entries({ball:'basketball',car:'car',teddy:'teddy',bookR:'book_red',bookG:'book_green',bookB:'book_blue',tshirt:'tshirt',sock:'socks',trous:'jeans',tshirtW:'tshirtW',tshirtD:'tshirtD',tshirtWD:'tshirtWD',trousD:'jeansD',sockD:'socksD',apple:'apple',banana:'banana',hammer:'hammer',saw:'saw',driver:'screwdriver',nut:'nut',log:'wood',mapleR:'mapleR',mapleY:'mapleY',mapleO:'mapleO',
+ screw:'obj_screw',nail:'obj_nail',plank:'obj_plank',beam:'obj_beam',can:'obj_can',shoe:'shoe',sandw:'sandwich',pcase:'obj_pcase',nbook:'obj_nbook',pin:'obj_pin',sauce:'obj_sauce',cheese:'cheese',tom:'tomato',rake:'obj_rake',shovel:'obj_shovel',pumpA:'obj_pumpA',pumpB:'obj_pumpB',pumpC:'obj_pumpC'}))O[k]=im(v,60,60);
+const BOXES={};for(const k of['box','shelf','ward','wash','hang','lbask','oven0','oven1','chef','board','drawers','stack','barrow','pcrate','shed','sbag','lunch',...[0,1,2,3,4,5,6,7].map(i=>'kid'+i)])BOXES[k]=im('box_'+k,120,130);
+const PIZ=k=>im('piz_'+k,300,220);
+BOXES.jpin=`<g transform="translate(0 5)">${im('obj_pin',120,120)}</g>`;BOXES.jtop=`<g transform="translate(0 21)">${im('piz_t7',120,88)}</g>`;
+const STORY=[
+ {t:'Φτιάχνω χιονάνθρωπο',s:[['Μεγάλη μπάλα',sc('snow1')],['Δεύτερη μπάλα',sc('snow2')],['Τρίτη μπάλα',sc('snow3')],['Πρόσωπο και καπέλο',sc('snow4')]]},
+ {t:'Βουρτσίζω τα δόντια',s:[['Παίρνω τη βούρτσα',sc('teeth0')],['Βάζω οδοντόκρεμα',sc('teeth1')],['Βουρτσίζω',sc('teeth2')],['Ξεπλένω',sc('teeth3')],['Καθαρά δόντια!',sc('teeth4')]]},
+ {t:'Φυτεύω έναν σπόρο',s:[['Άδεια γλάστρα',sc('pot0')],['Βάζω χώμα',sc('pot1')],['Ρίχνω τον σπόρο',sc('pot2')],['Ποτίζω',sc('pot3')],['Βγαίνει βλαστάρι',sc('pot4')],['Ανθίζει',sc('pot5')]]}
+];
+/* η ενότητα «Η σειρά» έχει δική της λίστα, από τα λιγότερα βήματα στα περισσότερα */
+const short=(S,n)=>({t:S.t,s:S.s.map((x,i)=>[n[i],x[1]])});
+const ORD=[short(STORY[0],['Μία μπάλα','Δύο μπάλες','Τρεις μπάλες','Καπέλο']), {t:'Από το αυγό στην κότα',s:['Αυγό','Ράγισμα','Κοτοπουλάκι','Κότα'].map((x,i)=>[x,sc('hen'+(i+1))])},
+ short(STORY[1],['Βούρτσα','Οδοντόκρεμα','Βούρτσισμα','Ξέπλυμα','Καθαρά!']),
+ {t:'Φτιάχνω κουλουράκια',s:[['Υλικά',sc('cook1')],['Ζυμάρι',sc('cook2')],['Σχήματα',sc('cook3')],['Ψήσιμο',sc('cook4')],['Έτοιμα!',sc('cook5')]]},
+ {t:'Φτιάχνω σάντουιτς',s:['Ψωμί','Τυρί','Ντομάτα','Κλείσιμο','Δαγκωνιά'].map((x,i)=>[x,sc('sand'+(i+1))])},
+ {t:'Ζωγραφίζω ένα σχέδιο',s:['Χαρτί','Θάλασσα','Βάρκα','Πανιά','Ήλιος'].map((x,i)=>[x,sc('draw'+(i+1))])},
+ short(STORY[2],['Γλάστρα','Χώμα','Σπόρος','Νερό','Βλαστάρι','Λουλούδι'])];
+const pic=(s,w)=>svg(120,100,s[1],w||120);
+const stepCard=s=>{const c=$('div',{class:'card','aria-label':s[0],html:pic(s)});c.append($('div',{style:'padding:5px 0 2px'},s[0]));return c};
+/* «Ποιο λείπει;»: ιστορίες που δεν υπάρχουν πουθενά αλλού στο αρχείο· x = δύο σχετικές εικόνες που δεν ταιριάζουν στην ιστορία */
+const sq=(k,...n)=>n.map((x,i)=>[x,sc(k+(i+1))]);
+const MISS=[
+ {t:'Τρώω ένα μήλο',s:sq('apl','Ολόκληρο','Μία δαγκωνιά','Μισό μήλο','Κοτσάνι'),x:[['Πράσινο μήλο',sc('alt0a')],['Αχλάδι',sc('alt0b')]]},
+ {t:'Χτίζω έναν πύργο',s:sq('tow','Ένα τουβλάκι','Δύο τουβλάκια','Τρία τουβλάκια','Με σκεπή'),x:[['Άλλα τρία',sc('alt1a')],['Άλλα δύο',sc('alt1b')]]},
+ {t:'Η μέρα περνάει',s:sq('day','Πρωί','Μεσημέρι','Απόγευμα','Νύχτα'),x:[['Χιονίζει',sc('alt2a')],['Βρέχει',sc('alt2b')]]},
+ {t:'Στολίζω το δέντρο',s:sq('xtr','Δέντρο','Λαμπάκια','Μπάλες','Αστέρι'),x:[['Έλατα',sc('alt3a')],['Άλλο δέντρο',sc('alt3b')]]},
+ {t:'Κάνω τσουλήθρα',s:sq('sld','Είμαι κάτω','Είμαι πάνω','Κατεβαίνω','Έφτασα!'),x:[['Κούνια',sc('alt4a')],['Τραμπάλα',sc('alt4b')]]},
+ {t:'Φουσκώνω ένα μπαλόνι',s:sq('bal','Μικρό','Μεσαίο','Μεγάλο','Πετάει!'),x:[['Μπλε μπαλόνι',sc('alt5a')],['Μπάλα',sc('alt5b')]]},
+ {t:'Πλένω το αυτοκίνητο',s:sq('wsh','Λερωμένο','Αφρός','Ξεπλένω','Καθαρό!'),x:[['Φορτηγάκι',sc('alt6a')],['Ποδήλατο',sc('alt6b')]]},
+ {t:'Φτιάχνω χυμό πορτοκάλι',s:[...sq('jui','Πορτοκάλια','Κόψιμο','Στύψιμο'),['Χυμός',sc('glass1')]],x:[['Κόψιμο',sc('alt7a')],['Κόψιμο',sc('alt7b')]]},
+ {t:'Στέλνω ένα γράμμα',s:sq('let','Γράφω','Φάκελος','Κλείσιμο','Αποστολή'),x:[['Δέμα',sc('alt8a')],['Βιβλίο',sc('alt8b')]]},
+ {t:'Φτιάχνω κάστρο στην άμμο',s:sq('cst','Γεμίζω','Γυρίζω','Κάστρο','Με σημαία'),x:[['Τουβλάκια',sc('alt9a')],['Ομπρέλα',sc('alt9b')]]}];
+const GO=im('go_x',720,400);
+/* «Ομάδες»: [κοινό χαρακτηριστικό, βοήθεια, τρία που ταιριάζουν, ένα ξένο] */
+const W={apple:'Μήλο',banana:'Μπανάνα',strawb:'Φράουλα',shoe:'Παπούτσι',cat:'Γάτα',cow:'Αγελάδα',rabbit:'Κουνέλι',car:'Αυτοκίνητο',tshirt:'Μπλούζα',jeans:'Παντελόνι',socks:'Κάλτσες',cheese:'Τυρί',hammer:'Σφυρί',saw:'Πριόνι',screwdriver:'Κατσαβίδι',teddy:'Αρκουδάκι',pencil:'Μολύβι',book_green:'Βιβλίο',backpack:'Τσάντα',basketball:'Μπάλα',sandwich:'Σάντουιτς',pizzas:'Πίτσα',nut:'Παξιμάδι',bus:'Λεωφορείο',train:'Τρένο',plane:'Αεροπλάνο',octo:'Χταπόδι',whale:'Φάλαινα',crab:'Καβούρι',dolphin:'Δελφίνι',elephant:'Ελέφαντας',guitar:'Κιθάρα',drum:'Τύμπανο',trumpet:'Τρομπέτα',umbr2:'Ομπρέλα',icecone:'Παγωτό',icecube:'Παγάκι',flake:'Χιόνι',fire:'Φωτιά'};
+const GRP=[['Είναι φρούτα','Τι από αυτά τρώμε;',['apple','banana','strawb'],'shoe'],['Είναι ζώα','Ποια είναι ζωντανά;',['cat','cow','rabbit'],'car'],['Είναι ρούχα','Ποια φοράμε;',['tshirt','jeans','socks'],'cheese'],
+ ['Είναι εργαλεία','Ποια έχει ο μάστορας;',['hammer','saw','screwdriver'],'teddy'],['Είναι για το σχολείο','Ποια χρειάζομαι στην τάξη;',['pencil','book_green','backpack'],'pizzas'],['Τρώγονται','Ποια είναι φαγητό;',['sandwich','cheese','pizzas'],'hammer'],
+ ['Μας ταξιδεύουν','Με ποια πάμε ταξίδι;',['bus','train','plane'],'octo'],['Ζουν στη θάλασσα','Πού ζει το καθένα;',['whale','crab','dolphin'],'elephant'],['Κάνουν μουσική','Με ποια παίζω μουσική;',['guitar','drum','trumpet'],'umbr2'],['Είναι κρύα','Ποια με παγώνουν όταν τα πιάσω;',['icecone','icecube','flake'],'fire']];
+/* κομμάτια σε κοινό κάδρο 300×340 */
+const lay=k=>im('lay_'+k,300,340),crop=(k,v,w)=>{const[,,a,b]=v.split(' ');return`<svg viewBox="${v}" width="${w}" height="${Math.round(w*b/a)}" aria-hidden="true">${[].concat(k).map(lay).join('')}</svg>`};
+
+
+
+
+/* ================= 1. ΣΠΑΩ ΣΕ ΜΙΚΡΑ ================= */
+const drawer=(k,w)=>svg(120,130,BOXES[k],w);
+const CHECK=svg(26,26,'<circle cx="13" cy="13" r="12" fill="#45A063"/><path d="M7 13l4 5 8-10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>');
+/* κάρτες που δείχνουν τις μικρές δουλειές: φωτίζονται μόνες τους και παίρνουν τικ στο τέλος (δεν πατιούνται) */
+function jobList(J){
+  const bs=J.map((j,k)=>$('div',{class:'jobb',html:drawer(j[1],56)},$('span',{style:'flex:1'},j[0])));
+  return{bs,row:div('row',bs),mark(job){bs.forEach((b,k)=>b.classList.toggle('on',k===job))},fin(k){bs[k].classList.add('fin');bs[k].append($('span',{class:'reveal',style:'display:flex',html:CHECK}))}};
+}
+const NUMW=['','Μία μικρή δουλειά','Δύο μικρές δουλειές','Τρεις μικρές δουλειές','Τέσσερις μικρές δουλειές'];
+function tidy(st,M){
+  /* job: η δουλειά που φωτίζεται· on: κλείδωσε, αφού μπήκε σωστά το πρώτο της αντικείμενο */
+  let job=-1,on=false,doneJ=0,worn=0;const n=M.j.length,sc=$('div',{class:'room',style:`background-image:url(${IMG['room_'+M.c]})`}),its=[],left=M.j.map(j=>j[2].length);
+  const JL=jobList(M.j);
+  const mark=()=>{JL.mark(job);its.forEach(e=>{const x=job>=0&&e._j!==job;e.classList.toggle('dim',x);e.classList.toggle('lock',x&&on)})};
+  M.j.forEach((j,k)=>{const got=div('got'),pic=$('div',{html:drawer(j[1])}),z=$('div',{class:'cont','aria-label':j[0],style:`left:${n===4?3+k*24.6:6+k*34}%`},pic,got);
+    zone(z,e=>{if(won)return;if(k!==e._j)return C.no('Δεν μπαίνει εκεί.');
+      job=k;on=true;mark();e.remove();its.splice(its.indexOf(e),1);left[k]--;if(M.wear&&k===0){worn+=M.wear[e._o];pic.innerHTML=drawer('kid'+worn)}else got.append($('span',{class:'reveal',html:svg(60,60,O[e._o])}));
+      if(!left[k]){doneJ++;job=-1;on=false;JL.fin(k);mark();if(doneJ===n){C.win(M.e+` ${NUMW[n]} έλυσαν ένα μεγάλο πρόβλημα.`);if(M.f)C.later(()=>{sc.textContent='';sc.style.background='none';sc.append($('div',{class:'reveal',html:svg(720,400,M.f)}))},1300)}else C.say('ok','Τέλος αυτή η δουλειά! Συνέχισε με όποια θέλεις.')}else C.info('')});sc.append(z)});
+  const all=M.j.flatMap((j,k)=>j[2].map(o=>[o,k])),half=Math.ceil(all.length/2),dx=85.5/(all.length/2-.5),spots=shuffle(all.map((_,i)=>i<half?[2.5+i*dx,53+rnd(3)]:[2.5+(i-half+.5)*dx,74+rnd(4)]));
+  all.forEach(([o,k],i)=>{const[x,y]=spots[i],e=$('div',{class:'item','aria-label':'Αντικείμενο',style:`left:${x}%;top:${y}%`,html:svg(60,60,O[o])});e._j=k;e._o=o;e.firstChild.style.transform=`rotate(${rnd(40)-20}deg)`;e._grab=()=>{if(!on){job=k;mark()}};e._rel=()=>{if(!on){job=-1;mark()}};drg(e);its.push(e);sc.append(e)});
+  mark();st.append(div('big',M.t),JL.row,sc);
+}
+const MESS=[{t:'Συμμάζεψε το δωμάτιο!',e:'Όλα τακτοποιημένα!',c:'room',j:[['Τα παιχνίδια στο κουτί','box',['ball','car','teddy']],['Τα βιβλία στο ράφι','shelf',['bookR','bookB','bookG']],['Τα ρούχα στην ντουλάπα','ward',['tshirt','sock','trous']]]}];
+const BIGJOB='Είναι μεγάλη δουλειά! Διάλεξε μία μικρή δουλειά και κάνε πρώτα αυτή.';
+add(0,'Το ακατάστατο δωμάτιο',BIGJOB,1,st=>tidy(st,MESS[0]));
+/* μπουγάδα: τα ίδια ρούχα περνούν από τρεις δουλειές, η μία μετά την άλλη */
+add(0,'Πλύνε τα ρούχα','Είναι μεγάλη δουλειά! Διάλεξε τη μικρή δουλειά που γίνεται πρώτα.',1,st=>{
+  const J=[['Βάλε τα ρούχα στο πλυντήριο','wash'],['Άπλωσε τα ρούχα','hang'],['Μάζεψε τα ρούχα','lbask']],L=[['tshirt','tshirtD'],['trous','trousD'],['tshirtW','tshirtWD'],['sock','sockD']],N=L.length;
+  let job=-1,doneJ=0,n=0,busy=false;const sc=$('div',{class:'room',style:`background-image:url(${IMG.room_yard})`});
+  const JL=jobList(J),start=k=>{job=k;JL.mark(k);if(k===2)its.forEach(e=>e.classList.remove('lock','hung'));C.info(['Σύρε τα λερωμένα ρούχα στο πλυντήριο.','Σύρε τα καθαρά ρούχα στο σκοινί.','Σύρε τα στεγνά ρούχα στο καλάθι.'][k])};
+  const look=(e,o)=>{e.innerHTML=svg(60,60,o);e.firstChild.style.transform=`rotate(${rnd(30)-15}deg)`},floor=()=>{const p=shuffle(L.map((_,i)=>[16+i*19,56+(i%2)*15]));its.forEach((e,i)=>{e.style.left=p[i][0]+'%';e.style.top=p[i][1]+'%'})};
+  const end=t=>{JL.fin(job);job=-1;doneJ++;n=0;JL.mark(-1);if(t)C.say('ok',t)};
+  const drop=(k,f)=>e=>{if(won||busy||job<0)return;if(k!==job)return C.no('Δεν μπαίνει εκεί.');n++;C.info('');f(e)};
+  const drum=div('drum'),got=div('got'),its=L.map(([o,d])=>{const e=$('div',{class:'item cloth','aria-label':'Ρούχο'});e._o=o;look(e,O[d]);return drg(e)});
+  const wash=zone($('div',{class:'cont','aria-label':'Πλυντήριο',style:'left:3%'},$('div',{html:drawer('wash')}),drum),drop(0,e=>{drum.append($('span',{html:svg(60,60,O[e._o+'D'])}));e.remove();
+    if(n===N){busy=true;drum.classList.add('spin');end('Το πλυντήριο δουλεύει…');C.later(()=>{busy=false;drum.classList.remove('spin');drum.textContent='';its.forEach(e=>{look(e,O[e._o]);e.classList.add('reveal');sc.append(e)});floor();start(1)},2600)}}));
+  const line=zone($('div',{class:'lineZ','aria-label':'Σκοινί'}),drop(1,e=>{e.classList.remove('reveal');e.classList.add('lock','hung');e.style.left=20.8+n*9.2+'%';e.style.top='16%';e.innerHTML=svg(60,60,`<g transform="translate(0 ${e._o.startsWith('tshirt')?-11:0})">${O[e._o]}</g>`+(e._o==='trous'?[22,38]:[18,42]).map(x=>`<rect x="${x-2}" y="0" width="4" height="10" rx="1.500" fill="#F07A1C"/>`).join(''));
+    if(n===N){end('Ο ήλιος στεγνώνει τα ρούχα.');C.later(()=>start(2),900)}}));
+  const bask=zone($('div',{class:'cont','aria-label':'Καλάθι',style:'left:77%'},$('div',{html:drawer('lbask')}),got),drop(2,e=>{e.remove();got.append($('span',{class:'reveal',style:'width:24%',html:svg(60,60,O[e._o])}));
+    if(n===N){end();C.win('Καθαρά, στεγνά και μαζεμένα! '+NUMW[3]+' έλυσαν ένα μεγάλο πρόβλημα.')}}));
+  sc.append(wash,line,bask,...its);floor();start(0);st.append(div('big','Πλύνε τα ρούχα!'),JL.row,sc);
+});
+add(0,'Το εργαστήριο του μάστορα',BIGJOB,1,st=>tidy(st,{t:'Βοήθησε τον μάστορα να τακτοποιήσει!',e:'Ο μάστορας βρίσκει αμέσως ό,τι θέλει!',c:'wor',j:[['Τα εργαλεία στον πίνακα','board',['hammer','saw','driver']],['Οι βίδες και τα καρφιά στα κουτάκια','drawers',['screw','nut','nail']],['Τα ξύλα στη στοίβα','stack',['plank','log','beam']]]}));
+
+/* πίτσα: ανοίγω το ζυμάρι, βάζω υλικά, ψήνω */
+add(0,'Φτιάξε μια πίτσα','Είναι μεγάλη δουλειά! Διάλεξε τη μικρή δουλειά που γίνεται πρώτα.',1,st=>{
+  const J=[['Άνοιξε το ζυμάρι','jpin'],['Βάλε τα υλικά','jtop'],['Ψήσε την πίτσα','oven0']],TOP={sauce:1,cheese:2,tom:4};
+  let job=-1,doneJ=0,tops=0,busy=false;const sc=$('div',{class:'room',style:`background-image:url(${IMG.room_kit})`});
+  const JL=jobList(J),start=k=>{job=k;mark();if(k===2)piz.classList.remove('lock');C.info(['Σύρε τον πλάστη πάνω στο ζυμάρι.','Σύρε τα υλικά πάνω στην πίτσα.','Σύρε την πίτσα στον φούρνο.'][k])};
+  const mark=()=>{JL.mark(job);its.forEach(e=>{e.classList.toggle('dim',e._j!==job);e.classList.toggle('lock',e._j!==job)})};
+  const end=t=>{JL.fin(job);job=-1;doneJ++;mark();if(t)C.say('ok',t)};
+  const show=(k,p)=>{piz.innerHTML=svg(300,220,PIZ(k));if(p)piz.firstChild.classList.add('reveal')};
+  const its=[['pin',0,2,50,16,'Πλάστης'],['sauce',1,17,70,13,'Σάλτσα'],['cheese',1,71,72,11,'Τυρί'],['tom',1,86,60,11,'Ντομάτα']].map(([o,j,x,y,w,t])=>{const e=$('div',{class:'item','aria-label':t,style:`left:${x}%;top:${y}%;width:${w}%`,html:svg(60,60,O[o])});e._j=j;e._o=o;return drg(e)});
+  const piz=drg($('div',{class:'pizI lock','aria-label':'Πίτσα'}));show('s0');
+  const base=zone($('div',{class:'pizZ','aria-label':'Ζυμάρι'},piz),e=>{if(won||busy||e===piz||e._j!==job)return;
+    if(job===0){busy=true;show('s1');C.later(()=>{busy=false;show('t0');end('Το ζυμάρι άνοιξε!');start(1)},300);return}
+    tops|=TOP[e._o];e.remove();show('t'+tops,1);if(tops===7){end('Όλα τα υλικά μπήκαν!');C.later(()=>start(2),500)}else C.info('')});
+  const opic=$('div',{html:drawer('oven0')}),oven=zone($('div',{class:'cont','aria-label':'Φούρνος',style:'left:77%'},opic),e=>{if(won||busy)return;if(e!==piz)return C.no('Δεν μπαίνει εκεί.');
+    busy=true;piz.style.visibility='hidden';piz.classList.add('lock');opic.innerHTML=drawer('oven1');opic.classList.add('glow');end('Η πίτσα ψήνεται…');
+    C.later(()=>{opic.classList.remove('glow');opic.innerHTML=drawer('oven0');piz.style.visibility='';show('baked',1);C.win('Η πίτσα είναι έτοιμη! Καλή όρεξη! '+NUMW[3]+' έλυσαν ένα μεγάλο πρόβλημα.')},2800)});
+  sc.append($('div',{class:'cont',style:'left:3%',html:drawer('chef')}),oven,base,...its);start(0);st.append(div('big','Φτιάξε μια πίτσα!'),JL.row,sc);
+});
+
+add(0,'Ο φθινοπωρινός κήπος',BIGJOB,1,st=>tidy(st,{t:'Συμμάζεψε τον κήπο!',e:'Ο κήπος είναι έτοιμος για τον χειμώνα!',c:'aut',j:[['Τα φύλλα στο καρότσι','barrow',['mapleR','mapleO','mapleY']],['Οι κολοκύθες στο καφάσι','pcrate',['pumpA','pumpB','pumpC']],['Τα εργαλεία στην αποθήκη','shed',['rake','shovel','can']]]}));
+add(0,'Ετοιμάζομαι για το σχολείο',BIGJOB,1,st=>tidy(st,{t:'Ετοιμάσου για το σχολείο!',e:'Καλό μάθημα!',c:'sch',f:GO,wear:{tshirt:1,trous:2,shoe:4},
+ h:['Σύρε στο παιδί τα ρούχα και τα παπούτσια του.','Σύρε στην τσάντα όσα χρειάζεσαι στην τάξη.','Σύρε στο κουτί όσα θα φας στο διάλειμμα.'],
+ j:[['Ετοιμάζομαι','kid0',['tshirt','trous','shoe']],['Ετοιμάζω την τσάντα μου','sbag',['bookB','nbook','pcase']],['Ετοιμάζω το κολατσιό μου','lunch',['sandw','apple','banana']]]}));
+
+/* ================= 2. Η ΣΕΙΡΑ ================= */
+add(1,'Βάλε τις εικόνες στη σειρά','Τι γίνεται πρώτα; Τι μετά; Σύρε τις εικόνες στις θέσεις.',ORD.length,(st,i)=>{
+  const S=ORD[i],cards=S.s.map((s,k)=>{const c=stepCard(s);c.classList.add("nocap");c._k=k;return c});
+  const q=slots(mixed(cards),cards.length,()=>{
+    const g=q.get();if(!g.every(Boolean)||won)return;
+    if(g.every((c,k)=>c._k===k)){g.forEach(c=>{c.classList.add('good','lock')});movie()}
+    else{const w=[];g.forEach((c,k)=>{if(c._k===k)c.classList.add('good','lock');else{c.classList.add('wrong','lock');w.push(c)}});C.later(()=>w.forEach(c=>{c.classList.remove('wrong','lock');q.tray.append(c)}),1100);C.no('Κάτι δεν είναι στη θέση του. Οι μπλε εικόνες είναι σωστές. Βάλε ξανά τις υπόλοιπες.')}
+  });
+  q.sl.forEach(s=>s.classList.add('seq'));const top=div('row seqrow',...q.sl);st.style.setProperty('--w',{4:150,5:124,6:102}[cards.length]+'px');st.style.setProperty('--f',{4:16,5:15,6:14}[cards.length]+'px');st.append(div('big',S.t),top,q.tray);
+  async function movie(){q.tray.textContent='';top.style.display='none';const m=div('film');q.tray.append(m);for(const s of S.s){m.innerHTML=pic(s,280);m.firstChild.classList.add('reveal');m.append(div('mid',s[0]));await C.wait(950)}m.remove();top.style.display='';C.win('Μπράβο! Τα βήματα είναι στη σωστή σειρά.')}
+});
+
+
+
+/* ================= 3. ΠΟΙΟ ΛΕΙΠΕΙ ================= */
+add(2,'Βρες το βήμα που λείπει','Ένα βήμα λείπει. Σύρε στο κενό την εικόνα που ταιριάζει.',MISS.length,(st,i)=>{
+  const S=MISS[i],k=1+rnd(S.s.length-2);
+  const gap=zone($('div',{class:'slot','aria-label':'Κενό'},$('span',{class:'big',style:'font-size:46px'},'?')),e=>{if(won)return;
+    if(e._s===S.s[k]){gap.textContent='';e.classList.add('good','lock','reveal');gap.append(e);[...ops.children].forEach(c=>c.classList.add('lock'));C.win('Σωστά! Η ιστορία είναι ολόκληρη.')}
+    else{e.classList.add('nope','lock');C.no('Κοίτα τι έγινε πριν και τι γίνεται μετά το κενό.')}});
+  const ops=div('row',shuffle([S.s[k],...S.x]).map(s=>{const c=stepCard(s);c._s=s;c.classList.add('hovc');return drg(c)}));
+  st.append(div('big',S.t),div('row',S.s.map((s,j)=>j===k?gap:stepCard(s))),ops);
+});
+
+/* ================= 4. ΟΜΑΔΕΣ ================= */
+add(3,'Ποιο δεν ταιριάζει;','Σύρε στο πλαίσιο την εικόνα που δεν ταιριάζει.',GRP.length,(st,i)=>{
+  const[T,H,ok,odd]=GRP[i],out=zone($('div',{class:'slot','aria-label':'Δεν ταιριάζει'},$('span',{class:'big',style:'font-size:46px'},'?')),e=>{if(won)return;
+    if(e._o!==odd){return C.no('Αυτό ταιριάζει με άλλα δύο. '+H)}
+    out.textContent='';out.append(e);e.classList.add('lock','reveal');[...row.children].forEach(c=>c.classList.add('good','lock'));cap.textContent=T+'!';C.win('Μπράβο! Βρήκες το ξένο.')});
+  const row=div('row',shuffle([...ok,odd]).map(o=>{const c=$('div',{class:'card grp','aria-label':W[o],html:svg(120,100,`<g transform="translate(16 6)">${im(o,88,88)}</g>`)});c.append($('div',{style:'padding:5px 0 2px'},W[o]));c._o=o;return drg(c)})),cap=div('big');cap.style.minHeight='24px';
+  st.append(cap,row,div('mid','Δεν ταιριάζει:'),out);
+});
+
+/* ================= 5. ΦΤΙΑΞΕ ΤΟ ΙΔΙΟ ================= */
+const MP={b:{n:['Πράσινο σώμα','Μωβ σώμα','Πορτοκαλί σώμα'],v:'0 30 300 230',c:['#6cc644','#9b6fe0','#ff9a3c']},e:{n:['1 μάτι','2 μάτια','3 μάτια'],v:'82 78 136 100',one:['me0','112 92 76 76']},l:{n:['2 πόδια','3 πόδια','4 πόδια'],v:'40 240 220 100',one:['ml0','78 240 66 100']},m:{n:['Χαμόγελο','Ανοιχτό στόμα','Γλώσσα έξω'],v:'95 150 110 82'},h:{n:['Κορώνα','Ψηλό καπέλο','Σκούφος'],v:'72 0 156 112'}};
+const MON=[{b:0,l:0,e:1},{b:2,e:2,l:1},{b:1,l:2,e:0,m:0},{b:0,e:2,m:2,l:1,h:1},{b:2,l:2,e:1,m:1,h:0},{b:1,l:0,e:2,m:0,h:2}];
+const monster=o=>['l','b','e','m','h'].filter(k=>o[k]!=null).map(k=>lay('m'+k+o[k])).join('');
+add(4,'Φτιάξε το ίδιο τερατάκι','Διάβασε τις οδηγίες μία μία και σύρε το σωστό κομμάτι στο πλαίσιο.',MON.length,(st,i)=>{
+  const M=MON[i],K=Object.keys(M),my={};let q=K.slice(),busy=false;
+  const icon=k=>MP[k].c?`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${MP[k].c[M[k]]}"/></svg>`:MP[k].one?crop(MP[k].one[0],MP[k].one[1],k==='l'?30:40):crop('m'+k+M[k],MP[k].v,48);
+  const rows=K.map((k,j)=>$('div',{class:'ins'},$('b',{},String(j+1)),$('span',{class:'ic'+(MP[k].c?'':' icb'),html:icon(k)}),$('span',{},MP[k].n[M[k]]))),list=div('inl',rows);
+  const pic=$('div',{class:'mon'}),mine=zone($('div',{class:'monf','aria-label':'Το τερατάκι μου'},pic),e=>{if(won||busy||!e._k)return;my[e._k]=e._v;q.shift();draw();step()});
+  const draw=()=>{pic.innerHTML=svg(300,340,monster(my));if(!Object.keys(my).length)pic.innerHTML='<span class="big" style="font-size:46px">?</span>'};
+  const side=div('mops');
+  const step=()=>{rows.forEach((r,j)=>{r.classList.toggle('on',K[j]===q[0]);if(my[K[j]]!=null)r.classList.add('did');else r.classList.remove('did')});side.textContent='';
+    if(!q.length){busy=true;return C.later(check,500)}
+    const k=q[0];side.append(...shuffle([0,1,2]).map(v=>{const c=$('div',{class:'card mop','aria-label':MP[k].n[v],html:crop('m'+k+v,MP[k].v,k==='b'?92:104)});c._k=k;c._v=v;return drg(c)}))};
+  const check=()=>{const bad=K.filter(k=>my[k]!==M[k]);side.textContent='';side.append(div('small','Αυτό έπρεπε να βγει:'),$('div',{class:'mon reveal',html:svg(300,340,monster(M))}));
+    rows.forEach((r,j)=>{r.classList.toggle('bad',bad.includes(K[j]));});
+    if(!bad.length)return C.win('Είναι ίδια! Ακολούθησες σωστά όλες τις οδηγίες.');
+    C.no(bad.length===1?'Δεν είναι ίδια. Κοίτα την πορτοκαλί οδηγία.':'Δεν είναι ίδια. Κοίτα τις πορτοκαλί οδηγίες.');side.append(btn('Διόρθωσέ το',()=>{bad.forEach(k=>delete my[k]);q=bad;busy=false;rows.forEach(r=>r.classList.remove('bad','good'));draw();C.info('');step()},'g'))};
+  draw();step();st.append(div('mk',list,mine,side));
+});
+
+/* ================= 6. ΕΝΩΣΕ ΤΙΣ ΤΕΛΕΙΕΣ ================= */
+const eyeS=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c1a20"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`;
+/* p: οι τελείες με τη σειρά· f: το χρωματισμένο σχέδιο που εμφανίζεται στο τέλος (P = το περίγραμμα) */
+const DOTS=[
+ {t:'Είναι ένα σπίτι!',p:[[190,350],[190,200,24,20],[130,200],[320,55],[510,200],[450,200,-24,20],[450,350]],f:P=>`<path d="M0 350H640V400H0Z" fill="#a5d46f"/><path d="M405 125V70h38v85Z" fill="#b9573f"/><path d="${P}" fill="#ffe3ae"/><path d="M130 200L320 55 510 200Z" fill="#e8553c"/><rect x="285" y="250" width="70" height="100" rx="5" fill="#8a5a30"/><circle cx="342" cy="302" r="5" fill="#ffcf4a"/>`+[215,375].map(x=>`<rect x="${x}" y="235" width="52" height="52" rx="4" fill="#8fd0f7" stroke="#fff" stroke-width="6"/><path d="M${x+26} 235v52M${x} 261h52" stroke="#fff" stroke-width="5"/>`).join('')+'<circle cx="320" cy="145" r="22" fill="#8fd0f7" stroke="#fff" stroke-width="6"/>'},
+ {t:'Είναι ένα αστέρι!',p:[...Array(10)].map((_,i)=>{const r=i%2?76:172,a=-Math.PI/2+i*Math.PI/5;return[Math.round(320+Math.cos(a)*r),Math.round(212+Math.sin(a)*r)]}),f:P=>`<path d="${P}" fill="#ffc83d"/>${eyeS(292,200,10)}${eyeS(348,200,10)}<path d="M298 232q22 24 44 0" fill="none" stroke="#1c1a20" stroke-width="5" stroke-linecap="round"/><ellipse cx="270" cy="226" rx="13" ry="8" fill="#ff9d6b"/><ellipse cx="370" cy="226" rx="13" ry="8" fill="#ff9d6b"/>`},
+ {t:'Είναι ένα ψάρι!',p:[[110,205],[175,130],[265,90],[355,95],[425,135],[465,178],[550,100],[528,205],[550,310],[465,232],[425,275],[355,315],[265,320],[175,280]],f:P=>`<path d="${P}" fill="#3f9be8"/><path d="M465 178L550 100 528 205 550 310 465 232Z" fill="#ff9a2e"/><path d="M175 130Q235 205 175 280 125 240 110 205 125 170 175 130Z" fill="#7cc0f5"/><path d="M290 190q70-10 85 40-55 25-85-5Z" fill="#ff9a2e"/>${[[250,135],[310,130],[370,150],[265,265],[330,275],[395,240]].map(([x,y])=>`<path d="M${x} ${y}q18 12 0 26" fill="none" stroke="#1f6fc0" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle cx="168" cy="185" r="17" fill="#fff"/>${eyeS(166,186,10)}<path d="M128 226q16 10 30 2" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>${[[70,150,13],[48,110,9],[80,80,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#7cc0f5" stroke-width="4"/>`).join('')}`},
+ {t:'Είναι μια γάτα!',p:[[178,262],[170,205],[180,150],[172,45],[250,98],[320,88],[390,98],[468,45],[460,150],[470,205],[462,262],[430,312],[380,346],[320,358],[260,346],[210,312]],f:P=>`<path d="${P}" fill="#f6a64a"/><path d="M190 132L188 74 232 104ZM450 132L452 74 408 104Z" fill="#ffb9b0"/><path d="M320 92v42M290 96l6 34M350 96l-6 34" stroke="#c9702a" stroke-width="9" stroke-linecap="round"/><ellipse cx="320" cy="282" rx="72" ry="50" fill="#ffe7c7"/>${eyeS(255,205,19)}${eyeS(385,205,19)}<path d="M304 250h32l-16 18Z" fill="#e8627a" stroke="#e8627a" stroke-width="5" stroke-linejoin="round"/><path d="M320 270v14M320 284q-18 22-36 4M320 284q18 22 36 4" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><path d="M232 262L120 246M232 282L122 292M408 262L520 246M408 282L518 292" stroke="#14213D" stroke-width="4" stroke-linecap="round"/>`},
+ {t:'Είναι ένας δεινόσαυρος!',p:[[92,122,-25,10],[108,78],[160,66],[196,104,25,-8],[218,176,16,-24],[275,146],[350,134],[430,160],[498,222],[600,246],[458,296,20,22],[458,360,25,8],[396,360,-25,8],[388,304,-14,26],[312,304,14,26],[304,360,25,8],[242,360,-25,8],[232,284,-26,8],[164,218,-27,6],[142,148,2,29]],f:P=>`<path d="M0 360H640V400H0Z" fill="#a5d46f"/><path d="${P}" fill="#5cb85c"/><path d="M232 284Q200 262 178 232 240 262 312 268 400 272 470 262L458 296 388 304H312Z" fill="#a9e09a"/>${[[290,185,17],[345,170,13],[395,195,18],[445,215,12],[335,222,12],[510,240,9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3f9142"/>`).join('')}<circle cx="146" cy="96" r="12" fill="#fff"/>${eyeS(144,97,7.5)}<path d="M102 126q18 8 34-4" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><ellipse cx="164" cy="118" rx="10" ry="6" fill="#ff9d8a"/>${[252,268,284,406,422,438].map(x=>`<path d="M${x} 358a7 8 0 0 1 14 0Z" fill="#fff3c9"/>`).join('')}`}];
+add(5,'Ένωσε τις τελείες με τη σειρά','Σύρε το ποντίκι από τον έναν αριθμό στον επόμενο.',DOTS.length,(st,i)=>{
+  const D=DOTS[i],N=D.p.length,xy=q=>q[0]+' '+q[1],P='M'+D.p.map(xy).join('L')+'Z',cx=D.p.reduce((a,q)=>a+q[0],0)/N,cy=D.p.reduce((a,q)=>a+q[1],0)/N;
+  let k=0,down=false,miss=0;/* k: πόσες τελείες έχουν ενωθεί */
+  const el=$('div',{class:'dot2',html:`<svg viewBox="0 0 640 400"><g class="full">${D.f(P)}</g><path class="ln" d=""/><line class="rb" visibility="hidden"/>`+D.p.map(([x,y,dx,dy],j)=>{const a=Math.atan2(y-cy,x-cx);
+    return`<g class="d" tabindex="0" role="button" aria-label="${j+1}"><circle cx="${x}" cy="${y}" r="10"/><text x="${Math.round(x+(dx||Math.cos(a)*27))}" y="${Math.round(y+(dy||Math.sin(a)*27))}">${j+1}</text></g>`}).join('')+'</svg>'});
+  const sv=el.firstChild,ln=el.querySelector('.ln'),rb=el.querySelector('.rb'),ds=[...el.querySelectorAll('.d')],cap=div('big');cap.style.minHeight='32px';
+  const pos=e=>{const r=sv.getBoundingClientRect(),s=640/r.width;return[(e.clientX-r.left)*s,(e.clientY-r.top)*s]};
+  const hit=(p,r)=>D.p.findIndex(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<r);
+  const paint=()=>{ln.setAttribute('d',k?'M'+D.p.slice(0,k).map(xy).join('L')+(k===N?'Z':''):'');ds.forEach((d,j)=>{d.classList.toggle('in',j<k);d.classList.toggle('cur',j===k-1&&k<N);d.classList.toggle('go',j===k&&(k===0||miss>1))})};
+  const next=()=>{k++;miss=0;paint();if(k===N){down=false;rb.setAttribute('visibility','hidden');el.classList.add('done');cap.textContent=D.t;C.win(D.t)}};
+  const bad=j=>{miss++;C.no('Ποιος αριθμός έρχεται μετά;');ds[j].classList.add('err');C.later(()=>ds[j].classList.remove('err'),800);paint()};
+  const tap=j=>{if(won||j<0)return false;if(j===k){next();return true}if(j===k-1)return true;if(j>k||k===0)bad(j);return false};
+  el.addEventListener('pointerdown',e=>{if(e.button||won)return;e.preventDefault();down=tap(hit(pos(e),26))});
+  const mv=e=>{if(!el.isConnected)return off();if(!down||won)return;const p=pos(e),q=D.p[k-1];rb.setAttribute('visibility','visible');rb.setAttribute('x1',q[0]);rb.setAttribute('y1',q[1]);rb.setAttribute('x2',p[0]);rb.setAttribute('y2',p[1]);if(hit(p,22)===k)next()};
+  const up=e=>{if(!el.isConnected)return off();if(!down)return;down=false;rb.setAttribute('visibility','hidden');const j=hit(pos(e),22);if(!won&&j>k)bad(j)};
+  const off=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up)};
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  ds.forEach((d,j)=>d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(j)}}));
+  paint();st.append(cap,el);
+});
+
+/* πλαϊνά βέλη και κουκκίδες, κυκλικά μέσα στην ενότητα */
+let slT=0;
+function slide(k,d){
+  const w=byId('view');if(slT){clearTimeout(slT);endSlide()}
+  const old=stage.cloneNode(true);old.removeAttribute('id');old.className='stg old '+(d>0?'oL':'oR');old.setAttribute('aria-hidden','true');
+  cur.c?openAct(cur.c,0,k):openAct(0,k);w.append(old);w.classList.add('mv');stage.classList.add(d>0?'iR':'iL');slT=setTimeout(endSlide,420);
+}
+function endSlide(){slT=0;const w=byId('view');w.classList.remove('mv');stage.classList.remove('iR','iL');w.querySelectorAll('.old').forEach(e=>e.remove())}
+const step1=d=>{const n=count();slide((at()+d+n)%n,d)};
+byId('cp').addEventListener('click',()=>step1(-1));byId('cn').addEventListener('click',()=>step1(1));
+
+/* ---------- μέγεθος και πλήρης οθόνη ---------- */
+const fit=byId('fit'),fsb=byId('fs');let SC=1;
+function fitAll(){const w=innerWidth,h=innerHeight;SC=Math.min(w/800,h/550);fit.style.transform='translate('+Math.round((w-800*SC)/2)+'px,'+Math.round((h-550*SC)/2)+'px) scale('+SC+')'}
+function fsIcon(){const on=!!document.fullscreenElement,t=on?'Έξοδος από την πλήρη οθόνη':'Πλήρης οθόνη';fsb.title=t;fsb.setAttribute('aria-label',t);fsb.querySelector('path').setAttribute('d',on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}
+addEventListener('resize',fitAll);document.addEventListener('fullscreenchange',()=>{fsIcon();fitAll()});
+fsb.addEventListener('click',()=>{if(document.fullscreenElement)return document.exitFullscreen();
+  const tab=()=>open(location.href,'_blank');/* αν η σελίδα δεν επιτρέπει πλήρη οθόνη στο iframe, ανοίγει σε νέα καρτέλα */
+  if(!document.fullscreenEnabled)return tab();document.documentElement.requestFullscreen().catch(tab)});
+fitAll();fsIcon();
+openAct(5,0);
+
+</script>
+</body>
+</html>
