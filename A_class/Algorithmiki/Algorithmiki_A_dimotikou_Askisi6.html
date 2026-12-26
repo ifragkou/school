@@ -690,7 +690,7 @@ add(6,'Γράψε το πρόγραμμα','Σύρε τις εντολές στ�
     if(done(s)){s.won=1;show(s);lock(true);go.disabled=true;scene.classList.add('okk');return C.win(L.win)}
     show(s);lock(false);scene.classList.add('err');C.no('Δεν βγήκε ίδιο με τον στόχο. Τι λείπει;')}
   clean();
-  st.append(div('big',L.t),div('top7',div('fig',scene,div('small','Εσύ')),div('fig tg',$('div',{class:'scn7',html:svg(400,260,L.draw({...L.goal}))}),div('small','Ο στόχος'))),div('prg7',...sl,go),pal);
+  st.append(div('big',L.t),div('top7',div('fig',scene),div('fig tg',$('div',{class:'scn7',html:svg(400,260,L.draw({...L.goal}))}),div('small','Ο στόχος'))),div('prg7',...sl,go),pal);
 });
 
 openAct(6,0);
