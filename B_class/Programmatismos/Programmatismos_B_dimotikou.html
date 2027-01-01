@@ -11,28 +11,26 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#1E2F4A;background:#E3
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:3px solid #1E2F4A;outline-offset:2px}
 #app{height:100%;min-height:540px;display:flex;flex-direction:column}
-/* αρχική σελίδα: μία κάρτα για κάθε άσκηση, μία σειρά για κάθε ενότητα */
-#home{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:8px 22px 20px}
-.hh{display:flex;align-items:center;flex:none}
-.hh h1{flex:1;margin:0;font-size:25px}
-.sec{flex:1 1 0;min-height:0;display:flex;align-items:stretch;margin-top:16px}
-.sec h2{flex:0 0 132px;margin:0 22px 0 0;display:flex;align-items:center;justify-content:flex-end;text-align:right;color:var(--g);font-size:20px;line-height:1.25}
-.cards{flex:1;min-width:0;display:flex;gap:22px}
-.card{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;padding:7px 7px 6px;border:4px solid var(--g);border-radius:20px;background:#fff;box-shadow:0 6px 0 rgba(30,47,74,.2)}
-.card:hover{box-shadow:0 6px 0 rgba(30,47,74,.2),0 0 0 5px #FFD23F}
-.card .pic{width:100%;flex:1 1 0;min-height:0;position:relative;overflow:hidden;border-radius:11px}
-.card .pic svg{position:absolute;left:0;top:0;width:100%;height:100%}
-.card .num{position:absolute;left:-3px;top:-3px;width:40px;height:40px;line-height:34px;border:3px solid #fff;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:21px;text-align:center}
-.card .cap{width:100%;flex:none;padding:7px 2px 4px;text-align:center;font-weight:700;font-size:19px;line-height:1.15;color:var(--g)}
-.card .tick{position:absolute;right:-13px;top:-13px;width:42px;height:42px;padding:7px;border-radius:50%;background:#2B8A3E;box-shadow:0 0 0 3px #fff}
-.card .tick svg{display:block;width:28px;height:28px}
-/* πράσινο που αναβοσβήνει: αυτό που πατά μετά ο μαθητής */
-.card.nx{box-shadow:0 0 0 4px #E3EDF5,0 0 0 10px #2B8A3E;z-index:2;animation:nxc 1s ease-in-out infinite}
-@keyframes nxc{50%{transform:scale(1.035)}}
+/* αρχική σελίδα: κάρτες σε σειρές, με το όνομα της ενότητας από πάνω. --C κάρτες στη σειρά, --G ενότητες στη σειρά, --R σειρές, --H ύψος κειμένων ανά σειρά */
+#home{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;position:relative;display:flex;flex-direction:column;padding:0 24px;--w:min(calc((100vw - 72px - 20px*var(--C) - 14px*var(--G))/var(--C)),max(150px,calc((100vh - 80px - var(--H)*var(--R))/(.625*var(--R)))),300px)}
+#home h1{margin:0;padding:14px 60px 6px;text-align:center;font-size:28px;line-height:1.2;flex:none}
+#rows{margin:auto 0;padding:4px 0 20px}
+.row{display:flex;justify-content:center;margin-top:22px}
+.sec{margin:0 17px}
+.sec h2{margin:0 0 9px;font-size:20px;line-height:1.2;color:var(--g)}
+.cards{display:flex;margin:0 -10px}
+.card{position:relative;flex:none;display:flex;flex-direction:column;width:var(--w);margin:0 10px;border:2px solid #AAB6C4;border-radius:18px;overflow:hidden;background:#fff;text-align:left;box-shadow:0 3px 10px rgba(30,47,74,.22);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 9px 20px rgba(30,47,74,.3)}
+.card>svg{display:block;width:100%;height:auto;flex:none}
+.card .cap{flex:1;display:flex;align-items:center;min-height:60px;padding:6px calc(var(--w)*.045);font-weight:600;font-size:clamp(14px,calc(var(--w)*.083),21px);line-height:1.15}
+.card .cap b{--n:clamp(28px,calc(var(--w)*.18),44px);flex:none;width:var(--n);height:var(--n);line-height:var(--n);margin-right:calc(var(--w)*.045);border-radius:50%;background:var(--g);color:#fff;text-align:center;font-size:calc(var(--n)*.52)}
+.card .tick{position:absolute;right:7px;top:7px;width:38px;height:38px;padding:7px;border-radius:50%;background:#2B8A3E;box-shadow:0 0 0 3px #fff}
+.card .tick svg{display:block;width:24px;height:24px}
+#fullh{position:absolute;right:22px;top:10px}
 #play{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:#E3EDF5;transform-origin:0 0}
 #app.home #play:not(.shut),#app:not(.home) #home{display:none}
 #play.grow{animation:grow .38s ease-out}#play.shut{position:fixed;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none;animation:grow .3s ease-in reverse forwards}
-@keyframes grow{from{transform:translate(var(--x),var(--y)) scale(var(--sx),var(--sy));opacity:.35}}
+@keyframes grow{from{transform:translate(var(--x),var(--y)) scale(var(--sx),var(--sy))}}
 #toh{flex:none;width:64px;height:64px;margin:0 12px 0 -62px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9DB0C6}
 #toh:hover{box-shadow:inset 0 0 0 3px #1E2F4A}#toh svg{width:42px;height:42px;display:block;margin:auto}
 @keyframes tohgo{50%{transform:scale(.88)}}
@@ -66,10 +64,15 @@ button:focus-visible{outline:3px solid #1E2F4A;outline-offset:2px}
 /* σήμα σωστό ή λάθος, χωρίς κείμενο */
 .sign{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;z-index:5;animation:sign 1.3s ease-out forwards}
 @keyframes sign{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.12);opacity:1}28%{transform:scale(1)}72%{opacity:1}100%{opacity:0}}
-@media(max-width:1100px){.sec h2{flex-basis:104px;margin-right:16px;font-size:17px}.card .cap{font-size:17px}.cards{gap:18px}#home{padding-left:16px;padding-right:16px}#ask{font-size:20px}}
 @media(max-width:860px){#app{height:auto;min-height:100%}#top{padding:8px 14px}#mid{flex:none;flex-wrap:wrap;justify-content:space-between;padding:0 14px}#main{flex:1 1 100%;order:-1;height:auto}.arr{margin:8px 0 0}#dots .d{width:27px}}
-@media(max-width:860px){.sec h2 br{display:none}.sec{flex:none;flex-direction:column}.sec h2{flex:none;margin:0 0 12px;justify-content:center}.cards{flex:none;flex-wrap:wrap}.card{flex:1 1 150px;height:170px}#toh{margin:0 10px 0 0}}
-@media(max-width:540px){.hh h1{font-size:20px}}
+.cap>span{min-width:0}
+.sh{display:none}
+@media(max-width:1240px){#ask{font-size:20px}.cap .sh{display:inline}}
+@media(min-width:1600px) and (min-height:800px){.sec h2{font-size:25px}#home h1{font-size:36px}.row{margin-top:30px}}
+@media(max-width:1000px){#home{--w:min(calc((100vw - 134px)/4),230px)}.row{display:block;margin:0}.sec{margin:16px 0 0}.cards{flex-wrap:wrap}.card{margin-bottom:16px}#rows{margin:0 auto}}
+@media(max-width:860px){#home{flex:none}#toh{margin:0 10px 0 0}}
+@media(max-width:640px){#home{--w:calc((100vw - 84px)/3);padding:0 16px}#home h1{font-size:20px;text-align:left;padding-left:0}.cards{margin:0 -8px}.card{margin:0 8px 16px}#fullh{right:16px;top:8px}}
+@media(max-width:480px){#home{--w:calc((100vw - 68px)/2)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:5px 16px;border-radius:12px;color:#fff;background:#2B8A3E;font-weight:700;font-size:18px}
 .btn svg{width:22px;height:22px;margin-right:8px;flex:none}
 .btn.b2{background:#fff;color:#1E2F4A;box-shadow:inset 0 0 0 2px #9DB0C6}
@@ -113,7 +116,6 @@ button:focus-visible{outline:3px solid #1E2F4A;outline-offset:2px}
 .rp svg{width:22px;height:22px;display:block;margin:0}
 /* ασκήσεις επιλογής */
 .col{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 .q1{flex:1 1 0;min-height:150px}
 .q1 .big{width:190px;height:190px;border-radius:24px;overflow:hidden;flex:none}
 .q1 .code{margin-left:40px}
@@ -459,39 +461,41 @@ var putN=envAct({mode:'free',one:true,pal:['u','d','l','r','R'],guide:true,hint:
 var ACTS=[
 {k:'a_penguin',t:'Ποιο βέλος;',q:'Προς τα πού πάει κάθε γραμμή; Σύρε το βέλος μέσα στο {R}.',f:putA,x:[{sol:'R3(u)',init:'R3()',lock:true},{sol:'R4(r) R2(u)',init:'R4() R2()',lock:true},{sol:'R3(d) R4(l)',init:'R3() R4()',lock:true},{sol:'R2(l) R4(d)',init:'R2() R4()',lock:true},{sol:'R3(r) R3(u) R2(r)',init:'R3() R3() R2()',lock:true},{sol:'R4(l) R2(d) R2(l)',init:'R4() R2() R2()',lock:true},{sol:'R3(d) R5(r) R2(u)',init:'R?() R?() R?()',q:'Βάλε σε κάθε {R} ένα βέλος και τον αριθμό του.'},{sol:'R2(u) R4(l) R2(u) R4(r)',init:'R?() R?() R?() R?()',q:'Βάλε σε κάθε {R} ένα βέλος και τον αριθμό του.'}]},
 {k:'a_bee',t:'Πόσες φορές;',q:'Πόσα βήματα έχει κάθε γραμμή; Βάλε τον αριθμό.',f:putN,x:[{sol:'R4(r)',init:'R?(r)'},{sol:'R3(r) R2(d)',init:'R?(r) R?(d)'},{sol:'R4(l) R3(u)',init:'R?(l) R?(u)'},{sol:'R2(d) R5(r)',init:'R?(d) R?(r)'},{sol:'R2(r) R2(d) R3(r)',init:'R?(r) R?(d) R?(r)'},{sol:'R3(u) R3(l) R2(u)',init:'R?(u) R?(l) R?(u)'},{sol:'R2(l) R3(d) R4(r)',init:'R?(l) R?(d) R?(r)'},{sol:'R3(r) R2(u) R3(r) R3(u)',init:'R?(r) R?(u) R?(r) R?(u)'}]},
-{k:'a_mouse',t:'Προγραμματίζω εγώ',q:'Πήγαινε το ποντίκι στο τυρί. Βάλε το {R}.',f:alone,x:[{sol:'R5(l)'},{sol:'R3(u) R4(l)'},{sol:'R4(r) R3(d)'},{sol:'R5(d) R3(l)'},{sol:'R3(d) R4(r) R3(u)'},{sol:'R4(r) R3(u) R2(l)'},{sol:'R2(u) R4(l) R3(u)'},{sol:'R3(d) R4(r) R2(u) R3(r)'}]},
+{k:'a_mouse',t:'Προγραμ<i class="sh">&shy;</i>ματίζω εγώ',q:'Πήγαινε το ποντίκι στο τυρί. Βάλε το {R}.',f:alone,x:[{sol:'R5(l)'},{sol:'R3(u) R4(l)'},{sol:'R4(r) R3(d)'},{sol:'R5(d) R3(l)'},{sol:'R3(d) R4(r) R3(u)'},{sol:'R4(r) R3(u) R2(l)'},{sol:'R2(u) R4(l) R3(u)'},{sol:'R3(d) R4(r) R2(u) R3(r)'}]},
 {k:'a_farmer',t:'Φτιάξε το μοτίβο',q:'Βάλε μέσα στο {R} τα βέλη για το μοτίβο που επαναλαμβάνεται.',f:piece,x:[{sol:'R3(u r)',init:'R3()'},{sol:'R3(r d)',init:'R3()'},{sol:'R4(u l)',init:'R4()'},{sol:'R3(r r u)',init:'R3()'},{sol:'R3(d d r)',init:'R3()'},{sol:'R3(r u r)',init:'R3()'},{sol:'R3(u u r r)',init:'R3()'},{sol:'R3(d l l l)',init:'R3()'}]},
 {k:'a_bear',t:'Πόσες φορές το μοτίβο;',q:'Πόσες φορές επαναλαμβάνεται το μοτίβο; Βάλε τον αριθμό.',f:times,x:[{sol:'R3(r u)',init:'R?(r u)'},{sol:'R5(d l)',init:'R?(d l)'},{sol:'R2(l l u)',init:'R?(l l u)'},{sol:'R4(l u l)',init:'R?(l u l)'},{sol:'R3(d d l)',init:'R?(d d l)'},{sol:'R2(r r r d)',init:'R?(r r r d)'},{sol:'R3(l d d l)',init:'R?(l d d l)'},{sol:'R4(u r d r)',init:'R?(u r d r)'}]},
-{k:'a_rocket',t:'Προγραμματίζω εγώ',q:'Γράψε τη διαδρομή με όσο πιο λίγα μπλοκ μπορείς. Βάλε το {R}.',f:envAct({mode:'free',pal:['u','d','l','r','R'],long:true,guide:'it',hint:'Δεν έφτασε στον στόχο. Κοίτα ξανά το κόκκινο κομμάτι και μέτρα τα χρώματα.'}),x:[{sol:'R3(u r)'},{sol:'R4(d r)'},{sol:'R3(u r r)'},{sol:'R2(u u r r)'},{sol:'R4(l l d)'},{sol:'R3(d r d)'},{sol:'R3(r r u u)'}]},
+{k:'a_rocket',t:'Προγραμ<i class="sh">&shy;</i>ματίζω εγώ',q:'Γράψε τη διαδρομή με όσο πιο λίγα μπλοκ μπορείς. Βάλε το {R}.',f:envAct({mode:'free',pal:['u','d','l','r','R'],long:true,guide:'it',hint:'Δεν έφτασε στον στόχο. Κοίτα ξανά το κόκκινο κομμάτι και μέτρα τα χρώματα.'}),x:[{sol:'R3(u r)'},{sol:'R4(d r)'},{sol:'R3(u r r)'},{sol:'R2(u u r r)'},{sol:'R4(l l d)'},{sol:'R3(d r d)'},{sol:'R3(r r u u)'}]},
 {k:'a_ship',t:'Ένα σκαλοπάτι πριν',q:'Πάτησε «Εκτέλεση», δες πού σταματά ο ήρωας και διόρθωσε τον αριθμό.',f:envAct({mode:'num',hint:'Σταμάτησε πριν από τον στόχο. Πόσες φορές χρειάζεται;',good:'Μπράβο! Διόρθωσες το λάθος.'}),x:[{sol:'R5(r)',init:'R4(r)'},{sol:'R4(u r)',init:'R3(u r)'},{sol:'R4(d r)',init:'R3(d r)'},{sol:'R3(u r r)',init:'R2(u r r)'},{sol:'R3(u r) r',init:'R4(u r) r'}]},
 {k:'a_train',t:'Λάθος θέση',q:'Ένα βέλος είναι σε λάθος θέση μέσα στο {R}. Σύρε το στη σωστή.',f:envAct({mode:'move',hint:'Δεν έφτασε στον στόχο. Ποιο βέλος είναι σε λάθος θέση;',good:'Μπράβο! Το βέλος μπήκε στη θέση του.'}),x:[{sol:'R3(u r)',init:'R3(r u)'},{sol:'R4(d r)',init:'R4(r d)'},{sol:'R3(u r r)',init:'R3(r u r)'},{sol:'R2(u u r)',init:'R2(u r u)'},{sol:'R2(u u r r)',init:'R2(u r u r)'}]},
 {k:'a_car',t:'Λάθος βέλος',q:'Ένα βέλος δείχνει λάθος. Πάτησέ το μέχρι να δείξει σωστά.',f:envAct({mode:'swap',hint:'Δεν έφτασε στον στόχο. Ποιο βέλος δείχνει λάθος;',good:'Μπράβο! Βρήκες το λάθος βέλος.'}),x:[{sol:'R4(r)',init:'R4(l)'},{sol:'R3(u r)',init:'R3(u l)'},{sol:'R4(d r)',init:'R4(u r)'},{sol:'R4(r) R2(u)',init:'R4(r) R2(d)'},{sol:'R3(r r d)',init:'R3(r l d)'}]}];
 /* ενότητες: [τίτλος, πόσες ασκήσεις, χρώμα] */
+var TITLE='Προγραμματισμός Β΄ Δημοτικού';
 var SEC=[['Α. Επανάληψη με φορές',3,'#17777A'],['Β. Επανάληψη με μοτίβα',3,'#2C56B0'],['Γ. Βρες το λάθος',3,'#B0303F']];
 /* πλοήγηση */
 var cur={a:0,e:0},done={};
 function line(d,c,w){return '<svg viewBox="0 0 24 24"><path d="'+d+'" fill="none" stroke="'+(c||'#1E2F4A')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function lastLv(){return cur.e===ACTS[cur.a].x.length-1}
 function label(b,t){b.title=t;b.setAttribute('aria-label',t)}
-/* εικόνα κάρτας: ο ήρωας, ένα μικρό μονοπάτι της ενότητας και ο στόχος */
-var PIC=['r r r r','R2(u r r d r r)','R2(u r r d r r)'];
-function secOf(a){for(var i=0;i<SEC.length;i++){if(a<SEC[i][1])return i;a-=SEC[i][1]}}
-function pic(a){var w=world(PIC[secOf(a)]),X=[w.sx],Y=[w.sy];w.cells.forEach(function(c){X.push(c.x);Y.push(c.y)});
- var x=Math.min.apply(0,X),y=Math.min.apply(0,Y),W=Math.max.apply(0,X)-x+1,H=Math.max.apply(0,Y)-y+1;
- return sceneSVG(w,ACTS[a].k).replace(/viewBox="[^"]*"/,'viewBox="'+(x*S-30)+' '+(y*S-14)+' '+(W*S+46)+' '+(H*S+28)+'"')}
-function solved(a){return ACTS[a].x.filter(function(_,e){return done[a+'-'+e]}).length}
-var seen=false;
-function home(){
- var h=$('#home'),i=0,nx=nextAct();if(nx<0&&!whole(cur.a))nx=seen?cur.a:0;
- h.innerHTML='<div class="hh"><h1>Προγραμματισμός Β΄ Δημοτικού</h1><button id="fullh"></button></div>';
- SEC.forEach(function(Q){var g=el('<div class="sec" style="--g:'+Q[2]+'"><h2><span>'+Q[0].replace('. ','. <br>')+'</span></h2><div class="cards"></div></div>');h.appendChild(g);
-  for(var n=0;n<Q[1];n++,i++)(function(a){var A=ACTS[a],k=solved(a),b=el('<button class="card'+(a===nx?' nx':'')+'"><span class="pic">'+pic(a)+'</span><b class="num">'+(a+1)+'</b><span class="cap">'+A.t+'</span>'+(whole(a)?'<span class="tick">'+line('M4 13l5 5L20 6','#fff',4)+'</span>':'')+'</button>');
-   b.setAttribute('aria-label',(a+1)+'. '+A.t+', '+k+' από '+A.x.length);b.onclick=function(){enter(a,b)};g.lastChild.appendChild(b)})(i)});
+/* εικόνα κάρτας: ο ήρωας μεγάλος πάνω στον δρόμο του και ο στόχος· πάνω δεξιά μένει χώρος για το σημάδι σωστού */
+function pic(k){var T=THEME[k],d=function(n,x,y,z){return '<g transform="translate('+x+' '+y+') scale('+z+')">'+T.deco[n]+'</g>'};
+ return '<svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="'+T.bg+'"/>'+d(0,20,26,.9)+d(2,134,30,.9)+d(1,172,26,.8)+'<rect x="-10" y="92" width="260" height="44" fill="'+T.path+'" stroke="'+T.line+'" stroke-width="3"/><g transform="translate(74 76) scale(1.95)">'+HERO[k]+'</g><g transform="translate(184 92) scale(1.35)">'+T.goal+'</g></svg>'}
+var ONE='#17735A'; /* χρώμα όταν δεν υπάρχουν ενότητες */
+function colOf(a){for(var i=0;i<SEC.length;i++){if(a<SEC[i][1])return SEC[i][2];a-=SEC[i][1]}return ONE}
+/* μοιράζει τις κάρτες σε όσο γίνεται ίσες σειρές, έως 6 στη σειρά, χωρίς να σπάει ενότητα */
+function rows(){var N=ACTS.length,R=N<5&&!SEC.length?1:Math.max(2,Math.ceil(N/6)),m=Math.ceil(N/R),o,i;
+ if(!SEC.length){for(o=[],i=0;i<N;i+=m)o.push([['',Math.min(m,N-i),ONE]]);return o}
+ for(;;m++){o=[];var n=99;SEC.forEach(function(Q){if(n+Q[1]>m){o.push([]);n=0}o[o.length-1].push(Q);n+=Q[1]});if(o.length<=R||m>=6)return o}}
+function home(){var h=$('#home'),i=0,L=rows(),big=function(f){return Math.max.apply(0,L.map(f))};
+ h.innerHTML='<h1>'+TITLE+'</h1><button id="fullh"></button><div id="rows"></div>';
+ L.forEach(function(r){var w=el('<div class="row"></div>');$('#rows').appendChild(w);r.forEach(function(Q){var g=el('<section class="sec" style="--g:'+Q[2]+'">'+(Q[0]?'<h2>'+Q[0]+'</h2>':'')+'<div class="cards"></div></section>');w.appendChild(g);
+  for(var n=0;n<Q[1];n++,i++)(function(a){var A=ACTS[a],ok=whole(a),b=el('<button class="card">'+pic(A.k)+'<span class="cap"><b>'+(a+1)+'</b><span>'+A.t+'</span></span>'+(ok?'<span class="tick">'+line('M4 13l5 5L20 6','#fff',4)+'</span>':'')+'</button>');
+   b.setAttribute('aria-label',(a+1)+'. '+A.t.replace(/<.*>/,'')+(ok?', τελείωσε':''));b.onclick=function(){enter(a,b)};g.lastChild.appendChild(b)})(i)})});
+ h.style.setProperty('--C',big(function(r){return r.reduce(function(z,Q){return z+Q[1]},0)}));h.style.setProperty('--G',big(function(r){return r.length}));h.style.setProperty('--R',L.length);h.style.setProperty('--H',SEC.length?'120px':'90px');
  $('#app').classList.add('home');$('#fullh').onclick=$('#full').onclick;fullBtn()}
 /* η κάρτα μεγαλώνει και γεμίζει τη σελίδα· ανοίγει στο πρώτο άλυτο επίπεδο */
 function from(b){var q=b.getBoundingClientRect(),p=$('#play').style;p.setProperty('--x',q.left+'px');p.setProperty('--y',q.top+'px');p.setProperty('--sx',q.width/innerWidth);p.setProperty('--sy',q.height/innerHeight)}
 function enter(a,b){var e=0,p=$('#play');while(e<ACTS[a].x.length&&done[a+'-'+e])e++;if(e===ACTS[a].x.length)e=0;
- from(b);seen=true;p.className='';$('#app').classList.remove('home');open_(a,e);window.scrollTo(0,0);p.className='grow';setTimeout(function(){if(p.className==='grow')p.className=''},420)}
+ from(b);p.className='';$('#app').classList.remove('home');open_(a,e);window.scrollTo(0,0);p.className='grow';setTimeout(function(){if(p.className==='grow')p.className=''},420)}
 function leave(){token++;ENV=null;var p=$('#play');home();from(document.querySelectorAll('.card')[cur.a]);p.className='shut';setTimeout(function(){if(p.className==='shut'){p.className='';$('#main').innerHTML=''}},300)}
 function open_(a,e,dir){token++;ENV=null;cur={a:a,e:e};var A=ACTS[a],x=A.x[e],m=$('#main');msg('','');
  menu();dots();$('#ask').innerHTML='<b>'+(a+1)+'. '+A.t+(/[;!.]$/.test(A.t)?'':'.')+'</b> '+(x.q||A.q).replace('{R}',RP);
@@ -499,14 +503,12 @@ function open_(a,e,dir){token++;ENV=null;cur={a:a,e:e};var A=ACTS[a],x=A.x[e],m=
 function slide(e){if(e>=0&&e<ACTS[cur.a].x.length&&e!==cur.e)open_(cur.a,e,e-cur.e)}
 /* τα πλαϊνά βέλη μένουν μέσα στην άσκηση· στην επόμενη πηγαίνει ο μαθητής από τον αριθμό της */
 function whole(a){return ACTS[a].x.every(function(_,e){return done[a+'-'+e]})}
-/* η επόμενη άσκηση που δεν έχει τελειώσει, μόνο όταν τελειώσει η τωρινή· αλλιώς -1 */
-function nextAct(){if(whole(cur.a))for(var k=1;k<ACTS.length;k++){var a=(cur.a+k)%ACTS.length;if(!whole(a))return a}return -1}
 function win(txt){done[cur.a+'-'+cur.e]=1;menu();dots();msg('',txt);sign(true);
  if(whole(cur.a))return;
  if(!lastLv())$('#next').classList.add('go');
  else for(var i=0;i<ACTS[cur.a].x.length;i++)if(!done[cur.a+'-'+i]){$('#dots').children[i].classList.add('nx');break}}
 function sign(ok){var o=$('.sign');if(o)o.remove();o=el('<div class="sign"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="'+(ok?'#2B8A3E':'#D6202F')+'" stroke="#fff" stroke-width="4"/><path d="'+(ok?'M19 33l9 9 17-19':'M22 22l20 20M42 22L22 42')+'" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>');$('#main').appendChild(o);setTimeout(function(){o.remove()},1350)}
-function menu(){var b=$('#toh');$('#app').style.setProperty('--c',SEC[secOf(cur.a)][2]);b.classList.toggle('nx',whole(cur.a))}
+function menu(){var b=$('#toh');$('#app').style.setProperty('--c',colOf(cur.a));b.classList.toggle('nx',whole(cur.a))}
 function dots(){var d=$('#dots'),x=$('#next');d.innerHTML='';ACTS[cur.a].x.forEach(function(_,i){var ok=done[cur.a+'-'+i],b=el('<button class="d'+(ok?' done':'')+(i===cur.e?' on':'')+'"><i></i></button>');label(b,'Επίπεδο '+(i+1)+(ok?', λύθηκε':''));b.onclick=function(){slide(i)};d.appendChild(b)});
  d.appendChild(el('<span>'+(cur.e+1)+' από '+ACTS[cur.a].x.length+'</span>'));$('#prev').disabled=!cur.e;x.disabled=lastLv();x.classList.remove('go');label(x,'Επόμενο επίπεδο')}
 $('#prev').innerHTML=line('M15 4L7 12l8 8');$('#next').innerHTML=line('M9 4l8 8-8 8');label($('#prev'),'Προηγούμενο επίπεδο');
