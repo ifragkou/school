@@ -11,26 +11,42 @@ body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#1E2F4A;background:#E3
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:3px solid #1E2F4A;outline-offset:2px}
 #app{height:100%;min-height:540px;display:flex;flex-direction:column;--c:#17777A}
-#acts{display:flex;background:#1E2F4A;padding:5px;flex:none}
-#acts .g{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:0 3px;padding:4px 5px 4px 14px;border-radius:27px;background:var(--g)}
-#acts .g>span{flex:none;color:#fff;font-weight:700;font-size:18px;margin-right:12px;white-space:nowrap}
-#acts .g>div{display:flex;background:rgba(255,255,255,.86);border-radius:24px;padding:3px}
-#acts button{position:relative;flex:none;width:40px;height:40px;margin:0 4px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:20px;line-height:40px;text-align:center}
-#acts button:hover{filter:brightness(1.2)}
-#acts button.on{background:#FFD23F;color:#1E2F4A;box-shadow:inset 0 0 0 3px #1E2F4A;filter:none}
-#acts button i{position:absolute;right:-5px;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #2B8A3E;padding:2px}
-#acts svg{width:14px;height:14px;display:block}
-@media(max-width:1240px){#acts .g{padding-left:10px;margin:0 2px}#acts .g>span{font-size:14px;margin-right:6px}#acts button{width:38px;height:38px;line-height:38px;font-size:18px;margin:0 2px}}
-@media(max-width:1060px){#acts .g{padding-left:8px}#acts .g>span{font-size:13px;margin-right:5px}#acts button{margin:0 1px}}
-@media(max-width:960px){#acts{flex-wrap:wrap;padding:3px}#acts .g{flex:1 1 40%;margin:2px;padding-top:3px;padding-bottom:3px}#acts .g>span{font-size:15px;margin-right:8px}#acts button{width:34px;height:34px;line-height:34px;font-size:17px}}
-@media(max-width:540px){#acts .g{flex-direction:column;padding:3px 4px;border-radius:14px}#acts .g>span{font-size:13px;margin:0 0 2px}#acts button{width:32px;height:32px;line-height:32px;font-size:16px}}
+/* αρχική σελίδα: κάρτες ασκήσεων */
+#home{position:relative;height:100%;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;padding:0 24px;--w:min(calc((100vw - 220px)/6),max(150px,calc((100vh - 320px)/1.25)),300px)}
+#home h1{margin:0;padding:14px 0 6px;text-align:center;font-size:28px;line-height:1.2;flex:none}
+#rows{margin:auto 0;padding:4px 0 20px}
+.row{display:flex;justify-content:center;margin-top:22px}
+.sec{margin:0 17px}
+.sec h2{margin:0 0 9px;font-size:20px;line-height:1.2;color:var(--g)}
+.cards{display:flex;margin:0 -10px}
+.card{position:relative;border:2px solid #AAB6C4;display:flex;flex-direction:column;width:var(--w);margin:0 10px;border-radius:18px;overflow:hidden;background:#fff;text-align:left;box-shadow:0 3px 10px rgba(30,47,74,.22);transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 9px 20px rgba(30,47,74,.3)}
+.card .tick{position:absolute;right:7px;top:7px;width:38px;height:38px;padding:7px;border-radius:50%;background:#2B8A3E;box-shadow:0 0 0 3px #fff}
+.card .tick svg{width:24px;height:24px;display:block}
+#fullh{position:absolute;right:22px;top:10px}
+.card>svg{display:block;width:100%;height:auto;flex:none}
+.card span{flex:1;display:flex;align-items:center;min-height:60px;padding:6px calc(var(--w)*.045);font-weight:600;font-size:clamp(14px,calc(var(--w)*.083),21px);line-height:1.15}
+.card b{--n:clamp(28px,calc(var(--w)*.18),44px);flex:none;width:var(--n);height:var(--n);line-height:var(--n);margin-right:calc(var(--w)*.045);border-radius:50%;background:var(--g);color:#fff;text-align:center;font-size:calc(var(--n)*.52)}
+/* η άσκηση: η κάρτα μεγαλώνει και γεμίζει το παράθυρο */
+#view{position:fixed;left:0;top:0;width:100%;height:100%;overflow:auto;background:#E3EDF5;z-index:20;transform-origin:0 0}
+#view[hidden]{display:none}
+@media(min-width:1600px) and (min-height:800px){.sec h2{font-size:25px}#home h1{font-size:36px}.row{margin-top:30px}}
+@media(max-width:1000px){#home{--w:min(calc((100vw - 134px)/4),230px)}.row{display:block;margin:0}.sec{margin:16px 0 0}.cards{justify-content:flex-start}#rows{margin:0 auto}}
+@media(max-width:640px){#home{--w:calc((100vw - 84px)/3);padding:0 16px}#home h1{font-size:20px;padding-right:50px;text-align:left}#fullh{right:16px;top:8px}.cards{flex-wrap:wrap;margin:0 -8px}.card{margin:0 8px 16px}.sec{margin-top:10px}}
+@media(max-width:480px){#home{--w:calc((100vw - 68px)/2)}}
 #top{display:flex;align-items:center;padding:8px 70px;flex:none}
 #ask{flex:1;font-size:22px;font-weight:600;line-height:1.25;margin:0 12px 0 2px}
 #ask .ttl{color:var(--c);margin-right:10px}
-#full{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #9DB0C6}
-#full:hover{box-shadow:inset 0 0 0 3px #1E2F4A}
-#full svg{width:26px;height:26px;display:block;margin:auto}
-#app.full #acts{display:none}#app.full #top{padding-top:12px}
+#back{flex:none;width:62px;height:62px;margin:-4px 12px -4px -64px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9DB0C6}
+#back:hover{box-shadow:inset 0 0 0 3px #1E2F4A}
+#back svg{width:40px;height:40px;display:block;margin:auto}
+#back.go{background:#2B8A3E;box-shadow:0 0 0 3px #fff,0 0 0 6px #2B8A3E;animation:backgo .9s ease-in-out infinite}#back.go path{stroke:#fff}
+@keyframes backgo{50%{transform:scale(.88)}}
+#dots .nx i{border-color:#2B8A3E;box-shadow:0 0 0 3px #fff,0 0 0 6px #2B8A3E;animation:arrgo .9s ease-in-out infinite}
+#full,#fullh{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #9DB0C6}
+#full:hover,#fullh:hover{box-shadow:inset 0 0 0 3px #1E2F4A}
+#full svg,#fullh svg{width:26px;height:26px;display:block;margin:auto}
+
 /* καρουζέλ επιπέδων */
 #mid{flex:1 1 0;min-height:0;margin-bottom:8px;display:flex;align-items:center;overflow:hidden}
 .arr{flex:none;width:50px;height:50px;margin:0 10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #9DB0C6}
@@ -131,24 +147,24 @@ button:focus-visible{outline:3px solid #1E2F4A;outline-offset:2px}
 .rp{display:inline-block;width:36px;height:32px;border-radius:7px;background:#B65A00;vertical-align:-8px;padding:4px 6px}.rp svg{width:24px;height:24px;display:block}
 .pal.del{background:#FFE0D6}
 @media(max-width:1000px){.hd{padding:6px 8px 4px;font-size:15px}.hd button{font-size:13px;padding:4px 6px}#ask{font-size:19px}.side{flex-basis:226px}.side.wide{flex-basis:290px}.btn{font-size:16px}}
-@media(max-width:920px) and (min-width:701px){.arr{width:42px;height:42px;margin:0 5px}#top{padding-left:52px;padding-right:52px}.pal,.ws{margin-left:8px}.pal{min-width:144px}.ws{min-width:180px;flex-basis:28%}.pk{padding:4px 8px}.ctl{flex-wrap:wrap;margin-top:6px}.ctl .btn{font-size:14px;padding:3px 5px;margin:0 4px 4px 0;min-height:40px;white-space:nowrap}.ctl .btn svg{width:16px;height:16px;margin-right:4px}.side.enc .foot .btn,.err-n{font-size:14px;padding:4px 8px;white-space:nowrap}.side.enc .btn svg{width:16px;height:16px;margin-right:4px}}
+@media(max-width:920px) and (min-width:701px){.arr{width:42px;height:42px;margin:0 5px}#top{padding-left:52px;padding-right:52px}#back{width:54px;height:54px;margin-left:-48px}#back svg{width:34px;height:34px}.pal,.ws{margin-left:8px}.pal{min-width:144px}.ws{min-width:180px;flex-basis:28%}.pk{padding:4px 8px}.ctl{flex-wrap:wrap;margin-top:6px}.ctl .btn{font-size:14px;padding:3px 5px;margin:0 4px 4px 0;min-height:40px;white-space:nowrap}.ctl .btn svg{width:16px;height:16px;margin-right:4px}.side.enc .foot .btn,.err-n{font-size:14px;padding:4px 8px;white-space:nowrap}.side.enc .btn svg{width:16px;height:16px;margin-right:4px}}
 @media(max-height:600px) and (min-width:701px){.side .btn{min-height:32px;margin-top:5px;padding:2px 8px}#top{padding:5px 70px}.strip{height:78px}#dots{margin-bottom:2px}}
-@media(min-height:860px) and (min-width:1300px){#acts button{width:46px;height:46px;line-height:46px;font-size:23px}#acts .g{border-radius:32px}#acts .g>div{border-radius:28px}#acts .g>span{font-size:20px}#ask{font-size:27px}#full{width:50px;height:50px}}
+@media(min-height:860px) and (min-width:1300px){#ask{font-size:27px}#full{width:50px;height:50px}}
 @media(max-width:700px){.side.enc{flex:none}.pad{flex:none;min-height:170px}
 #app{height:auto;min-height:100%}
-#top{padding:8px 14px}#mid{flex:none;flex-wrap:wrap;justify-content:space-between;padding:0 14px}#mid .arr{margin:8px 0 0}#dots .d{width:27px}
+#top{padding:8px 14px}#back{width:54px;height:54px;margin:0 10px 0 0}#back svg{width:34px;height:34px}#mid{flex:none;flex-wrap:wrap;justify-content:space-between;padding:0 14px}#mid .arr{margin:8px 0 0}#dots .d{width:27px}
 .pal,.ws{flex:none;max-width:none;margin:8px 0 0}.pk .key{width:23%}.pk .key.wide svg{width:150px}.ws{height:420px}.ctl{flex-wrap:wrap}#main{flex:1 1 100%;order:-1;height:auto;display:block}.env{flex-direction:column}.stage{flex:none}.scene{flex:none;height:250px}.side,.side.wide{flex:none;margin:8px 0 0}.opt{flex:none}}
 </style>
 </head>
 <body>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
-<div id="app">
-<nav id="acts"></nav>
-<div id="top"><p id="ask"></p><button id="full"></button></div>
+<main id="home"><h1>Προγραμματισμός Α΄ Δημοτικού</h1><button id="fullh"></button><div id="rows"></div></main>
+<div id="view" hidden><div id="app">
+<div id="top"><button id="back" title="Όλες οι ασκήσεις" aria-label="Όλες οι ασκήσεις"></button><p id="ask"></p><button id="full"></button></div>
 <div id="mid"><button class="arr" id="prev" title="Προηγούμενο επίπεδο" aria-label="Προηγούμενο επίπεδο"></button><div id="main"></div><button class="arr" id="next" title="Επόμενο επίπεδο" aria-label="Επόμενο επίπεδο"></button></div>
 <div id="msg" role="status"></div>
 <div id="dots"></div>
-</div>
+</div></div>
 <script>
 'use strict';
 /* ---------- βοηθητικά ---------- */
@@ -610,36 +626,71 @@ var SEC=[['Κωδικοποίηση',2,'#A34E00'],['Αποκωδικοποίησ
 var cur={a:0,e:0},done={},live=null;
 function ctx(host){return {host:host,clean:[],dead:false,msg:msg,win:win}}
 function kill(C){C.dead=true;C.clean.forEach(function(f){f()})}
-function isLast(){return cur.a===ACTS.length-1&&cur.e===ACTS[cur.a].x.length-1}
 function msg(t,txt){var m=$('#msg');m.className=t||'';m.textContent=txt||'';if(t==='no'&&cur.a>2)sign(false)}
 /* σήμα πάνω στη σκηνή: πράσινο σωστό ή κόκκινο λάθος, σβήνει μόνο του */
 function sign(ok){var h=$('.scene'),o=$('.sign');if(o)o.remove();if(!h)return;o=el('<div class="sign"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="'+(ok?'#2B8A3E':'#D6202F')+'" stroke="#fff" stroke-width="4"/><path d="'+(ok?'M19 33l9 9 17-19':'M22 22l20 20M42 22L22 42')+'" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></svg></div>');h.appendChild(o);setTimeout(function(){o.remove()},1350)}
 function pulse(e){if(!e)return;e.classList.remove('hintp');void e.offsetWidth;e.classList.add('hintp')}
-function win(txt){done[cur.a+'-'+cur.e]=1;dots();chips();msg('ok',txt);sign(true);if(!isLast()){var n=$('#next'),end=lastLv();n.disabled=false;n.classList.add('go');if(end){n.title='Επόμενη άσκηση';n.setAttribute('aria-label',n.title)}}}
+function win(txt){done[cur.a+'-'+cur.e]=1;dots();msg('ok',txt);sign(true);if(whole(cur.a))return;
+ if(!lastLv())$('#next').classList.add('go');
+ else for(var i=0;i<ACTS[cur.a].x.length;i++)if(!done[cur.a+'-'+i]){$('#dots').children[i].classList.add('nx');break}}
+function whole(a){return ACTS[a].x.every(function(_,e){return done[a+'-'+e]})}
 function lastLv(){return cur.e===ACTS[cur.a].x.length-1}
 /* τα βέλη και οι κουκκίδες αλλάζουν επίπεδο μέσα στην ίδια άσκηση */
 function slide(e){if(e<0||e>=ACTS[cur.a].x.length||e===cur.e)return;var c=e>cur.e?'fromR':'fromL',m=$('#main');open_(cur.a,e);m.className='';void m.offsetWidth;m.className=c}
 function chev(d){return '<svg viewBox="0 0 24 24"><path d="'+d+'" fill="none" stroke="#1E2F4A" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 $('#prev').innerHTML=chev('M15 4L7 12l8 8');$('#next').innerHTML=chev('M9 4l8 8-8 8');
-$('#prev').onclick=function(){slide(cur.e-1)};$('#next').onclick=function(){if(!lastLv())slide(cur.e+1);else if(!isLast()){open_(cur.a+1,0);var m=$('#main');void m.offsetWidth;m.className='fromR'}};
+$('#prev').onclick=function(){slide(cur.e-1)};$('#next').onclick=function(){slide(cur.e+1)};
 function dots(){var d=$('#dots'),n=ACTS[cur.a].x.length;d.innerHTML='';
  ACTS[cur.a].x.forEach(function(_,i){var ok=done[cur.a+'-'+i],b=el('<button class="d'+(ok?' done':'')+(i===cur.e?' on':'')+'" title="Επίπεδο '+(i+1)+'" aria-label="Επίπεδο '+(i+1)+(ok?', λύθηκε':'')+'"><i></i></button>');b.onclick=function(){slide(i)};d.appendChild(b)});
- d.appendChild(el('<span>'+(cur.e+1)+' από '+n+'</span>'));var x=$('#next');$('#prev').disabled=!cur.e;x.disabled=cur.e===n-1;x.classList.remove('go');x.title='Επόμενο επίπεδο';x.setAttribute('aria-label',x.title)}
-function chips(){var c=$('#acts'),i=0;c.innerHTML='';SEC.forEach(function(S_){var g=el('<div class="g" style="--g:'+S_[2]+'"><span>'+S_[0]+'</span><div></div></div>');c.appendChild(g);
- for(var n=0;n<S_[1];n++,i++)(function(i){var A=ACTS[i],all=A.x.every(function(_,e){return done[i+'-'+e]}),b=el('<button class="'+(i===cur.a?'on':'')+'" title="'+A.t+'" aria-label="'+(i+1)+'. '+A.t+'">'+(i+1)+(all?'<i>'+ic(P.ok,'#1F6E2F',5)+'</i>':'')+'</button>');b.onclick=function(){open_(i,0)};g.lastChild.appendChild(b);if(i===cur.a)$('#app').style.setProperty('--c',S_[2])})(i)})}
-/* πλήρης οθόνη: μεγαλώνει όλη η σελίδα, χωρίς το μενού των ασκήσεων */
+ d.appendChild(el('<span>'+(cur.e+1)+' από '+n+'</span>'));var x=$('#next');$('#prev').disabled=!cur.e;x.disabled=lastLv();x.classList.remove('go');$('#back').classList.toggle('go',whole(cur.a))}
+/* ---------- κάρτες ---------- */
+/* εικόνα κάρτας: c τετράγωνα, h ήρωας, a αντικείμενα [x,y,όνομα,ερωτηματικό;], t βέλη κώδικα, lp σήμα επανάληψης */
+var PICS=[
+ {k:'mouse',c:[[30,45],[90,45],[150,45],[210,45],[30,105],[90,105],[150,105],[210,105]],h:[30,105],a:[[90,45,'cheese'],[210,45,'cheese'],[150,105,'cheese']]},
+ {k:'car',c:[[30,105],[90,105],[90,45],[150,45],[210,45]],h:[30,105],a:[[210,45,'garage']]},
+ {k:'rocket',c:[[30,45],[90,45],[150,45],[210,45]],h:[30,45],a:[[150,45,'planet']],t:'rr'},
+ {k:'rabbit',c:[[30,105],[90,105],[150,105],[210,105],[30,45],[90,45],[150,45],[210,45]],h:[30,105],a:[[90,45,'strawberry',1],[210,45,'carrot',1],[150,105,'lettuce',1]]},
+ {k:'fish',c:[[30,40],[90,40],[150,40],[210,40]],h:[30,40],a:[[210,40,'coral']],o:['rrr','llr']},
+ {k:'turtle',c:[[30,75],[90,75],[150,75],[210,75]],h:[30,75],a:[[210,75,'sea']]},
+ {k:'stork',c:[[30,105],[90,105],[150,105],[150,45],[210,45]],h:[30,105],a:[[210,45,'nest']]},
+ {k:'farmer',c:[[30,75],[90,75],[150,75],[210,75]],h:[30,75],a:[[90,75,'carrot'],[210,75,'barn']]},
+ {k:'firetruck',c:[[30,75],[90,75],[150,75],[210,75]],h:[30,75],a:[[90,75,'fire'],[210,75,'firestation']]},
+ {k:'bee',c:[[30,95],[90,95],[150,95],[210,95]],h:[30,95],a:[[210,95,'flower']],lp:1},
+ {k:'train',c:[[30,95],[90,95],[150,95],[210,95]],h:[30,95],a:[[210,95,'station']],lp:1}];
+function picture(p){var T=THEME[p.k],g=function(c,x){return '<g transform="translate('+c[0]+' '+c[1]+')">'+x+'</g>'},
+ row=function(t,x,y,u){return t.split('').map(function(c,i){return tileSVG({t:c},u).replace('<svg ','<svg x="'+(x+i*68*u)+'" y="'+y+'" ')}).join('')};
+ return '<svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="'+T.bg+'"/><g transform="translate(12 7.5) scale(.9)">'+
+ p.c.map(function(c){return '<rect x="'+(c[0]-28)+'" y="'+(c[1]-28)+'" width="56" height="56" rx="9" fill="'+T.path+'" stroke="'+T.line+'" stroke-width="2"/>'}).join('')+
+ p.a.map(function(a){return g(a,ART[a[2]]+(a[3]?'<g transform="translate(20 -19)"><circle r="10" fill="#fff" stroke="#E0182D" stroke-width="2"/><path d="M-3.400-2.600a3.500 3.500 0 1 1 5 3q-1.600.9-1.600 2.400" fill="none" stroke="#E0182D" stroke-width="2.600" stroke-linecap="round"/><circle cy="6" r="1.600" fill="#E0182D"/></g>':''))}).join('')+g(p.h,HERO[p.k])+
+ (p.t?'<rect x="68" y="86" width="104" height="54" rx="10" fill="#fff"/>'+row(p.t,75,91,.64):'')+
+ (p.o?p.o.map(function(t,i){return '<rect x="'+(10+i*114)+'" y="86" width="106" height="44" rx="9" fill="#fff" stroke="'+(i?'#B9CADB':'#2B8A3E')+'" stroke-width="3"/>'+row(t,17+i*114,93,.43)}).join(''):'')+
+ (p.lp?'<rect x="74" y="12" width="92" height="44" rx="10" fill="#B65A00" stroke="#fff" stroke-width="3"/>'+loopIcon(84,20,28)+'<path d="M126 34h20M138 25l9 9-9 9" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g></svg>'}
+var COL=[];
+function home(){var i=0,R=$('#rows'),row;SEC.forEach(function(S_,q){if(q%2===0){row=el('<div class="row"></div>');R.appendChild(row)}
+ var g=el('<section class="sec" style="--g:'+S_[2]+'"><h2>'+S_[0]+'</h2><div class="cards"></div></section>');row.appendChild(g);
+ for(var n=0;n<S_[1];n++,i++)(function(i){COL[i]=S_[2];var b=el('<button class="card">'+picture(PICS[i])+'<span><b>'+(i+1)+'</b>'+ACTS[i].t+'</span></button>');b.setAttribute('aria-label',(i+1)+'. '+ACTS[i].t);b.onclick=function(){var e=0,n=ACTS[i].x.length;while(e<n&&done[i+'-'+e])e++;open_(i,e===n?0:e);zoom(b,true)};g.lastChild.appendChild(b)})(i)});cards()}
+/* όσες ασκήσεις τελείωσαν έχουν σημάδι σωστού */
+function cards(){$$('.card').forEach(function(b,i){if(whole(i)&&!$('.tick',b)){b.appendChild(el('<i class="tick">'+ic(P.ok,'#fff',4)+'</i>'));b.setAttribute('aria-label',(i+1)+'. '+ACTS[i].t+', τελείωσε')}})}
+/* η κάρτα μεγαλώνει ως όλο το παράθυρο, και μικραίνει στο κλείσιμο */
+function zoom(b,open){var v=$('#view'),q=b.getBoundingClientRect(),small={transform:'translate('+q.left+'px,'+q.top+'px) scale('+q.width/innerWidth+','+q.height/innerHeight+')',opacity:1},big={transform:'none',opacity:1};
+ if(!v.animate)return null;return v.animate(open?[small,big]:[big,small],{duration:open?300:220,easing:'ease-out'})}
+function closeView(){var v=$('#view');if(v.hidden||v.closing)return;if(live)kill(live);live=null;cards();var b=$$('.card')[cur.a],a=zoom(b,false),end=function(){v.closing=false;v.hidden=true;$('#main').innerHTML='';b.focus({preventScroll:true})};
+ if(a){v.closing=true;a.onfinish=end}else end()}
+$('#back').innerHTML=chev('M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6');$('#back').onclick=closeView;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!isFull())closeView()});
+/* πλήρης οθόνη */
 function isFull(){return document.fullscreenElement||document.webkitFullscreenElement}
-function fullBtn(){var on=isFull(),b=$('#full'),t=on?'Έξοδος από πλήρη οθόνη':'Πλήρης οθόνη';$('#app').classList.toggle('full',!!on);if(live&&live.resize)live.resize();b.title=t;b.setAttribute('aria-label',t);b.innerHTML=chev(on?'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6':'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6')}
-$('#full').onclick=function(){var d=document,h=d.documentElement,no=function(){shake($('#full'));msg('tip','Η πλήρης οθόνη δεν επιτρέπεται σε αυτή τη σελίδα.')};
+function fullBtn(){var on=isFull(),t=on?'Έξοδος από πλήρη οθόνη':'Πλήρης οθόνη',q=chev(on?'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6':'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6');if(live&&live.resize)live.resize();['#full','#fullh'].forEach(function(k){var b=$(k);b.title=t;b.setAttribute('aria-label',t);b.innerHTML=q})}
+$('#full').onclick=$('#fullh').onclick=function(){var me=this;var d=document,h=d.documentElement,no=function(){shake(me);msg('tip','Η πλήρης οθόνη δεν επιτρέπεται σε αυτή τη σελίδα.')};
  if(isFull()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
  var q=h.requestFullscreen||h.webkitRequestFullscreen;if(!q){no();return}var p=q.call(h);if(p&&p.catch)p.catch(no)};
 document.addEventListener('fullscreenchange',fullBtn);document.addEventListener('webkitfullscreenchange',fullBtn);fullBtn();
 function open_(a,e){
  if(live)kill(live);cur={a:a,e:e};var A=ACTS[a],x=A.x[e];
- chips();dots();LET=a>=5;$('#main').className='';$('#ask').innerHTML='<b class="ttl">'+(a+1)+'. '+A.t+(/[;!.]$/.test(A.t)?'':'.')+'</b> '+(x.q||A.q).replace('{R}','<b class="rp"><svg viewBox="0 0 24 24">'+loopIcon(0,0,24)+'</svg></b>');msg('','');var m=$('#main');m.innerHTML='';live=ctx(m);live.act=A.f(live,x,x.k||KINDS[(a+e)%4])}
+ $('#view').hidden=false;$('#app').style.setProperty('--c',COL[a]);dots();LET=a>=5;$('#main').className='';$('#ask').innerHTML='<b class="ttl">'+(a+1)+'. '+A.t+(/[;!.]$/.test(A.t)?'':'.')+'</b> '+(x.q||A.q).replace('{R}','<b class="rp"><svg viewBox="0 0 24 24">'+loopIcon(0,0,24)+'</svg></b>');msg('','');var m=$('#main');m.innerHTML='';live=ctx(m);live.act=A.f(live,x,x.k||KINDS[(a+e)%4])}
 
 window.addEventListener('resize',function(){if(live&&live.resize)live.resize()});
-open_(0,0);
+home();
 </script>
 </body>
 </html>
